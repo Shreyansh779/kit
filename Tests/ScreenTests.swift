@@ -54,6 +54,13 @@ func anAmountInDoubtIsAskedFor(english: String, hindi: String) {
     #expect(Screen(lines + words, amount: 125_000) == .paid(.init(amount: 125_000, name: "Corner Juice", reference: "700112345678")))
 }
 
+@Test func advertsAreNotThePayment() {
+    func line(_ text: String, _ height: Double) -> ScreenLine { ScreenLine(text: text, box: CGRect(x: 0, y: 0, width: 1, height: height)) }
+    let payment = [line("You won ₹5 cashback", 0.06), line("₹80", 0.05), line("Paid to Corner Juice", 0.02)]
+    #expect(Screen(payment + [line("Flat ₹500 OFF", 0.08)]) == .paid(.init(amount: 8000, name: "Corner Juice")))
+    #expect(Screen(payment + [line("Loans from ₹50,000", 0.08)]) == .noAmount)
+}
+
 @Test func aBalanceInDoubtIsAskedForToo() {
     let lines = ["State Bank of India XXXX1234", "Available balance", "R1"].map { ScreenLine(text: $0) }
     #expect(Screen(lines) == .noAmount)

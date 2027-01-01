@@ -59,8 +59,13 @@ enum Screen: Equatable, Sendable {
 
     /// The tallest amount with a rupee sign. Nil when it isn't clear, so that a wrong one is never saved.
     private static func amount(in lines: [ScreenLine]) -> Int? {
-        let amounts = lines.filter { $0.text.contains("₹") || amount(in: $0.text) != nil }
-        guard let tallest = amounts.max(by: { $0.box.height < $1.box.height }) else { return nil }
+        let amounts = lines.filter {
+            ($0.text.contains("₹") || amount(in: $0.text) != nil)
+                && !$0.text.contains(/\b(?:cashback|rewards?|win|won|off|offers?|up ?to|vouchers?|coupons?)\b/.ignoresCase())
+        }
+        // A taller amount below the first one may be an advert.
+        guard let tallest = amounts.max(by: { $0.box.height < $1.box.height }),
+              amount(in: tallest.text) == amount(in: amounts[0].text) else { return nil }
         // A much bigger number without a sign is the real amount, and its first digit may be the sign.
         let isHidden = lines.contains { $0.box.height > tallest.box.height * 1.5 && $0.text.contains(/^\W*\w?\s?[0-9][0-9,.]*$/) }
         return isHidden ? nil : amount(in: tallest.text)
