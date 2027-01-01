@@ -95,6 +95,8 @@ final class FirstDayTest: XCTestCase {
         let field = app.textFields[field]
         XCTAssert(field.waitForExistence(timeout: 15))
         field.tap()
+        // On a slow Mac, a tap gets lost while the last keyboard is still going away.
+        if !app.keyboards.firstMatch.exists { field.tap() }
         field.typeText(text)
     }
 
