@@ -8,7 +8,6 @@ import json, sys
 phones = [d['udid'] for system, devices in sorted(json.load(sys.stdin)['devices'].items()) if 'iOS' in system for d in devices if d['name'] == 'iPhone 17']
 print(phones[-1])")
 xcrun simctl bootstatus "$phone" -b > /dev/null
-xcrun simctl status_bar "$phone" override --time 2027-01-14T14:00:00Z --batteryState charged --batteryLevel 100
 xcrun simctl install "$phone" "$app"
 
 open() {
@@ -28,5 +27,5 @@ xcrun simctl io "$phone" recordVideo --codec=h264 --force "$folder/snap.mp4" 2> 
 film=$!
 open snap
 sleep 7
-kill -INT "$film"
+kill -INT "$film" || true
 wait "$film" || true
