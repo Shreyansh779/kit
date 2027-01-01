@@ -1,0 +1,5 @@
+.build/
+build/
+Kit.xcodeproj/
+App/Resources/Fonts/
+__pycache__/

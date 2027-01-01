@@ -1,0 +1,38 @@
+import SwiftUI
+
+struct GuideSheet: View {
+    @Environment(\.openURL) private var openURL
+    @State private var guide = Guide.paid
+
+    var body: some View {
+        PanelSheet {
+            HStack(spacing: 8) {
+                ForEach(Guide.allCases) { item in
+                    Button(item.rawValue) { guide = item }.buttonStyle(.chip(isOn: item == guide))
+                }
+            }
+            Heading(text: guide.title, size: 30).padding(.top, 22)
+            Text(guide.note).foregroundStyle(.quietInk).padding(.top, 8)
+            VStack(alignment: .leading, spacing: 14) {
+                ForEach(Array(guide.steps.enumerated()), id: \.offset) { index, step in
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        Text("\(index + 1)").font(.text(17, .heavy)).frame(width: 20, alignment: .leading)
+                        Text(step)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+            .padding(.top, 18)
+            Button("Open Shortcuts", action: openShortcuts).buttonStyle(.big).padding(.top, 22)
+            switch guide {
+            case .paid: ScreenshotTest().padding(.top, 6)
+            case .received: EmptyView()
+            case .forgot: EveningCheck().padding(.top, 22)
+            }
+        }
+    }
+
+    private func openShortcuts() {
+        if let url = URL(string: "shortcuts://") { openURL(url) }
+    }
+}

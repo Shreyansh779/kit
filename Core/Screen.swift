@@ -1,0 +1,131 @@
+import Foundation
+
+/// A line of text on a screenshot, and how tall it is next to the others.
+struct ScreenLine: Equatable, Sendable {
+    let text: String
+    var height = 1.0
+}
+
+/// What a UPI app's screen says.
+enum Screen: Equatable, Sendable {
+    struct Payment: Equatable, Sendable {
+        var amount: Int
+        var name: String?
+        var reference: String?
+        var date: Date?
+    }
+
+    case paid(Payment)
+    case received(Payment)
+    case balance(Int)
+    /// Failed or still waiting, so no money moved yet.
+    case notDone
+
+    init?(_ lines: [ScreenLine], now: Date = .now) {
+        let all = lines.map { $0.text.lowercased() }.joined(separator: "\n")
+        func says(_ phrases: String...) -> Bool { phrases.contains { all.contains($0) } }
+
+        if says("payment failed", "transaction failed", "transfer failed", "payment declined", "payment pending", "transaction pending", "payment processing", "unsuccessful") {
+            self = .notDone
+            return
+        }
+        guard let amount = Self.amount(in: lines) else { return nil }
+
+        let firstSide = lines.lazy.map { $0.text.lowercased() }.first { $0.hasPrefix("to") || $0.hasPrefix("from") }
+        let wentWell = says("completed", "successful", "payment success")
+        let cameIn = says("received from", "you received", "money received", "payment received", "credited to")
+            || wentWell && firstSide?.hasPrefix("from") == true
+        let wentOut = says("paid to", "paid success", "sent to", "money sent", "sent success", "you paid", "debited from") || wentWell
+
+        if !cameIn && !wentOut {
+            guard says("available balance", "account balance", "bank balance", "your balance", "current balance", "balance:", "balance is") else { return nil }
+            self = .balance(amount)
+            return
+        }
+        let payment = Payment(
+            amount: amount,
+            name: Self.name(after: cameIn ? "from" : "to", in: lines.map(\.text)),
+            reference: Self.reference(in: lines),
+            date: Self.date(in: lines, now: now)
+        )
+        self = cameIn ? .received(payment) : .paid(payment)
+    }
+
+    /// The tallest amount with a rupee sign, or the tallest line that is only a number.
+    private static func amount(in lines: [ScreenLine]) -> Int? {
+        let marked = lines.compactMap { line in Self.amount(in: line.text).map { (amount: $0, height: line.height) } }
+        let bare = lines.compactMap { line -> (amount: Int, height: Double)? in
+            guard let hit = line.text.wholeMatch(of: /\W{0,2}([0-9][0-9,]{0,9}(?:\.[0-9]{1,2})?)/), let amount = paise(String(hit.1)) else { return nil }
+            return (amount, line.height)
+        }
+        return (marked.isEmpty ? bare : marked).max { $0.height < $1.height }?.amount
+    }
+
+    static func amount(in text: String) -> Int? {
+        text.firstMatch(of: /(?:₹|\brs\.?|\binr)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/.ignoresCase()).flatMap { paise(String($0.1)) }
+    }
+
+    /// "Paid to Corner Juice", "To: Corner Juice", or "Paid to" with the name further down.
+    static func name(after word: String, in lines: [String]) -> String? {
+        for (index, line) in lines.enumerated() {
+            let words = line.split(separator: " ")
+            guard let at = words.firstIndex(where: { $0.lowercased().trimmingCharacters(in: .punctuationCharacters) == word }) else { continue }
+            let before = words[..<at].map { $0.lowercased() }
+            guard at == 0 || before.contains(where: { ["paid", "sent", "payment", "transfer", "transferred", "received", "money"].contains($0) }) else { continue }
+            let rest = words[(at + 1)...].joined(separator: " ")
+            for candidate in [rest] + lines[(index + 1)...].prefix(2) {
+                if let name = tidy(candidate) { return name }
+            }
+        }
+        return nil
+    }
+
+    /// Nil for phone numbers, UPI ids, amounts and one-letter pictures.
+    private static func tidy(_ text: String) -> String? {
+        var name = text
+        if let extra = name.firstMatch(of: /\s(?:on|at)\s+[0-9].*|\s(?:via|using)\s.*/) { name.removeSubrange(extra.range) }
+        name = name.split(separator: " ").filter { !$0.contains("@") }.joined(separator: " ")
+            .trimmingCharacters(in: .punctuationCharacters.union(.whitespaces).union(.symbols))
+        guard name.count(where: \.isLetter) >= 3, amount(in: name) == nil else { return nil }
+        let shouts = name.count > 4 && name == name.uppercased()
+        return String((shouts ? name.capitalized : name).prefix(40))
+    }
+
+    /// The 12-digit number that every UPI payment gets.
+    private static func reference(in lines: [ScreenLine]) -> String? {
+        for line in lines where !line.text.contains("+") {
+            if let hit = line.text.firstMatch(of: /(?:^|\D)([0-9]{12})(?:\D|$)/), !hit.1.hasPrefix("91") { return String(hit.1) }
+        }
+        return nil
+    }
+
+    /// When the payment happened, for screens opened later from the UPI app's history.
+    private static func date(in lines: [ScreenLine], now: Date) -> Date? {
+        guard let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) else { return nil }
+        for line in lines where line.text.contains(/[A-Za-z]{3}/) && line.text.contains(/[0-9]/) {
+            let whole = NSRange(line.text.startIndex..., in: line.text)
+            if let date = detector.firstMatch(in: line.text, range: whole)?.date, date <= now, date > now.addingTimeInterval(-90 * 86_400) { return date }
+        }
+        return nil
+    }
+}
+
+extension Screen.Payment {
+    /// Money that came in, from a UPI app's notification. Nil for offers, requests and anything else.
+    init?(notification text: String) {
+        let lower = text.lowercased()
+        let cameIn = ["received", "sent you", "has sent", "paid you", "credited", "deposited"].contains { lower.contains($0) }
+        let isNoise = ["request", "cashback", "reward", "offer", "voucher", "coupon", "up to", "upto", "failed", "debited", "you paid", "paid to", "sent to", " due"].contains { lower.contains($0) }
+        guard cameIn, !isNoise, let amount = Screen.amount(in: text) else { return nil }
+        self.init(amount: amount, name: Self.sender(in: text))
+    }
+
+    private static func sender(in text: String) -> String? {
+        for line in text.split(separator: "\n") {
+            let named = line.firstMatch(of: /(?i)\bfrom\s+(.+?)(?:\s+(?:in|to|on|via|using|for|at)\b.*|[.!,].*)?$/)?.1
+                ?? line.firstMatch(of: /(?i)^(.+?)\s+(?:has\s+)?(?:sent|paid)\b/)?.1
+            if let named, let name = Screen.name(after: "from", in: ["from \(named)"]) { return name }
+        }
+        return nil
+    }
+}

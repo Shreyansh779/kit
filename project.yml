@@ -1,0 +1,32 @@
+# XcodeGen makes Kit.xcodeproj from this.
+name: Kit
+options:
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  SWIFT_VERSION: "6.0"
+  MARKETING_VERSION: "1.0"
+  CURRENT_PROJECT_VERSION: "1"
+targets:
+  Kit:
+    type: application
+    platform: iOS
+    sources: [App, Core]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: app.kit.saver
+      # Not "Kit", which is a type in the app.
+      PRODUCT_MODULE_NAME: KitSaver
+      TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: build/Info.plist
+      properties:
+        CFBundleDisplayName: Kit
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        UIAppFonts: [Unbounded-Kit.ttf, Figtree-Medium.ttf, Figtree-SemiBold.ttf, Figtree-Bold.ttf, Figtree-ExtraBold.ttf]
+        UILaunchScreen:
+          UIColorName: Ground
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Light
+    scheme: {}

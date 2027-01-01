@@ -1,0 +1,11 @@
+{"name":"College fees","parts":[
+{"part":"bottom book","z":1,"tone":"ink","line":0,"d":"M 28 166 H 192 V 196 H 28 A 15 15 0 0 1 28 166 Z","details":[{"tone":"white","line":0,"d":"M 32 172 H 192 V 190 H 32 A 9 9 0 0 1 32 172 Z"}]},
+{"part":"middle book","z":1,"tone":"shade","line":0,"d":"M 40 139 H 194 A 12 12 0 0 1 194 163 H 40 Z","details":[{"tone":"ink","line":3,"d":"M 52 139 V 163 M 60 139 V 163"}]},
+{"part":"top book","z":1,"tone":"ink","line":0,"d":"M 44 112 H 176 V 136 H 44 A 12 12 0 0 1 44 112 Z","details":[{"tone":"white","line":0,"d":"M 46 117 H 176 V 131 H 46 A 7 7 0 0 1 46 117 Z"}]},
+{"part":"diploma","z":2,"tone":"white","line":0,"d":"M 212 128 H 226 A 6 6 0 0 1 232 134 V 190 A 6 6 0 0 1 226 196 H 212 A 6 6 0 0 1 206 190 V 134 A 6 6 0 0 1 212 128 Z","details":[{"tone":"shade","line":0,"d":"M 206 134 A 13 5 0 0 1 232 134 A 13 5 0 0 1 206 134 Z"}]},
+{"part":"diploma ribbon","z":3,"tone":"ink","line":0,"d":"M 204 154 H 234 V 167 H 224 L 226 180 L 219 175 L 212 180 L 214 167 H 204 Z","details":[]},
+{"part":"cap","z":2,"tone":"white","line":0,"d":"M 72 62 H 168 V 94 C 168 114 72 114 72 94 Z","details":[{"tone":"shade","line":0,"d":"M 72 88 C 72 106 168 106 168 88 V 94 C 168 114 72 114 72 94 Z"}]},
+{"part":"cap board","z":3,"tone":"ink","line":0,"d":"M 120 12 L 222 46 Q 226 48 222 50 L 120 84 L 18 50 Q 14 48 18 46 Z","details":[]},
+{"part":"button","z":5,"tone":"shade","line":0,"d":"M 111 47 A 9 6 0 1 1 129 47 A 9 6 0 1 1 111 47 Z","details":[]},
+{"part":"tassel cord","z":4,"tone":"white","line":5,"d":"M 120 48 L 188 56 V 92","details":[]},
+{"part":"tassel","z":5,"tone":"white","line":0,"d":"M 182 90 H 194 L 199 124 H 177 Z","details":[{"tone":"ink","line":0,"d":"M 181 94 H 195 L 196 100 H 180 Z"}]}]}

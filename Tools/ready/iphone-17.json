@@ -1,0 +1,11 @@
+{"name":"iPhone 17","parts":[
+{"part":"frame","z":1,"tone":"ink","line":0,"d":"M 94 2 H 146 A 24 24 0 0 1 170 26 V 174 A 24 24 0 0 1 146 198 H 94 A 24 24 0 0 1 70 174 V 26 A 24 24 0 0 1 94 2 Z","details":[]},
+{"part":"side button","z":0,"tone":"shade","line":0,"d":"M 164 62 H 176 A 4 4 0 0 1 180 66 V 100 A 4 4 0 0 1 176 104 H 164 Z","details":[]},
+{"part":"action button","z":0,"tone":"shade","line":0,"d":"M 76 36 H 64 A 4 4 0 0 0 60 40 V 47 A 4 4 0 0 0 64 51 H 76 Z","details":[]},
+{"part":"volume up button","z":0,"tone":"shade","line":0,"d":"M 76 60 H 64 A 4 4 0 0 0 60 64 V 80 A 4 4 0 0 0 64 84 H 76 Z","details":[]},
+{"part":"volume down button","z":0,"tone":"shade","line":0,"d":"M 76 90 H 64 A 4 4 0 0 0 60 94 V 110 A 4 4 0 0 0 64 114 H 76 Z","details":[]},
+{"part":"screen","z":2,"tone":"white","line":0,"d":"M 95 9 H 145 A 18 18 0 0 1 163 27 V 173 A 18 18 0 0 1 145 191 H 95 A 18 18 0 0 1 77 173 V 27 A 18 18 0 0 1 95 9 Z","details":[]},
+{"part":"wallpaper","z":3,"tone":"shade","line":0,"d":"M 77 122 C 100 96 132 142 163 108 V 173 A 18 18 0 0 1 145 191 H 95 A 18 18 0 0 1 77 173 Z","details":[{"tone":"white","line":3,"d":"M 84 140 C 104 122 134 158 156 132"}]},
+{"part":"dynamic island","z":4,"tone":"ink","line":0,"d":"M 110 16 H 130 A 6 6 0 0 1 130 28 H 110 A 6 6 0 0 1 110 16 Z","details":[]},
+{"part":"app icons","z":4,"tone":"ink","line":0,"d":"M 88 44 H 98 A 4 4 0 0 1 102 48 V 58 A 4 4 0 0 1 98 62 H 88 A 4 4 0 0 1 84 58 V 48 A 4 4 0 0 1 88 44 Z M 115 44 H 125 A 4 4 0 0 1 129 48 V 58 A 4 4 0 0 1 125 62 H 115 A 4 4 0 0 1 111 58 V 48 A 4 4 0 0 1 115 44 Z M 142 44 H 152 A 4 4 0 0 1 156 48 V 58 A 4 4 0 0 1 152 62 H 142 A 4 4 0 0 1 138 58 V 48 A 4 4 0 0 1 142 44 Z M 88 71 H 98 A 4 4 0 0 1 102 75 V 85 A 4 4 0 0 1 98 89 H 88 A 4 4 0 0 1 84 85 V 75 A 4 4 0 0 1 88 71 Z M 115 71 H 125 A 4 4 0 0 1 129 75 V 85 A 4 4 0 0 1 125 89 H 115 A 4 4 0 0 1 111 85 V 75 A 4 4 0 0 1 115 71 Z","details":[]},
+{"part":"dock","z":5,"tone":"ink","line":0,"d":"M 93 160 H 147 A 10 10 0 0 1 157 170 V 174 A 10 10 0 0 1 147 184 H 93 A 10 10 0 0 1 83 174 V 170 A 10 10 0 0 1 93 160 Z","details":[{"tone":"white","line":0,"d":"M 90 166 H 102 V 178 H 90 Z M 106 166 H 118 V 178 H 106 Z M 122 166 H 134 V 178 H 122 Z M 138 166 H 150 V 178 H 138 Z"}]}]}

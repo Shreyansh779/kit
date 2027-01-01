@@ -1,0 +1,165 @@
+import Foundation
+import Testing
+@testable import KitCore
+
+private let calendar: Calendar = {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(identifier: "Asia/Kolkata")!
+    return calendar
+}()
+
+/// A time in January 2027.
+private func january(_ day: Int, _ hour: Int = 12, _ minute: Int = 0) -> Date {
+    calendar.date(from: DateComponents(year: 2027, month: 1, day: day, hour: hour, minute: minute))!
+}
+
+@Test func moneyIsShownTheIndianWay() {
+    #expect(rupees(12_345_600) == "₹1,23,456")
+    #expect(rupees(8050) == "₹80.50")
+    #expect(rupees(-8000) == "-₹80")
+    #expect(paise("1,200.50") == 120_050)
+    #expect(paise("₹80") == 8000)
+    #expect(paise("") == nil)
+    #expect(paise("0") == nil)
+    #expect(balance("0") == 0)
+    #expect([8000, 8050].map(typed).map(paise) == [8000, 8050])
+}
+
+@Test func partsArePaidForOneByOne() {
+    let progress = KitProgress(saved: 460_000, price: 800_000)
+    #expect(progress.parts == 5)
+    #expect(progress.need == 20_000)
+    #expect(progress.nextPart == 0.75)
+
+    for price in [799_900, 100, 1_000, 123_456, 30_000_000] {
+        var saved = 0, steps = 0
+        while saved < price {
+            saved += KitProgress(saved: saved, price: price).need
+            steps += 1
+            #expect(steps <= 10)
+        }
+        #expect(saved == price)
+        #expect(KitProgress(saved: saved, price: price).parts == 10)
+    }
+}
+
+@Test func theBalanceFollowsTheMoney() {
+    var ledger = Ledger(balance: 100_000, checked: january(1))
+    let lunch = ledger.add(Entry(kind: .paid, amount: 8000, date: january(2), name: "Corner Juice"))
+    #expect(ledger.balance == 92_000)
+    #expect(ledger.add(Entry(kind: .paid, amount: 8000, date: january(2, 12, 5), name: "corner juice")) == nil)
+    ledger.add(Entry(kind: .received, amount: 50_000, date: january(3)))
+    ledger.add(Entry(kind: .saved, amount: 20_000, date: january(3)))
+    #expect(ledger.balance == 142_000)
+
+    var fixed = lunch!
+    fixed.amount = 9000
+    ledger.update(fixed)
+    #expect(ledger.balance == 141_000)
+    ledger.remove(fixed.id)
+    #expect(ledger.balance == 150_000)
+}
+
+@Test func aTypedAmountIsNotCountedTwice() {
+    var ledger = Ledger(balance: 100_000)
+    ledger.add(Entry(kind: .paid, amount: 8000, date: january(2, 12, 2)))
+    let kept = ledger.add(Entry(kind: .paid, amount: 8000, date: january(2), name: "Corner Juice", purpose: .food, reference: "700112345678"))
+    #expect(ledger.entries.count == 1)
+    #expect(kept?.name == "Corner Juice" && kept?.purpose == .food)
+    #expect(ledger.balance == 92_000)
+}
+
+@Test func aBalanceCheckFindsMissedMoney() {
+    var ledger = Ledger(balance: 100_000)
+    #expect(ledger.check(90_000, at: january(1)) == 0)
+    #expect(ledger.entries.isEmpty)
+
+    #expect(ledger.check(132_000, at: january(5)) == 42_000)
+    #expect(ledger.entries.map(\.kind) == [.received])
+
+    // An ₹80 payment remembered later was part of that gap, so ₹500 must have come in.
+    ledger.add(Entry(kind: .paid, amount: 8000, date: january(4), name: "Corner Juice"))
+    #expect(ledger.balance == 132_000)
+    #expect(ledger.entries.first { $0.gap }?.amount == 50_000)
+
+    ledger.add(Entry(kind: .received, amount: 50_000, date: january(3), name: "Ravi"))
+    #expect(!ledger.entries.contains { $0.gap })
+    #expect(ledger.balance == 132_000)
+}
+
+@Test func everyDayGetsItsShare() {
+    var ledger = Ledger(budget: 3_100_000, started: january(1).addingTimeInterval(-90 * 86_400))
+    #expect(ledger.leftToday(now: january(1), calendar: calendar) == 100_000)
+
+    ledger.add(Entry(kind: .paid, amount: 1_000_000, date: january(5)))
+    ledger.add(Entry(kind: .saved, amount: 100_000, date: january(6)))
+    ledger.add(Entry(kind: .saved, amount: 500_000, date: january(6), extra: true))
+    // ₹20,000 left on the 12th, with 20 days to go.
+    #expect(ledger.leftToday(now: january(12), calendar: calendar) == 100_000)
+    ledger.add(Entry(kind: .paid, amount: 103_000, date: january(12, 9)))
+    #expect(ledger.leftToday(now: january(12), calendar: calendar) == -3000)
+    #expect(ledger.leftLine(now: january(12), calendar: calendar) == "You are ₹30 over for today.")
+
+    // Starting halfway through a month only uses the days that are left.
+    let late = Ledger(budget: 3_100_000, started: january(22))
+    #expect(late.leftToday(now: january(22), calendar: calendar) == 100_000)
+}
+
+@Test func buyingTheThingYouSavedForIsNotSpending() {
+    let goal = Goal(name: "Headphones", kit: "headphones", price: 800_000)
+    var ledger = Ledger(budget: 3_100_000, started: january(1), goals: [goal])
+    ledger.add(Entry(kind: .paid, amount: 800_000, date: january(1), name: "Amazon", goal: goal.id))
+    #expect(ledger.leftToday(now: january(1), calendar: calendar) == 100_000)
+    #expect(ledger.spending(now: january(1), calendar: calendar).isEmpty)
+}
+
+@Test func spendingIsAddedUp() {
+    var ledger = Ledger()
+    for (day, name, amount) in [(1, "Canteen", 11_000), (2, "Canteen", 11_000), (3, "canteen", 12_000), (3, "Metro", 4500)] {
+        ledger.add(Entry(kind: .paid, amount: amount, date: january(day, 13, 24), name: name, purpose: ledger.purpose(for: name)))
+    }
+    let spending = ledger.spending(now: january(10), calendar: calendar)
+    #expect(spending.map(\.purpose) == [.food, .travel])
+    #expect(spending[0].shops == [.init(name: "canteen", times: 3, total: 34_000)])
+    #expect(ledger.tip(now: january(4), calendar: calendar) == Tip(shop: "canteen", skip: 1, keeps: 11_000, remindAt: 750))
+
+    #expect(Spending.block(part: 80_000, biggest: 248_000) == 80_000)
+    #expect(Spending.block(part: 3_000_000, biggest: 248_000) == 50_000)
+    #expect(Spending.block(part: 5000, biggest: 248_000) == 50_000)
+    #expect(Spending.block(part: nil, biggest: 100) == 1000)
+}
+
+@Test func aKitIsDoneOnceItsThingIsBought() {
+    let phone = Goal(name: "Phone", kit: "phone", price: 800_000), trip = Goal(name: "Trip", kit: "beach", price: 500_000)
+    var ledger = Ledger(balance: 2_000_000, checked: january(1), budget: 1_000_000, started: january(1), goals: [phone, trip])
+    ledger.add(Entry(kind: .saved, amount: 800_000, date: january(2), goal: phone.id))
+    #expect(ledger.currentGoal == phone)
+
+    // Cheap things and things nobody saved for aren't the phone.
+    #expect(ledger.goals(for: Entry(kind: .paid, amount: 20_000, date: january(3))).isEmpty)
+    #expect(ledger.goals(for: Entry(kind: .paid, amount: 900_000, date: january(3))).isEmpty)
+    var payment = Entry(kind: .paid, amount: 750_000, date: january(3), name: "Phone Shop")
+    #expect(ledger.goals(for: payment) == [phone])
+    payment.goal = phone.id
+    ledger.add(payment)
+    #expect(ledger.currentGoal == trip)
+    #expect(ledger.goals(for: payment) == [phone])
+
+    ledger.remove(payment.id)
+    ledger.showFirst(trip)
+    #expect(ledger.goals == [trip, phone])
+    ledger.remove(phone)
+    #expect(ledger.goals == [trip] && ledger.entries.isEmpty)
+}
+
+@Test func unknownMoneyIsAskedAbout() {
+    var ledger = Ledger()
+    ledger.entries = [
+        Entry(kind: .received, amount: 50_000, date: january(1)),
+        Entry(kind: .received, amount: 50_000, date: january(13)),
+        Entry(kind: .paid, amount: 8000, date: january(14, 9)),
+        Entry(kind: .paid, amount: 9000, date: january(14, 10), name: "Cafe", purpose: .food),
+    ]
+    #expect(ledger.questions(now: january(14)).map(\.amount) == [8000, 50_000])
+    #expect(ledger.days(calendar: calendar).map(\.entries.count) == [2, 1, 1])
+}

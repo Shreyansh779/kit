@@ -1,0 +1,11 @@
+{"name":"Wedding lehenga","parts":[
+{"part":"hanger","z":0,"tone":"ink","line":6,"d":"M 74 50 L 120 28 L 166 50 M 120 28 V 20 C 120 6 138 6 138 18","details":[]},
+{"part":"blouse","z":1,"tone":"white","line":0,"d":"M 92 42 L 106 42 Q 120 62 134 42 L 148 42 L 152 80 Q 120 88 88 80 Z","details":[{"tone":"shade","line":3,"d":"M 102 46 Q 120 72 138 46"}]},
+{"part":"left sleeve","z":2,"tone":"shade","line":0,"d":"M 92 42 L 74 50 L 64 74 L 84 80 L 90 64 Z","details":[{"tone":"ink","line":3,"d":"M 67 70 L 85 76"}]},
+{"part":"right sleeve","z":2,"tone":"shade","line":0,"d":"M 148 42 L 166 50 L 176 74 L 156 80 L 150 64 Z","details":[{"tone":"ink","line":3,"d":"M 173 70 L 155 76"}]},
+{"part":"waistband","z":3,"tone":"ink","line":0,"d":"M 88 83 Q 120 92 152 83 L 155 98 Q 120 107 85 98 Z","details":[{"tone":"shade","line":2,"d":"M 90 91 Q 120 100 150 91"}]},
+{"part":"skirt","z":1,"tone":"white","line":0,"d":"M 86 98 Q 120 108 154 98 C 168 130 198 158 206 184 Q 120 204 34 184 C 42 158 72 130 86 98 Z","details":[{"tone":"shade","line":3,"d":"M 98 106 C 90 134 74 158 68 176 M 112 108 C 110 136 102 160 100 180 M 128 108 C 130 136 138 160 140 180 M 142 106 C 150 134 166 158 172 176"}]},
+{"part":"skirt border","z":4,"tone":"ink","line":0,"d":"M 42 166 Q 120 186 198 166 L 207 184 Q 120 206 33 184 Z","details":[{"tone":"shade","line":4,"d":"M 46 176 Q 120 196 194 176"}]},
+{"part":"embroidery","z":3,"tone":"ink","line":0,"d":"M 120 118 L 127 130 L 120 142 L 113 130 Z M 92 126 L 99 138 L 92 150 L 85 138 Z M 148 126 L 155 138 L 148 150 L 141 138 Z","details":[]},
+{"part":"tassels","z":5,"tone":"shade","line":0,"d":"M 94 100 H 100 L 104 124 H 90 Z M 108 103 H 114 L 118 130 H 104 Z","details":[{"tone":"ink","line":2,"d":"M 92 112 H 102 M 106 116 H 116"}]},
+{"part":"dupatta","z":6,"tone":"shade","line":0,"d":"M 140 42 L 156 42 C 170 74 190 110 196 152 L 176 158 C 172 116 156 78 140 42 Z","details":[{"tone":"ink","line":3,"d":"M 176 150 L 194 145"},{"tone":"white","line":2,"d":"M 154 58 C 168 86 180 114 184 142"}]}]}

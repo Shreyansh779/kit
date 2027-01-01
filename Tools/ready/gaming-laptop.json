@@ -1,0 +1,11 @@
+{"name":"Gaming laptop","parts":[
+{"part":"base","z":2,"tone":"ink","line":0,"d":"M 24 148 H 216 L 238 184 A 6 6 0 0 1 232 192 H 8 A 6 6 0 0 1 2 184 Z","details":[{"tone":"shade","line":3,"d":"M 92 189 H 148"}]},
+{"part":"left vent","z":1,"tone":"shade","line":0,"d":"M 14 132 H 46 V 152 H 20 Z","details":[{"tone":"ink","line":2,"d":"M 24 136 V 148 M 31 136 V 148 M 38 136 V 148"}]},
+{"part":"right vent","z":1,"tone":"shade","line":0,"d":"M 226 132 H 194 V 152 H 220 Z","details":[{"tone":"ink","line":2,"d":"M 216 136 V 148 M 209 136 V 148 M 202 136 V 148"}]},
+{"part":"hinge","z":2,"tone":"white","line":0,"d":"M 60 134 H 180 V 147 H 60 Z","details":[{"tone":"shade","line":0,"d":"M 60 142 H 180 V 147 H 60 Z"}]},
+{"part":"keyboard","z":3,"tone":"white","line":0,"d":"M 38 153 H 202 L 210 172 H 30 Z","details":[{"tone":"ink","line":2,"d":"M 36 159 H 204 M 34 166 H 206"},{"tone":"ink","line":2,"d":"M 60 153 V 172 M 84 153 V 172 M 108 153 V 172 M 132 153 V 172 M 156 153 V 172 M 180 153 V 172"}]},
+{"part":"trackpad","z":3,"tone":"shade","line":0,"d":"M 94 175 H 146 L 148 187 H 92 Z","details":[]},
+{"part":"screen lid","z":1,"tone":"ink","line":0,"d":"M 46 4 H 194 L 210 18 V 134 H 30 V 18 Z","details":[]},
+{"part":"screen","z":2,"tone":"white","line":0,"d":"M 48 13 H 192 L 201 22 V 125 H 39 V 22 Z","details":[]},
+{"part":"game world","z":3,"tone":"shade","line":0,"d":"M 39 102 L 72 70 L 96 94 L 132 54 L 166 90 L 182 76 L 201 96 V 125 H 39 Z","details":[]},
+{"part":"spaceship","z":4,"tone":"ink","line":0,"d":"M 120 26 L 132 58 L 150 78 L 130 74 L 120 84 L 110 74 L 90 78 L 108 58 Z","details":[{"tone":"white","line":0,"d":"M 120 42 L 125 58 L 120 64 L 115 58 Z"}]}]}

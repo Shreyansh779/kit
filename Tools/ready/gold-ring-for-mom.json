@@ -1,0 +1,11 @@
+{"name":"Mom's ring","parts":[
+{"part":"ring box","z":6,"tone":"ink","line":0,"d":"M 46 164 H 194 V 186 A 12 12 0 0 1 182 198 H 58 A 12 12 0 0 1 46 186 Z","details":[{"tone":"shade","line":4,"d":"M 54 171 H 186"},{"tone":"white","line":0,"d":"M 120 195 C 104 184 110 176 116 178 C 119 179 120 181 120 183 C 120 181 121 179 124 178 C 130 176 136 184 120 195 Z"}]},
+{"part":"gold band","z":1,"tone":"white","line":15,"d":"M 66 136 A 54 54 0 1 1 174 136 A 54 54 0 1 1 66 136 Z","details":[{"tone":"shade","line":4,"d":"M 71 136 A 49 49 0 1 1 169 136 A 49 49 0 1 1 71 136 Z"}]},
+{"part":"left shoulder","z":2,"tone":"shade","line":0,"d":"M 70 108 C 76 86 90 76 108 74 L 112 90 C 100 92 92 98 86 112 Z","details":[]},
+{"part":"right shoulder","z":2,"tone":"shade","line":0,"d":"M 170 108 C 164 86 150 76 132 74 L 128 90 C 140 92 148 98 154 112 Z","details":[]},
+{"part":"left side stone","z":4,"tone":"ink","line":0,"d":"M 78 94 A 9 9 0 1 1 96 94 A 9 9 0 1 1 78 94 Z","details":[{"tone":"white","line":0,"d":"M 82 92 L 87 87 L 92 92 L 87 99 Z"}]},
+{"part":"right side stone","z":4,"tone":"ink","line":0,"d":"M 144 94 A 9 9 0 1 1 162 94 A 9 9 0 1 1 144 94 Z","details":[{"tone":"white","line":0,"d":"M 148 92 L 153 87 L 158 92 L 153 99 Z"}]},
+{"part":"diamond seat","z":3,"tone":"ink","line":0,"d":"M 84 46 L 106 90 H 134 L 156 46 H 140 L 120 70 L 100 46 Z","details":[]},
+{"part":"left claw","z":6,"tone":"ink","line":7,"d":"M 92 56 L 78 20","details":[]},
+{"part":"right claw","z":6,"tone":"ink","line":7,"d":"M 148 56 L 162 20","details":[]},
+{"part":"diamond","z":5,"tone":"white","line":0,"d":"M 94 4 H 146 L 170 28 L 120 82 L 70 28 Z","details":[{"tone":"shade","line":0,"d":"M 94 4 L 104 28 H 136 L 146 4 Z"},{"tone":"shade","line":0,"d":"M 104 28 L 120 82 L 88 47 Z"},{"tone":"ink","line":2,"d":"M 72 28 H 168"}]}]}

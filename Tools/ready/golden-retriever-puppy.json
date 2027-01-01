@@ -1,0 +1,11 @@
+{"name":"Golden retriever puppy","parts":[
+{"part":"body","z":1,"tone":"white","line":0,"d":"M 120 92 C 152 92 172 128 172 168 C 172 190 160 196 120 196 C 80 196 68 190 68 168 C 68 128 88 92 120 92 Z","details":[{"tone":"shade","line":0,"d":"M 104 122 Q 112 134 120 124 Q 128 134 136 122 Q 138 146 120 156 Q 102 146 104 122 Z"}]},
+{"part":"tail","z":0,"tone":"shade","line":16,"d":"M 160 180 C 196 182 212 162 206 138","details":[]},
+{"part":"left front leg","z":3,"tone":"shade","line":0,"d":"M 88 146 H 112 V 184 A 12 12 0 0 1 100 196 H 86 A 10 10 0 0 1 78 186 C 78 176 86 170 88 160 Z","details":[{"tone":"ink","line":2,"d":"M 88 188 V 194 M 97 188 V 194"}]},
+{"part":"right front leg","z":3,"tone":"shade","line":0,"d":"M 152 146 H 128 V 184 A 12 12 0 0 0 140 196 H 154 A 10 10 0 0 0 162 186 C 162 176 154 170 152 160 Z","details":[{"tone":"ink","line":2,"d":"M 152 188 V 194 M 143 188 V 194"}]},
+{"part":"collar","z":4,"tone":"ink","line":12,"d":"M 86 98 Q 120 124 154 98","details":[{"tone":"shade","line":0,"d":"M 115 111 A 5 5 0 1 1 125 111 A 5 5 0 1 1 115 111 Z"}]},
+{"part":"head","z":5,"tone":"white","line":0,"d":"M 120 10 C 156 10 170 34 168 58 C 166 86 146 100 120 100 C 94 100 74 86 72 58 C 70 34 84 10 120 10 Z","details":[]},
+{"part":"left ear","z":6,"tone":"shade","line":0,"d":"M 90 16 C 62 14 48 40 50 68 C 51 86 66 90 74 76 C 80 64 82 42 96 26 Z","details":[]},
+{"part":"right ear","z":6,"tone":"shade","line":0,"d":"M 150 16 C 178 14 192 40 190 68 C 189 86 174 90 166 76 C 160 64 158 42 144 26 Z","details":[]},
+{"part":"snout","z":6,"tone":"shade","line":0,"d":"M 120 56 C 140 56 146 70 140 80 C 134 92 106 92 100 80 C 94 70 100 56 120 56 Z","details":[{"tone":"ink","line":0,"d":"M 111 60 H 129 C 132 68 124 72 120 72 C 116 72 108 68 111 60 Z"},{"tone":"ink","line":3,"d":"M 120 72 V 78 Q 113 86 106 80 M 120 78 Q 127 86 134 80"}]},
+{"part":"eyes","z":7,"tone":"ink","line":0,"d":"M 93 46 A 7 7 0 1 1 107 46 A 7 7 0 1 1 93 46 Z M 133 46 A 7 7 0 1 1 147 46 A 7 7 0 1 1 133 46 Z","details":[{"tone":"white","line":0,"d":"M 100 43 A 2 2 0 1 1 104 43 A 2 2 0 1 1 100 43 Z M 140 43 A 2 2 0 1 1 144 43 A 2 2 0 1 1 140 43 Z"}]}]}
