@@ -7,6 +7,16 @@ settings:
   SWIFT_VERSION: "6.0"
   MARKETING_VERSION: "1.0"
   CURRENT_PROJECT_VERSION: "1"
+schemes:
+  Kit:
+    build:
+      targets:
+        Kit: all
+        KitWalk: [test]
+    test:
+      targets: [KitWalk]
+      # With one attached, GitHub's Macs are sometimes too slow to open the app.
+      debugEnabled: false
 targets:
   Kit:
     type: application
@@ -30,8 +40,6 @@ targets:
           UIColorName: Ground
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIUserInterfaceStyle: Light
-    scheme:
-      testTargets: [KitWalk]
   KitWalk:
     type: bundle.ui-testing
     platform: iOS
