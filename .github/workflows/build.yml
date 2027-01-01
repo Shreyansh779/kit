@@ -1,5 +1,5 @@
 # Tests the logic, takes pictures of the app and makes Kit.ipa, all at once.
-# Private repositories pay ten minutes for every Mac minute, so it only runs when asked.
+# It only runs when asked.
 name: Build
 on: workflow_dispatch
 permissions:

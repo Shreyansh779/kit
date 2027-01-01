@@ -30,6 +30,7 @@ struct ReadScreenIntent: AppIntent {
             screen = Screen(lines, amount: Int((amount * 100).rounded()))
         }
         let receipt = store.take(screen)
+        try store.confirm()
         store.change { $0.usedDoubleTap = true }
         // Saved by now, so nothing is lost when nobody answers.
         if var payment = receipt.unsure {

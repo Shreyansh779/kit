@@ -2,6 +2,7 @@ import SwiftUI
 
 struct KitRow: View {
     @Environment(Store.self) private var store
+    @Environment(\.dynamicTypeSize) private var textSize
     let goal: Goal
     @Binding var panel: Panel?
 
@@ -10,13 +11,16 @@ struct KitRow: View {
         let art = KitShelf.shared.art(goal.kit)
         // A hundred rupees at a time, or whatever is left of today or of the price.
         let amount = min(100_00, store.ledger.leftToday(now: store.now) / 100 * 100, goal.price - progress.saved)
+        let heading = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
         VStack(alignment: .leading, spacing: 12) {
             Button { panel = .goal(goal) } label: {
                 VStack(spacing: 8) {
-                    HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        Text(goal.name).font(.text(21, .heavy)).multilineTextAlignment(.leading)
-                        Image(systemName: "chevron.right").font(.system(size: 13, weight: .heavy)).accessibilityHidden(true)
-                        Spacer()
+                    heading {
+                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                            Text(goal.name).font(.text(21, .heavy)).multilineTextAlignment(.leading)
+                            Image(systemName: "chevron.right").font(.system(size: 13, weight: .heavy)).accessibilityHidden(true)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                         Text("\(rupees(progress.saved)) of \(rupees(goal.price))").font(.text(17, .semibold))
                     }
                     PartTiles(art: art, progress: progress)

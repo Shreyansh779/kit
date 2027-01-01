@@ -8,7 +8,9 @@ struct BigButton: ButtonStyle {
         configuration.label
             .font(.text(18, .bold))
             .foregroundStyle(.white)
+            .multilineTextAlignment(.center)
             .padding(.horizontal, 16)
+            .padding(.vertical, 8)
             .frame(maxWidth: .infinity, minHeight: 56)
             .background(.ink.opacity(isEnabled ? 1 : 0.55), in: .rect(cornerRadius: 18))
             .pressed(configuration.isPressed)
@@ -22,7 +24,9 @@ struct SmallButton: ButtonStyle {
         configuration.label
             .font(.text(16, .bold))
             .foregroundStyle(.white)
+            .multilineTextAlignment(.center)
             .padding(.horizontal, 16)
+            .padding(.vertical, 8)
             .frame(minHeight: 44)
             .background(.ink.opacity(isEnabled ? 1 : 0.55), in: .rect(cornerRadius: 14))
             .pressed(configuration.isPressed)

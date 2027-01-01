@@ -26,21 +26,21 @@ enum Guide: String, CaseIterable, Identifiable {
             "Open Shortcuts. Tap +, then Edit.",
             "Search for “Take Screenshot” and add it.",
             "Search for “Save payment screen” and add it below.",
-            "Name the shortcut Kit and tap Done.",
-            "Open the Settings app. Go to Accessibility, Touch, Back Tap, Double Tap, and pick Kit.",
+            "Tap the back arrow. It saves itself as “Save payment screen”.",
+            "Open the Settings app. Go to Accessibility, Touch, Back Tap, Double Tap, and pick “Save payment screen”.",
         ]
         case .received: [
             "Open Shortcuts. Tap +, then Edit, then Automation.",
             "Pick Notification and choose your UPI apps.",
             "Search for “Save money received” and add it.",
             "For Title, pick Shortcut Input, then Title. For Message, pick Shortcut Input, then Body.",
-            "Turn Ask Before Running off and tap Done.",
+            "Turn Ask Before Running off, then tap the back arrow. It saves itself.",
         ]
         case .forgot: [
             "Open Shortcuts. Tap +, then Edit, then Automation.",
             "Pick App, choose your UPI apps, and tick Is Closed.",
             "Search for “Ask what I paid” and add it.",
-            "Turn Ask Before Running off and tap Done.",
+            "Turn Ask Before Running off, then tap the back arrow. It saves itself.",
         ]
         }
     }
