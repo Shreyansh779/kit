@@ -32,12 +32,12 @@ struct MainView: View {
             }
         }
         #if DEBUG
-        .task { openForPicture() }
+        .task { await openForPicture() }
         #endif
     }
 
     #if DEBUG
-    private func openForPicture() {
+    private func openForPicture() async {
         switch Demo.screen {
         case "spending": page = .spending
         case "kits": page = .kits
@@ -48,6 +48,10 @@ struct MainView: View {
         case "history": panel = .history
         case "guide": panel = .guide
         case "settings": panel = .settings
+        case "snap":
+            try? await Task.sleep(for: .seconds(2))
+            guard let goal = Store.shared.ledger.currentGoal else { return }
+            Store.shared.save(Store.shared.ledger.progress(goal).need, for: goal)
         default: break
         }
     }

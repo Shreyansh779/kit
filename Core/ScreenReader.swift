@@ -10,8 +10,9 @@ enum ScreenReader {
         request.usesLanguageCorrection = false
         #if os(macOS)
         // Only for the tests: GitHub's Macs have no Neural Engine.
-        let processor = request.supportedComputeStageDevices[.main]?.first { if case .cpu = $0 { true } else { false } }
-        request.setComputeDevice(processor, for: .main)
+        for (stage, devices) in request.supportedComputeStageDevices {
+            request.setComputeDevice(devices.first { if case .cpu = $0 { true } else { false } }, for: stage)
+        }
         #endif
         return try await request.perform(on: image)
             .sorted { $0.boundingBox.origin.y > $1.boundingBox.origin.y }

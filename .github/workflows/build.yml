@@ -14,10 +14,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: swift test
+      - run: xcodebuild test -scheme KitCore -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -derivedDataPath build
+        if: ${{ !cancelled() }}
 
   pictures:
     runs-on: xcode-27
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: bash Tools/project.sh
