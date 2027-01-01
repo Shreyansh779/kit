@@ -33,7 +33,7 @@ enum Guide: String, CaseIterable, Identifiable {
             "Open Shortcuts. Tap +, then Edit, then Automation.",
             "Scroll to Notification and tap it. Tap App and pick a UPI app. The + adds another.",
             "Search for “Save money received” and add it.",
-            "For Title, pick Shortcut Input, then Title. For Message, pick Shortcut Input, then Body.",
+            "Tap Message, then Select Variable, then the blue Notification.",
             "Tap the back arrow. It saves itself.",
         ]
         case .forgot: [

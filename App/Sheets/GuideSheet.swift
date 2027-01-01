@@ -23,6 +23,8 @@ struct GuideSheet: View {
                 }
             }
             .padding(.top, 18)
+            Text("Search finds nothing? It can take a few minutes after you install Kit.")
+                .foregroundStyle(.quietInk).padding(.top, 14)
             Button("Open Shortcuts", action: openShortcuts).buttonStyle(.big).padding(.top, 22)
             switch guide {
             case .paid: ScreenshotTest().padding(.top, 6)

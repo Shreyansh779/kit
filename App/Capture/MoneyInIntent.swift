@@ -5,20 +5,17 @@ struct MoneyInIntent: AppIntent {
     static let title: LocalizedStringResource = "Save money received"
     static let description = IntentDescription("Reads the notification of a UPI app and saves the money that came in. Anything else is ignored.")
 
-    @Parameter(title: "Title")
-    var heading: String?
-
+    /// Shortcuts hands over a notification as its title and its text, each on a line of its own.
     @Parameter(title: "Message")
-    var message: String?
+    var message: String
 
     static var parameterSummary: some ParameterSummary {
-        Summary("Save money received. Title \(\.$heading), message \(\.$message)")
+        Summary("Save money received from \(\.$message)")
     }
 
     @MainActor
     func perform() async throws -> some IntentResult {
-        let text = [heading, message].compactMap(\.self).joined(separator: "\n")
-        if let payment = Screen.Payment(notification: text) {
+        if let payment = Screen.Payment(notification: message) {
             _ = Store.shared.take(.received(payment))
             try Store.shared.confirm()
         }
