@@ -31,16 +31,17 @@ enum Guide: String, CaseIterable, Identifiable {
         ]
         case .received: [
             "Open Shortcuts. Tap +, then Edit, then Automation.",
-            "Pick Notification and choose your UPI apps.",
+            "Scroll to Notification and tap it. Tap App and pick a UPI app. The + adds another.",
             "Search for “Save money received” and add it.",
             "For Title, pick Shortcut Input, then Title. For Message, pick Shortcut Input, then Body.",
-            "Turn Ask Before Running off, then tap the back arrow. It saves itself.",
+            "Tap the back arrow. It saves itself.",
         ]
         case .forgot: [
             "Open Shortcuts. Tap +, then Edit, then Automation.",
-            "Pick App, choose your UPI apps, and tick Is Closed.",
+            "Scroll to App and tap it. Tap App again and pick a UPI app. The + adds another.",
+            "Tap Opened and pick Closed.",
             "Search for “Ask what I paid” and add it.",
-            "Turn Ask Before Running off, then tap the back arrow. It saves itself.",
+            "Tap the back arrow. It saves itself.",
         ]
         }
     }
