@@ -19,8 +19,8 @@ enum Screen: Equatable, Sendable {
 
     /// The amount is only given when the person had to type it.
     init?(_ lines: [ScreenLine], amount typed: Int? = nil, now: Date = .now) {
-        let all = lines.map { $0.text.lowercased() }.joined(separator: "\n")
-        func says(_ phrases: String...) -> Bool { phrases.contains { all.contains($0) } }
+        let all = lines.map { $0.text.lowercased() }
+        func says(_ phrases: String...) -> Bool { all.contains { text in phrases.contains { text.contains($0) } } }
 
         if says("payment failed", "transaction failed", "transfer failed", "payment declined", "payment pending", "transaction pending", "payment processing", "unsuccessful") {
             self = .notDone
@@ -28,14 +28,18 @@ enum Screen: Equatable, Sendable {
         }
 
         let amount = typed ?? Self.amount(in: lines)
-        let firstSide = lines.lazy.map { $0.text.lowercased() }.first { $0.hasPrefix("to") || $0.hasPrefix("from") }
-        let wentWell = says("completed", "successful", "payment success")
+        let firstSide = all.lazy.compactMap { $0.firstMatch(of: /^(to|from)(?![a-z])/)?.1 }.first
+        // "Check bank balance" is a button, on pages that show other amounts.
+        let isBalance = all.contains { $0.contains(/(?:available|account|bank|your|current) balance|balance:|balance is/) && !$0.contains(/check|view/) }
+        // Checking the balance can be "successful" too.
+        let wentWell = says("payment success", "transaction success", "transfer success")
+            || says("completed", "successful") && (!isBalance || firstSide != nil)
         let cameIn = says("received from", "you received", "money received", "payment received", "credited to")
-            || wentWell && firstSide?.hasPrefix("from") == true
+            || wentWell && firstSide == "from"
         let wentOut = says("paid to", "paid success", "sent to", "money sent", "sent success", "you paid", "debited from") || wentWell
 
         let isPayment = cameIn || wentOut
-        guard isPayment || says("available balance", "account balance", "bank balance", "your balance", "current balance", "balance:", "balance is") else { return nil }
+        guard isPayment || isBalance else { return nil }
         guard let amount else {
             self = .noAmount
             return
@@ -105,7 +109,9 @@ enum Screen: Equatable, Sendable {
         guard let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) else { return nil }
         for line in lines where line.text.contains(/[A-Za-z]{3}/) && line.text.contains(/[0-9]/) {
             let whole = NSRange(line.text.startIndex..., in: line.text)
-            if let date = detector.firstMatch(in: line.text, range: whole)?.date, date <= now, date > now.addingTimeInterval(-90 * 86_400) { return date }
+            guard let date = detector.firstMatch(in: line.text, range: whole)?.date, date <= now, date > now.addingTimeInterval(-90 * 86_400) else { continue }
+            // A date without a time comes out as noon. Today, the payment was just now.
+            return Calendar.current.isDate(date, inSameDayAs: now) && !line.text.contains(":") ? nil : date
         }
         return nil
     }

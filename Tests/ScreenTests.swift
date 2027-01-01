@@ -23,6 +23,10 @@ private func read(_ lines: String...) -> Screen? { Screen(lines.map { ScreenLine
     #expect(read("State Bank of India", "Available balance", "₹18,375.20") == .balance(1_837_520))
     #expect(read("Payment failed", "₹80", "To Corner Juice") == .notDone)
     #expect(read("Scan any QR code", "Pay bills", "Win up to ₹500") == nil)
+    #expect(read("Today", "From Ravi Kumar", "₹500", "Completed", "To: Asha Rao") == .received(.init(amount: 50_000, name: "Ravi Kumar")))
+    #expect(read("Check bank balance", "Invite a friend and get ₹201") == nil)
+    #expect(read("Bank balance fetched", "successfully", "₹18,375.20") == .balance(1_837_520))
+    #expect(read("Transaction Successful", "₹80", "Available balance: ₹18,295.20") == .paid(.init(amount: 8000)))
 }
 
 @Test(arguments: [
@@ -65,6 +69,13 @@ func anAmountInDoubtIsAskedFor(english: String, hindi: String) {
         return
     }
     #expect(abs((payment.date ?? now).timeIntervalSince(yesterday)) < 61)
+}
+
+@Test func aDateWithoutATimeIsNotTakenForNoon() throws {
+    let evening = try #require(Calendar.current.date(bySettingHour: 18, minute: 0, second: 0, of: .now))
+    let text = evening.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted, locale: Locale(identifier: "en_IN")))
+    let lines = ["Paid to Corner Juice", "₹80", text].map { ScreenLine(text: $0) }
+    #expect(Screen(lines, now: evening) == .paid(.init(amount: 8000, name: "Corner Juice")))
 }
 
 @Test(arguments: [
