@@ -3,11 +3,7 @@
 set -euo pipefail
 app=$1 folder=$2
 mkdir -p "$folder"
-phone=$(xcrun simctl list devices available --json | python3 -c "
-import json, sys
-phones = [d['udid'] for system, devices in sorted(json.load(sys.stdin)['devices'].items()) if 'iOS' in system for d in devices if d['name'] == 'iPhone 17']
-print(phones[-1])")
-xcrun simctl bootstatus "$phone" -b > /dev/null
+phone=$(bash "$(dirname "$0")/phone.sh")
 xcrun simctl install "$phone" "$app"
 
 open() {
