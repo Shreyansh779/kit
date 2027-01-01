@@ -10,8 +10,7 @@ struct BigButton: ButtonStyle {
             .foregroundStyle(.white)
             .padding(.horizontal, 16)
             .frame(maxWidth: .infinity, minHeight: 56)
-            .background(.ink, in: .rect(cornerRadius: 18))
-            .opacity(isEnabled ? 1 : 0.55)
+            .background(.ink.opacity(isEnabled ? 1 : 0.55), in: .rect(cornerRadius: 18))
             .pressed(configuration.isPressed)
     }
 }
@@ -25,8 +24,7 @@ struct SmallButton: ButtonStyle {
             .foregroundStyle(.white)
             .padding(.horizontal, 16)
             .frame(minHeight: 44)
-            .background(.ink, in: .rect(cornerRadius: 14))
-            .opacity(isEnabled ? 1 : 0.45)
+            .background(.ink.opacity(isEnabled ? 1 : 0.55), in: .rect(cornerRadius: 14))
             .pressed(configuration.isPressed)
     }
 }

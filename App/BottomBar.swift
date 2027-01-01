@@ -23,11 +23,12 @@ struct BottomBar: View {
                     }
                 }
                 .accessibilityAddTraits(page == item ? .isSelected : [])
+                .accessibilityShowsLargeContentViewer()
             }
         }
         .padding(5)
         .frame(height: 64)
-        .background(.ink.opacity(0.95), in: .rect(cornerRadius: 24))
+        .background(.ink, in: .rect(cornerRadius: 24))
         .shadow(color: .ink.opacity(0.3), radius: 12, y: 8)
         .animation(.smooth(duration: 0.34), value: page)
         .sensoryFeedback(.selection, trigger: page)

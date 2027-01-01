@@ -28,6 +28,8 @@ extension Ledger {
             return Receipt(message: message)
         case .notDone:
             return Receipt(message: "That payment didn’t go through, so nothing was saved.")
+        case .noAmount:
+            return Receipt(message: "I couldn’t read the amount on that screen. You can add it by hand in Kit.")
         case nil:
             return Receipt(message: "I couldn’t find a payment on that screen. You can add it by hand in Kit.")
         }

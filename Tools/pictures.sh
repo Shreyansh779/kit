@@ -16,12 +16,14 @@ open() {
 
 picture() {
   open "$1"
-  sleep "${2:-4}"
-  xcrun simctl io "$phone" screenshot "$folder/$1.png" 2> /dev/null
+  sleep 4
+  xcrun simctl io "$phone" screenshot "$folder/${2:-$1}.png" 2> /dev/null
 }
 
-picture home 12
-for screen in spending kits pay add goal balance history guide settings setup; do picture "$screen"; done
+# The first start is slow.
+open home
+sleep 8
+for screen in home spending kits pay add goal balance history guide settings setup; do picture "$screen"; done
 
 xcrun simctl io "$phone" recordVideo --codec=h264 --force "$folder/snap.mp4" 2> /dev/null &
 film=$!
@@ -29,3 +31,7 @@ open snap
 sleep 7
 kill -INT "$film" || true
 wait "$film" || true
+
+# The same with the large text some people use.
+xcrun simctl ui "$phone" content_size accessibility-large
+for screen in home spending kits pay setup; do picture "$screen" "$screen-large"; done

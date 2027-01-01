@@ -11,7 +11,7 @@ struct KitsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .top) {
-                    Heading(text: title(building.count), size: 34)
+                    Heading(text: title(building.count, built: built.count), size: 34)
                     Spacer()
                     Button("Start a kit", systemImage: "plus") { panel = .goal(nil) }.buttonStyle(.square)
                 }
@@ -26,7 +26,8 @@ struct KitsView: View {
         .contentMargins(.bottom, 84, for: .scrollContent)
     }
 
-    private func title(_ count: Int) -> String {
-        count == 0 ? "No kits yet" : "\(inWords(count).capitalized) \(count == 1 ? "kit" : "kits")"
+    private func title(_ count: Int, built: Int) -> String {
+        guard count > 0 else { return built > 0 ? "What’s next?" : "No kits yet" }
+        return "\(inWords(count).capitalized) \(count == 1 ? "kit" : "kits")"
     }
 }

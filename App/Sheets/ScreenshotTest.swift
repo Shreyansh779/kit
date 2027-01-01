@@ -40,6 +40,7 @@ struct ScreenshotTest: View {
         case .received(let payment): "It works. I read \(rupees(payment.amount)) coming in\(payment.name.map { " from \($0)" } ?? "")."
         case .balance(let amount): "It works. I read a balance of \(rupees(amount))."
         case .notDone: "That payment didn’t go through, so I wouldn’t save it."
+        case .noAmount: "I know this screen, but I can’t read the amount. I would ask you for it."
         case nil: "I couldn’t find a payment there. Try the screen that says it’s paid."
         }
     }

@@ -9,6 +9,9 @@ struct ReadScreenIntent: AppIntent {
     @Parameter(title: "Screenshot", supportedContentTypes: [.image], inputConnectionBehavior: .connectToPreviousIntentResult)
     var screenshot: IntentFile
 
+    @Parameter(title: "Amount")
+    var amount: Double?
+
     @Parameter(title: "What was it for?")
     var purpose: Purpose?
 
@@ -20,7 +23,13 @@ struct ReadScreenIntent: AppIntent {
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let store = Store.shared
         let lines = try await ScreenReader.lines(in: screenshot.data)
-        let receipt = store.take(Screen(lines))
+        var screen = Screen(lines)
+        if screen == .noAmount {
+            let amount = try await $amount.requestValue("I couldn’t read the amount. How much was it?")
+            guard amount > 0, amount < 1_000_000_000 else { return .result(dialog: "Nothing was saved.") }
+            screen = Screen(lines, amount: Int((amount * 100).rounded()))
+        }
+        let receipt = store.take(screen)
         store.change { $0.usedDoubleTap = true }
         // Saved by now, so nothing is lost when nobody answers.
         if var payment = receipt.unsure {

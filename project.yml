@@ -30,4 +30,15 @@ targets:
           UIColorName: Ground
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIUserInterfaceStyle: Light
-    scheme: {}
+    scheme:
+      testTargets: [KitWalk]
+  KitWalk:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Walk]
+    dependencies:
+      - target: Kit
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: app.kit.saver.walk
+      GENERATE_INFOPLIST_FILE: "YES"
+      SWIFT_VERSION: "5.0"

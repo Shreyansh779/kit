@@ -11,7 +11,7 @@ struct BuiltShelf: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: 3), spacing: 14) {
                 ForEach(goals) { goal in
                     Button { panel = .goal(goal) } label: {
-                        VStack(spacing: 6) {
+                        VStack(alignment: .leading, spacing: 6) {
                             KitPicture(art: KitShelf.shared.art(goal.kit))
                                 .padding(12)
                                 .frame(height: 96)

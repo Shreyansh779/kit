@@ -24,10 +24,11 @@ struct EntryRow: View {
     }
 
     private var title: String {
-        switch entry.kind {
-        case .saved: store.ledger.goals.first { $0.id == entry.goal }.map { "\($0.name) kit" } ?? "Saved"
+        let goal = store.ledger.goals.first { $0.id == entry.goal }?.name
+        return switch entry.kind {
+        case .saved: goal.map { "\($0) kit" } ?? "Saved"
         case .received: entry.name ?? "Money in"
-        case .paid: entry.name ?? "Payment"
+        case .paid: entry.name ?? goal ?? "Payment"
         }
     }
 

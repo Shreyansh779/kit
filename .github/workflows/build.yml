@@ -30,6 +30,20 @@ jobs:
           name: pictures
           path: build/pictures
 
+  # The same code as in Kit.ipa, used by hand in a simulator.
+  walk:
+    runs-on: xcode-27
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: bash Tools/project.sh
+      - run: xcodebuild test -project Kit.xcodeproj -scheme Kit -configuration Release -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' -derivedDataPath build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: walk
+          path: build/walk
+
   ipa:
     runs-on: xcode-27
     timeout-minutes: 20

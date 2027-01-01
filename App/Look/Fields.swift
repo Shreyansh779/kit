@@ -13,6 +13,8 @@ struct AmountField: View {
         HStack(spacing: 4) {
             Text("₹").accessibilityHidden(true)
             TextField(label, text: $text, prompt: Text("0").foregroundStyle(.quietInk.opacity(0.5)))
+                // A text field with an example in it doesn't pass its title on to VoiceOver.
+                .accessibilityLabel(label)
                 .keyboardType(.decimalPad)
                 .focused($isFocused)
         }
@@ -32,6 +34,7 @@ struct WordField: View {
 
     var body: some View {
         TextField(label, text: $text, prompt: Text(example).foregroundStyle(.quietInk.opacity(0.7)))
+            .accessibilityLabel(label)
             .font(.text(19, .bold))
             .submitLabel(.done)
             .padding(.horizontal, 18)

@@ -1,11 +1,5 @@
 import Foundation
 
-/// A line of text on a screenshot, and how tall it is next to the others.
-struct ScreenLine: Equatable, Sendable {
-    let text: String
-    var height = 1.0
-}
-
 /// What a UPI app's screen says.
 enum Screen: Equatable, Sendable {
     struct Payment: Equatable, Sendable {
@@ -20,8 +14,11 @@ enum Screen: Equatable, Sendable {
     case balance(Int)
     /// Failed or still waiting, so no money moved yet.
     case notDone
+    /// A payment or a balance whose amount couldn't be read.
+    case noAmount
 
-    init?(_ lines: [ScreenLine], now: Date = .now) {
+    /// The amount is only given when the person had to type it.
+    init?(_ lines: [ScreenLine], amount typed: Int? = nil, now: Date = .now) {
         let all = lines.map { $0.text.lowercased() }.joined(separator: "\n")
         func says(_ phrases: String...) -> Bool { phrases.contains { all.contains($0) } }
 
@@ -29,16 +26,21 @@ enum Screen: Equatable, Sendable {
             self = .notDone
             return
         }
-        guard let amount = Self.amount(in: lines) else { return nil }
 
+        let amount = typed ?? Self.amount(in: lines)
         let firstSide = lines.lazy.map { $0.text.lowercased() }.first { $0.hasPrefix("to") || $0.hasPrefix("from") }
         let wentWell = says("completed", "successful", "payment success")
         let cameIn = says("received from", "you received", "money received", "payment received", "credited to")
             || wentWell && firstSide?.hasPrefix("from") == true
         let wentOut = says("paid to", "paid success", "sent to", "money sent", "sent success", "you paid", "debited from") || wentWell
 
-        if !cameIn && !wentOut {
-            guard says("available balance", "account balance", "bank balance", "your balance", "current balance", "balance:", "balance is") else { return nil }
+        let isPayment = cameIn || wentOut
+        guard isPayment || says("available balance", "account balance", "bank balance", "your balance", "current balance", "balance:", "balance is") else { return nil }
+        guard let amount else {
+            self = .noAmount
+            return
+        }
+        guard isPayment else {
             self = .balance(amount)
             return
         }
@@ -51,14 +53,13 @@ enum Screen: Equatable, Sendable {
         self = cameIn ? .received(payment) : .paid(payment)
     }
 
-    /// The tallest amount with a rupee sign, or the tallest line that is only a number.
+    /// The tallest amount with a rupee sign. Nil when it isn't clear, so that a wrong one is never saved.
     private static func amount(in lines: [ScreenLine]) -> Int? {
-        let marked = lines.compactMap { line in Self.amount(in: line.text).map { (amount: $0, height: line.height) } }
-        let bare = lines.compactMap { line -> (amount: Int, height: Double)? in
-            guard let hit = line.text.wholeMatch(of: /\W{0,2}([0-9][0-9,]{0,9}(?:\.[0-9]{1,2})?)/), let amount = paise(String(hit.1)) else { return nil }
-            return (amount, line.height)
-        }
-        return (marked.isEmpty ? bare : marked).max { $0.height < $1.height }?.amount
+        let amounts = lines.filter { $0.text.contains("₹") || amount(in: $0.text) != nil }
+        guard let tallest = amounts.max(by: { $0.box.height < $1.box.height }) else { return nil }
+        // A much bigger number without a sign is the real amount, and its first digit may be the sign.
+        let isHidden = lines.contains { $0.box.height > tallest.box.height * 1.5 && $0.text.contains(/^\W*\w?\s?[0-9][0-9,.]*$/) }
+        return isHidden ? nil : amount(in: tallest.text)
     }
 
     static func amount(in text: String) -> Int? {
