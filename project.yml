@@ -16,6 +16,8 @@ targets:
       PRODUCT_BUNDLE_IDENTIFIER: app.kit.saver
       # Not "Kit", which is a type in the app.
       PRODUCT_MODULE_NAME: KitSaver
+      # Prepares spoken phrases. Kit has none, and the step fails in Xcode 27.1.
+      APP_SHORTCUTS_ENABLE_FLEXIBLE_MATCHING: "NO"
       TARGETED_DEVICE_FAMILY: "1"
     info:
       path: build/Info.plist

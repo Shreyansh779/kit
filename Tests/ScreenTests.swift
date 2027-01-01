@@ -65,7 +65,7 @@ func otherNotificationsAreIgnored(text: String) {
 }
 
 /// Draws a payment screen and reads it back with the phone's own text reader.
-@Test(arguments: ["₹80", "₹1,250", "₹20.50", "₹7", "₹18,375.20", "₹2,000"])
+@Test(.serialized, arguments: ["₹80", "₹1,250", "₹20.50", "₹7", "₹18,375.20", "₹2,000"])
 func aDrawnScreenIsReadRight(amount: String) async throws {
     let image = draw([(amount, 130), ("Paid to Corner Juice", 52), ("UPI transaction ID", 34), ("700112345678", 34)])
     let lines = try await ScreenReader.lines(in: image)
