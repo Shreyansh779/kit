@@ -134,7 +134,7 @@ final class FirstDayTest: XCTestCase {
         let soon = time.string(from: .now.addingTimeInterval(150)).split(separator: " ").map(String.init)
         app.datePickers.firstMatch.buttons.firstMatch.tap()
         XCTAssert(app.pickerWheels.firstMatch.waitForExistence(timeout: 5))
-        for (wheel, value) in zip(app.pickerWheels.allElementsBoundByIndex, [soon[0], soon[1], soon[2].lowercased()]) { wheel.adjust(toPickerWheelValue: value) }
+        for (wheel, value) in zip(app.pickerWheels.allElementsBoundByIndex, [soon[0], soon[1], soon[2]]) { wheel.adjust(toPickerWheelValue: value) }
         try look("6-time")
         app.buttons["PopoverDismissRegion"].firstMatch.tap()
         reach(app.buttons["Done"]).tap()
