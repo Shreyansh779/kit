@@ -245,7 +245,7 @@ trimmer|trimmer
 hair dryer|hair dryer
 hair straightener|hair dryer
 sunglasses|sunglasses
-wallet|handbag
+wallet|wallet
 skateboard|skateboard
 cycle|bicycle
 trip to manali|mountains
@@ -278,7 +278,7 @@ saree|saree
 makeup|make-up
 nail art|make-up
 gym membership|dumbbells
-football shoes|football
+football shoes|football boots
 badminton racket|badminton racket
 cricket bat|cricket bat
 carrom|board game
@@ -304,3 +304,28 @@ gift for gf|gift box
 scooty|scooter
 helmet|helmet
 project kit|
+check shirt|shirt
+black dress for freshers party|dress
+gym shorts|shorts
+new joggers|track pants
+christmas sweater|sweater
+north face puffer|puffer jacket
+leather jacket|leather jacket
+varsity jacket|varsity jacket
+trench coat|coat
+beanie for manali|beanie
+pashmina shawl for mummy|scarf
+nike socks|socks
+leather belt|belt
+birkenstocks|slides
+chappal|flip-flops
+pleated skirt|skirt
+crop top|top
+sherwani for bhaiya ki shaadi|sherwani
+kolhapuri chappal|juttis
+football studs|football boots
+dungarees|dungarees
+boxing gloves|dumbbells
+diamond studs|earrings
+fancy dress competition|costume mask
+dress shoes|formal shoes

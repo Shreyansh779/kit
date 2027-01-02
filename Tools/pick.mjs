@@ -45,9 +45,9 @@ water bottle: bottle, water bottle, stanley, stanley cup, tumbler, sipper, owala
 kettle: kettle, electric kettle, maggi maker, egg boiler
 t-shirt: t shirt, tshirt, tee, tees, oversized tshirt, graphic tee, polo tshirt, polo shirt
 jersey: jersey, football jersey, cricket jersey, rcb jersey, csk jersey, india jersey, basketball jersey
-jeans: jeans, baggy jeans, cargo, cargo pants, joggers, trousers, pants, track pants, levis
-cap: cap, hat, beanie, new era, snapback
-clogs: crocs, clogs, slides, slippers, flip flops, chappal, birkenstock, sandals
+jeans: jeans, baggy jeans, cargo, cargo pants, trousers, pants, levis
+cap: cap, hat, new era, snapback
+clogs: crocs, clogs
 pizza: pizza, dominos, ~food, eating out, burger, biryani, momos, shawarma, buffet, foodie, pizza party, ~treat, mcdonalds, kfc
 bubble tea: bubble tea, boba, iced coffee, cold coffee, starbucks, matcha, milkshake, cafe hopping
 teddy bear: teddy, teddy bear, soft toy, plushie, plush, stuffed toy, labubu, squishmallow, jellycat
@@ -99,19 +99,41 @@ house: ~house, ~home, flat, ~ghar, makaan, plot, zameen, home loan, apartment, l
 keys: rent, deposit, ~pg, hostel, move out, moving out, shifting, brokerage, packers and movers, relocation
 paint roller: renovation, ~paint, ghar ka paint, interior, room makeover, ~decor, makeover, home decor, wallpaper, bathroom, modular kitchen
 sneakers: sneaker, shoe, jordan, nike, adidas, puma, new balance, yeezy, converse, air force, air max, dunk, samba, asics, ~vans, kicks, onitsuka, hoka, salomon, skechers, running shoes, gym shoes
-boots: boots, timberland, doc martens, dr martens, chelsea boots, trekking shoes, hiking shoes, football studs
-formal shoes: formal shoes, loafer, jutti
+boots: boots, timberland, doc martens, dr martens, chelsea boots, trekking shoes, hiking shoes
+formal shoes: formal shoes, loafer, dress shoes
 heels: heel, stiletto, sandal, wedges, louboutin, jimmy choo
 wristwatch: watch, rolex, titan, casio, g shock, gshock, seiko, tissot, fossil, omega, ghadi, hmt, tag heuer, daniel wellington, moonswatch, tudor, cartier, longines
 sunglasses: sunglasses, ray ban, rayban, goggles, oakley, wayfarer, aviators
-handbag: handbag, ~bag, purse, michael kors, gucci, louis vuitton, lv, tote, ~wallet, birkin, hidesign, kate spade, sling bag, prada, coach bag, ysl, dior bag, chanel bag, ~coach
+handbag: handbag, ~bag, purse, michael kors, gucci, louis vuitton, lv, tote, birkin, hidesign, kate spade, sling bag, prada, coach bag, ysl, dior bag, chanel bag, ~coach
 backpack: backpack, rucksack, school bag, laptop bag, office bag, wildcraft
-jacket: jacket, coat, leather jacket, shirt, ~clothes, ~shopping, ~kapde, zara, uniqlo, north face, winter clothes, wardrobe upgrade, new wardrobe, myntra
-hoodie: hoodie, sweatshirt, sweater, pullover, tracksuit
-suit: suit, sherwani, blazer, tuxedo, bandhgala, manyavar, formals
+jacket: jacket, denim jacket, ~clothes, ~shopping, ~kapde, zara, uniqlo, wardrobe upgrade, new wardrobe, myntra
+hoodie: hoodie, sweatshirt, tracksuit
+suit: suit, blazer, tuxedo, formals
 kurta: kurta, kurti, pathani, salwar, chikankari
-lehenga: lehenga, lehnga, ~dress, gown, anarkali, ~outfit, sabyasachi, sharara, chaniya choli, wedding dress, wedding outfit, farewell dress
+lehenga: lehenga, lehnga, gown, anarkali, ~outfit, sabyasachi, sharara, chaniya choli, wedding dress, wedding outfit, farewell dress
 saree: saree, sari, kanjivaram, banarasi, paithani, ~silk
+shirt: shirt, formal shirt, check shirt, flannel, linen shirt, cuban shirt, hawaiian shirt, denim shirt
+dress: dress, frock, sundress, maxi dress, bodycon, party dress, black dress, prom dress, one piece dress
+shorts: shorts, gym shorts, swim shorts, boxer shorts
+track pants: track pants, trackpants, joggers, sweatpants, lowers, pyjama, pajama, leggings, yoga pants, gym clothes, gym wear
+sweater: sweater, cardigan, pullover, jumper, woollen, woolen, knitwear
+puffer jacket: puffer, puffer jacket, down jacket, winter jacket, winter clothes, winter wear, north face, parka
+leather jacket: leather jacket, biker jacket
+varsity jacket: varsity, varsity jacket, bomber jacket, letterman, college jacket
+coat: coat, trench coat, overcoat, raincoat
+beanie: beanie, woollen cap, winter cap, ~gloves, mittens
+scarf: scarf, muffler, ~stole, shawl, dupatta, pashmina
+socks: socks
+belt: belt
+slides: slides, sliders, sandals, birkenstock
+flip-flops: flip flops, flip flop, chappal, slippers
+skirt: skirt
+top: crop top, tank top, tube top, corset, tops, ~top
+sherwani: sherwani, bandhgala, manyavar, achkan, nehru jacket
+juttis: jutti, mojari, kolhapuri
+football boots: football boots, football studs, football shoes, cleats, turf shoes
+dungarees: dungaree, overalls, jumpsuit, romper
+wallet: wallet, card holder, cardholder
 ring: ring, engagement ring, ~diamond, solitaire, proposal, propose, moissanite, angoothi, ~platinum
 necklace: necklace, ~chain, gold chain, silver chain, mangalsutra, jewellery, jewelry, pendant, locket, bracelet, bangle, kangan, payal, anklet, kada, tanishq, pandora
 earrings: earring, jhumka, jhumke, piercing, nose pin, nose ring, diamond studs
