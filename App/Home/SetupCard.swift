@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Asks about the next thing that isn't set up, one at a time. When all of it is, it says what to do after paying.
+/// Asks about the next thing that isn't set up, one at a time. Gone when all of it is.
 struct SetupCard: View {
     @Environment(Store.self) private var store
     @Binding var panel: Panel?
@@ -25,11 +25,11 @@ struct SetupCard: View {
             .padding(.leading, 16)
             .padding(.trailing, 2)
             .background(.white, in: .rect(cornerRadius: 20))
-        } else {
+        } else if !store.ledger.isReady(.paid) {
             HStack(spacing: 12) {
                 Image(systemName: "iphone.radiowaves.left.and.right").font(.system(size: 22, weight: .semibold)).accessibilityHidden(true)
                 Text("Just paid? Double-tap the back of your phone").font(.text(16, .semibold)).frame(maxWidth: .infinity, alignment: .leading)
-                Button(store.ledger.isReady(.paid) ? "Try it" : "Set it up") { panel = .guide(.paid) }.buttonStyle(.orange)
+                Button("Set it up") { panel = .guide(.paid) }.buttonStyle(.orange)
             }
             .padding(10)
             .padding(.leading, 6)

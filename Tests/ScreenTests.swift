@@ -118,14 +118,32 @@ func theDateOnTheScreenIsUsed(daysAgo: Int, withYear: Bool) {
     ("₹1,500 received from Ravi Kumar", 150_000, "Ravi Kumar"),
     ("Payment received\nRs. 20 from RAVI KUMAR in your bank account", 2000, "Ravi Kumar"),
     ("You received ₹500 from Ravi. Tap to view.", 50_000, "Ravi"),
-])
-func moneyInNotifications(text: String, amount: Int, name: String) {
+    ("Received ₹250 from Ravi Kumar\nDeposited in your State Bank Of India - 1234", 25_000, "Ravi Kumar"),
+    ("RAVI KUMAR has sent ₹3,000 to your bank account", 300_000, "Ravi Kumar"),
+    ("Ravi Kumar transferred Rs.90 to you", 9000, "Ravi Kumar"),
+    ("You have received ₹1,000 from Ravi Kumar (UPI Ref: 700112345678)", 100_000, "Ravi Kumar"),
+    ("Ravi Kumar paid you ₹250 for the electricity bill", 25_000, "Ravi Kumar"),
+    ("Ravi Kumar paid you ₹250\nYour loan, as requested", 25_000, "Ravi Kumar"),
+    ("Received ₹500", 50_000, nil),
+    ("You’ve received ₹50.50", 5050, nil),
+    ("₹2,500 sent to you", 250_000, nil),
+    ("Refund of ₹499 has been credited to your account", 49_900, nil),
+    ("Dear SBI UPI User, ur A/cX1234 credited by Rs500 on 02Jan27", 50_000, nil),
+] as [(String, Int, String?)])
+func moneyInNotifications(text: String, amount: Int, name: String?) {
     #expect(Screen.Payment(notification: text) == .init(amount: amount, name: name))
 }
 
 @Test(arguments: [
     "Get ₹100 cashback on your next recharge", "Ravi requested ₹500 from you", "You paid ₹80 to Corner Juice",
     "Your electricity bill of ₹900 is due", "You received a scratch card",
+    "Instant loan\n₹50,000 credited to your bank account", "₹50,000 credited to your account in 5 minutes", "Get ₹50,000 credited to your account",
+    "Want ₹50,000 credited to your account?", "₹5 lakh credited to your account", "₹500 will be credited to your account in 3 days",
+    "Salary credited to your account? Start saving with ₹500", "Money received from Dad? Put ₹500 in gold", "You received ₹12,000 this month",
+    "You have received a ₹200 gift card", "You've received ₹100 off on your next order", "Your friend sent you ₹51 cashback",
+    "Ravi has sent you ₹500 collect request", "Ravi received ₹101 from PhonePe. Your turn", "Cashback\nYou received ₹21 from PhonePe",
+    "We have received your payment of ₹299", "Payment of ₹299 received. Thank you", "Received ₹299 for your mobile number",
+    "New bill received\n₹1,240 from City Power", "₹500 received by Ravi Kumar", "Your order of ₹499 is received",
 ])
 func otherNotificationsAreIgnored(text: String) {
     #expect(Screen.Payment(notification: text) == nil)

@@ -146,19 +146,37 @@ enum Screen: Equatable, Sendable {
 }
 
 extension Screen.Payment {
-    /// Money that came in, from a UPI app's notification. Nil for offers, requests and anything else.
+    /// Money that came in, from a UPI app's notification. Nil for ads, bills, requests and anything else.
+    /// Ads say "received" and "credited" too, so only a plain sentence counts. The balance check finds what this misses.
     init?(notification text: String) {
-        let lower = text.lowercased()
-        let cameIn = ["received", "sent you", "has sent", "paid you", "credited", "deposited"].contains { lower.contains($0) }
-        let isNoise = ["request", "cashback", "reward", "offer", "voucher", "coupon", "up to", "upto", "failed", "debited", "you paid", "paid to", "sent to", " due"].contains { lower.contains($0) }
-        guard cameIn, !isNoise, let amount = Screen.amount(in: text) else { return nil }
+        guard let amount = Screen.amount(in: text) else { return nil }
+        // With every amount down to "₹", the sentences below stay short.
+        let said = text.replacing(/(?i)(?:₹|\brs\.?|\binr)\s*[0-9][0-9,]*(?:\.[0-9]+)?(?:\/-)?/, with: "₹")
+        // "Ravi paid you ₹" or "received ₹ from Ravi". What follows is Ravi's own note, which can say anything.
+        let named = said.firstMatch(of: /(?i)\b(?:sent|paid|transferred) (?:you ₹|₹ to your?\b)(?: (?!for\b)\w+){0,4}\??/)?.range
+            ?? said.firstMatch(of: /(?i)(?:^|[^A-Za-z ] ?|\b(?:you(?:['’]ve| have)?(?: just)?|payment|money|amount|transfer|been|was|is|successfully) )received\b[^?]{0,60}\bfrom\b[^.!?\n]*\??/)?.range
+        let nameless = [
+            /(?i)(?:^|[^A-Za-z ] ?|\b(?:you(?:['’]ve| have)?(?: just)?|money|amount) )received\W{1,3}(?:a payment of )?₹(?! (?:this|for|towards|against)\b)/,
+            /(?i)₹ (?:(?:has|been|was|is|successfully) )*(?:sent to you|received(?! (?:by|for|towards|against)\b))\b/,
+            /(?i)₹[^.!?\n]{0,30}\b(?:credited|deposited|refunded) (?:in|to|into)\b[^.!?\n]{0,25}\b(?:account|acct|a\/c|bank)\b/,
+            /(?i)\b(?:account|acct|a\/c)[^!?\n]{0,30}\bcredited (?:with|by|for) ₹/,
+        ]
+        guard named != nil || nameless.contains(where: { said.contains($0) }) else { return nil }
+        let noise = [
+            // Money that went out, or isn't there yet.
+            /(?i)\b(?:request\w*|debited|failed|declined|reversed|received by|your payment|from (?:your?|us)|(?:will|can|could|may|to) be|you(?:['’]ve| have)? (?:paid|sent|transferred)|(?:paid|sent) to (?!you)|(?:payment|order) of ₹[^.!?\n]{0,15}received(?!\sfrom))\b/,
+            // Ads and bills.
+            /(?i)\?|\bget ₹|\b(?:cash ?back|rewards?|offers?|vouchers?|coupons?|scratch|gift cards?|coins|points|claim|up ?to|loans?|approved|eligible|apply|instant(?:ly)?|minutes?|mins|win|won|earn|refer|off|bonus|gold|invest\w*|lakhs?|crores?|limit|worth|wallet|bills?|recharge|premium|emi|due)\b/,
+        ]
+        let sentence = said[..<(named?.upperBound ?? said.endIndex)]
+        guard !noise.contains(where: { sentence.contains($0) }) else { return nil }
         self.init(amount: amount, name: Self.sender(in: text))
     }
 
     private static func sender(in text: String) -> String? {
         for line in text.split(separator: "\n") {
-            let named = line.firstMatch(of: /(?i)\bfrom\s+(.+?)(?:\s+(?:in|to|on|via|using|for|at)\b.*|[.!,].*)?$/)?.1
-                ?? line.firstMatch(of: /(?i)^(.+?)\s+(?:has\s+)?(?:sent|paid)\b/)?.1
+            let named = line.firstMatch(of: /(?i)\bfrom\s+(.+?)(?:\s+(?:in|to|on|via|using|for|at)\b.*|\s*[.!,(].*)?$/)?.1
+                ?? line.firstMatch(of: /(?i)^(.+?)\s+(?:has\s+)?(?:sent|paid|transferred)\b/)?.1
             if let named, let name = Screen.name(after: "from", in: ["from \(named)"]) { return name }
         }
         return nil

@@ -125,7 +125,7 @@ final class FirstDayTest: XCTestCase {
         reach(app.buttons["I added it"]).tap()
         XCTAssert(text("Should Kit ask").waitForExistence(timeout: 5))
         app.buttons["Later"].tap()
-        XCTAssert(text("Just paid?").waitForExistence(timeout: 5))
+        XCTAssert(text("Should Kit ask").waitForNonExistence(timeout: 5))
 
         app.buttons["Settings"].tap()
         app.buttons["Reminders"].tap()

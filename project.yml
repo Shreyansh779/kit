@@ -5,8 +5,8 @@ options:
     iOS: "18.0"
 settings:
   SWIFT_VERSION: "6.0"
-  MARKETING_VERSION: "1.4"
-  CURRENT_PROJECT_VERSION: "5"
+  MARKETING_VERSION: "1.5"
+  CURRENT_PROJECT_VERSION: "6"
 targets:
   Kit:
     type: application
