@@ -78,7 +78,7 @@ struct ChipButton: ButtonStyle {
         configuration.label
             .font(.text(16, .bold))
             .lineLimit(1)
-            .minimumScaleFactor(0.8)
+            .minimumScaleFactor(0.6)
             .foregroundStyle(isOn ? .white : .ink)
             .padding(.horizontal, 8)
             .frame(maxWidth: .infinity, minHeight: 46)

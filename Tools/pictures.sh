@@ -19,7 +19,7 @@ picture() {
     [ "$(stat -f %z "$folder/${2:-$1}.png")" -lt 100000 ] || break
   done
   # Once more, when what was moving has come to rest.
-  sleep 1
+  sleep 3
   xcrun simctl io "$phone" screenshot "$folder/${2:-$1}.png" 2> /dev/null
 }
 
@@ -31,11 +31,12 @@ open home
 sleep 8
 
 if [ "$text" = large ]; then
-  for screen in home question spending kits pay received reminders setup; do picture "$screen" "$screen-large"; done
+  for screen in home question spending kits pay received setup reminders; do picture "$screen" "$screen-large"; done
   exit
 fi
 
-for screen in home question spending kits pay add goal balance history guide received forgot reminders tempted settings setup; do picture "$screen"; done
+# Reminders last: iOS asks for permission there, and that question stays on top.
+for screen in home question spending kits pay add goal balance history guide received forgot tempted settings setup reminders; do picture "$screen"; done
 
 xcrun simctl io "$phone" recordVideo --codec=h264 --force "$folder/snap.mp4" 2> /dev/null &
 film=$!
