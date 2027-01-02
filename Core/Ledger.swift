@@ -23,6 +23,8 @@ struct Ledger: Codable, Equatable, Sendable {
     var tipUntil: Date?
     /// Nil until someone has answered whether they want reminders.
     var nudges: Nudges?
+    /// How many kits there were when the goals last looked for theirs.
+    var kits: Int?
 
     /// The entry as it was kept, or nil when this payment is already here.
     @discardableResult
@@ -109,6 +111,16 @@ struct Ledger: Codable, Equatable, Sendable {
     mutating func showFirst(_ goal: Goal) {
         goals.removeAll { $0.id == goal.id }
         goals.insert(goal, at: 0)
+    }
+
+    /// Goals that had to make do with the piggy bank look again when an update brings more kits.
+    /// Only then, so a piggy bank picked by hand stays.
+    mutating func lookForKits(outOf count: Int, pick: (String) -> String?) {
+        guard kits != count else { return }
+        kits = count
+        for index in goals.indices where goals[index].kit == "piggy bank" {
+            goals[index].kit = pick(goals[index].name) ?? "piggy bank"
+        }
     }
 
     /// What this shop was for last time, or a guess from its name.

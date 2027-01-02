@@ -32,3 +32,16 @@ private func resource<T: Decodable>(_ name: String, as type: T.Type) throws -> T
         #expect(picker.pick(pair[0]) ?? "" == pair[1], "\(pair[0])")
     }
 }
+
+@Test func goalsFromBeforeAnUpdateFindTheirNewKit() throws {
+    let picker = KitPicker(try resource("words.json", as: [KitPicker.Words].self))
+    var ledger = Ledger()
+    ledger.goals = [("Valorant skin", "piggy bank"), ("Emergency money", "piggy bank"), ("Hoodie", "sofa")].map { Goal(name: $0, kit: $1, price: 1_800_00) }
+    ledger.lookForKits(outOf: 208, pick: picker.pick)
+    #expect(ledger.goals.map(\.kit) == ["rifle skin", "piggy bank", "sofa"])
+
+    // Picked by hand afterwards, with no new kits since.
+    ledger.goals[0].kit = "piggy bank"
+    ledger.lookForKits(outOf: 208, pick: picker.pick)
+    #expect(ledger.goals[0].kit == "piggy bank")
+}
