@@ -38,8 +38,8 @@ struct FavePage {
         let sign = shapes[at], next = shapes[at + 1], before = at > 0 ? shapes[at - 1].maxX : 0
         // It stands close to a digit. Farther from anything else, or it's a small letter in a word.
         guard next.height > last.height * 0.85, next.minX - sign.maxX < last.height / 4, sign.minX - before > last.height / 2,
-              // A capital letter is 0.7 of its font's size.
-              let font = CTFontCreateUIFontForLanguage(.emphasizedSystem, sign.height / 0.7, nil) else { return hasArrow }
+              // As tall as the digits, which are 0.7 of their font's size.
+              let font = CTFontCreateUIFontForLanguage(.emphasizedSystem, last.height / 0.7, nil) else { return hasArrow }
 
         cover(sign)
         darken(CGRect(x: sign.maxX, y: last.minY, width: last.maxX - sign.maxX, height: last.height).insetBy(dx: -2, dy: -last.height / 4))

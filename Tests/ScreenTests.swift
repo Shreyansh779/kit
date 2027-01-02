@@ -56,6 +56,8 @@ private func page(_ rows: (text: String, y: Double, height: Double)..., green: B
     ("R 20.50", "₹20.50", "R ₹20.50"),
     ("799.00", "₹१9.००", "₹99.00"),
     ("You paid 280 to Illiyas Kirana", "You paid ₹80 to llliyas Kirana", "You paid ₹80 to Illiyas Kirana"),
+    ("· 1,100", "₹1.100", "· ₹1,100"),
+    ("71,100", "₹1100", "₹1,100"),
 ])
 func bothReadingsMakeOneAmount(english: String, hindi: String, result: String) {
     #expect(ScreenLine.merged(english: [ScreenLine(text: english)], hindi: [ScreenLine(text: hindi)]) == [ScreenLine(text: result)])
@@ -64,10 +66,11 @@ func bothReadingsMakeOneAmount(english: String, hindi: String, result: String) {
 @Test func anAmountOnlyOneReadingSawCountsWhenItIsClear() {
     #expect(ScreenLine.merged(english: [], hindi: [ScreenLine(text: "₹7")]) == [ScreenLine(text: "₹7")])
     #expect(ScreenLine.merged(english: [], hindi: [ScreenLine(text: "₹१")]) == [ScreenLine(text: "₹?")])
+    #expect(Screen.amount(in: "₹1.250") == nil)
 }
 
 /// A wrong amount must never be saved, not even when a smaller one on the same screen is clear.
-@Test(arguments: [("2180", "₹80"), ("R18,375.20", "₹18,37520"), ("21,250", "1,250")])
+@Test(arguments: [("2180", "₹80"), ("R18,375.20", "₹18,37520"), ("21,250", "1,250"), ("1,250", "₹250"), ("20,50", "₹2050"), ("20.500", "₹20.500")])
 func anAmountInDoubtIsAskedFor(english: String, hindi: String) {
     let words = ["Paid to Corner Juice", "700112345678", "₹5 cashback"].map { ScreenLine(text: $0, box: CGRect(x: 0, y: 0, width: 1, height: 0.02)) }
     let box = CGRect(x: 0, y: 0.5, width: 1, height: 0.1)

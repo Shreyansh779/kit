@@ -81,8 +81,9 @@ enum Screen: Equatable, Sendable {
         return isHidden ? nil : tallest
     }
 
+    /// Nil for "₹1.250", which is a misread ₹1,250 and not ₹1.25.
     static func amount(in text: String) -> Int? {
-        text.firstMatch(of: /(?:₹|\brs\.?|\binr)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/.ignoresCase()).flatMap { paise(String($0.1)) }
+        text.firstMatch(of: /(?:₹|\brs\.?|\binr)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)(?![.,]?[0-9])/.ignoresCase()).flatMap { paise(String($0.1)) }
     }
 
     /// "Paid to Corner Juice", "To: Corner Juice", or "Paid to" with the name further down.
