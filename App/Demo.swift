@@ -17,6 +17,10 @@ enum Demo {
         let emergency = Goal(name: "Emergency money", kit: "piggy bank", price: 10_000_00)
         var ledger = Ledger(balance: 18_375_00, checked: date(14, 13, 40), budget: 17_000_00, started: date(1, 9, 0, month: 12, year: 2026))
         ledger.goals = [headphones, trip, emergency]
+        if screen != "question" {
+            ledger.made = Set(Shortcut.allCases.map(\.rawValue))
+            ledger.nudges = Nudges()
+        }
         ledger.entries = [
             saved(3615, headphones, date(20, 18, 0, month: 12, year: 2026)), saved(985, headphones, date(9, 19, 0)),
             saved(2500, trip, date(24, 18, 0, month: 12, year: 2026)), saved(500, trip, date(10, 19, 0)),
@@ -33,6 +37,9 @@ enum Demo {
         ledger.entries += (0..<18).map { paid(45, "Metro", .travel, date($0 < 14 ? 14 - $0 : 27 - $0, $0 < 14 ? 9 : 19, 5)) }
         return ledger
     }
+
+    /// Three UPI apps that a simulator doesn't have.
+    static var apps: [UPIApp]? { isOn ? Array(UPIApp.all.prefix(3)) : nil }
 
     private static func paid(_ rupees: Int, _ shop: String, _ purpose: Purpose, _ date: Date) -> Entry {
         Entry(kind: .paid, amount: rupees * 100, date: date, name: shop, purpose: purpose)

@@ -35,7 +35,10 @@ enum Reminders {
         cancel(ids)
         for (id, left) in zip(ids, ledger.leftovers()) {
             let streak = ledger.streak(before: left.evening)
-            let text = ledger.goalToFill.map { "Put it in your \($0.name) kit?\(streak > 0 ? " That makes \(streak + 1) days in a row." : "")" }
+            let text = ledger.goalToFill.map { goal in
+                let question = left.fits < left.amount ? "Put \(rupees(left.fits)) in your \(goal.name) kit and it’s done?" : "Put it in your \(goal.name) kit?"
+                return streak > 0 ? "\(question) That makes \(streak + 1) days in a row." : question
+            }
             add(id, title: "\(rupees(left.amount)) left today", text: text ?? "Start a kit with it?",
                 at: Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: left.evening),
                 buttons: text == nil ? nil : .leftover, amount: left.amount)

@@ -187,8 +187,9 @@ private func january(_ day: Int, _ hour: Int = 12, _ minute: Int = 0) -> Date {
     var ledger = Ledger(budget: 3_100_000, started: january(1).addingTimeInterval(-90 * 86_400))
     let goal = Goal(name: "Headphones", kit: "headphones", price: 50_000)
     ledger.goals = [goal]
+    ledger.nudges = Nudges()
     let evening = january(1, 21, 30)
-    #expect(ledger.leftover(on: evening, calendar: calendar) == 50_000)
+    #expect(ledger.leftovers(from: january(1), calendar: calendar).first == Leftover(evening: evening, amount: 100_000, fits: 50_000))
 
     // Answered after midnight, and after another payment: it still comes out of that evening's money.
     ledger.add(Entry(kind: .paid, amount: 90_000, date: january(1, 22)))

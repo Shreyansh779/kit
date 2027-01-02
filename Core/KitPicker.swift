@@ -13,7 +13,7 @@ struct KitPicker: Sendable {
     private let known: Set<String>
     /// Ordinary words that look like a typo of something else.
     private let ignored: Set<String> = [
-        "insta", "place", "money", "month", "after", "first", "friend", "friends", "sister", "brother", "something",
+        "insta", "project", "place", "money", "month", "after", "first", "friend", "friends", "sister", "brother", "something",
         "saving", "savings", "paise", "karna", "chahiye", "apna", "mera", "naya", "white", "black",
     ]
 

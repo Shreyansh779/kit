@@ -62,7 +62,7 @@ subscription: subscription, spotify, youtube premium, apple music, discord nitro
 photo wall: room decor, photo wall, hostel decor, hostel room, hostel stuff, dorm, dorm decor, fairy lights, polaroids, poster, wall art, tapestry, led strip, ~aesthetic room
 TV: tv, television, oled, smart tv, bravia, netflix
 projector: projector
-power bank: power bank, powerbank, charger, inverter, generator, solar, ups
+power bank: power bank, powerbank, charger, extension board, inverter, generator, solar, ups
 wifi router: wifi, router, broadband, ~internet
 street motorbike: ktm, duke, ~bike, motorbike, motorcycle, ~honda, honda shine, mt15, mt 15, ~yamaha, apache, pulsar, dominar, splendor, gixxer, hornet, raider, ns200, ns 200, xpulse, fz, ronin, g310
 sports bike: sports bike, superbike, r15, ninja, kawasaki, rs457, rs 457, aprilia, rc 390, rc390, r3, r1, zx4r, zx10r, hayabusa, busa, ducati, karizma, panigale, cbr
@@ -187,7 +187,7 @@ costume mask: cosplay, costume, halloween, fancy dress, lightsaber
 puppy: puppy, pup, dog, labrador, golden retriever, husky, beagle, ~pet, kutta, vet, pug, shih tzu, pomeranian, german shepherd, corgi, neuter, rabbit, hamster, parrot
 kitten: kitten, persian cat, billi, cat, maine coon
 fish tank: ~fish, fish tank, aquarium, planted tank, ~tank, betta, aquascape, turtle`;
-const STOP=new Set('insta place money month after first friend friends sister brother something saving savings paise karna chahiye apna mera naya white black'.split(' '));
+const STOP=new Set('insta project place money month after first friend friends sister brother something saving savings paise karna chahiye apna mera naya white black'.split(' '));
 export const KITS=LIST.split('\n').map(l=>{const i=l.indexOf(': '),star=l[i-1]==='*';return {kit:l.slice(0,star?i-1:i),words:l.slice(i+2).split(', ').map(w=>w[0]==='~'?[w.slice(1),star?0:10]:w[0]==='!'?[w.slice(1),100]:[w,star?50:100])};});
 const KNOWN=new Set(KITS.flatMap(k=>k.words.map(w=>w[0])));
 function edits(a,b){const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=0;j<=b.length;j++)d[0][j]=j;

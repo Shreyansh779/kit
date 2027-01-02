@@ -72,7 +72,7 @@ Nintendo Switch 2|handheld console
 Xbox Series S|Xbox
 Meta Quest 3S|VR headset
 Asus ROG Ally|handheld console
-gaming chair|office chair
+gaming chair|gaming chair
 mechanical keyboard|computer keyboard
 27 inch 144hz monitor|monitor
 Lenovo Legion laptop|laptop
@@ -178,3 +178,129 @@ surprise for maa|gift box
 one piece manga box set 1|books
 apna ghar|house
 p1 p2 paragliding course, bir|paraglider
+valorant skin|rifle skin
+valorant points|game coins
+phantom skin in valo|rifle skin
+valorant knife|knife skin
+bgmi uc|game coins
+bgmi m416 glacier skin|rifle skin
+free fire diamonds|game coins
+steam wallet|game coins
+ps5 controller|controller
+xbox controller|controller
+gta 6|video game
+fc 27|video game
+minecraft account|pixel pickaxe
+genshin primogems|game coins
+genshin skin|hero sword
+battle pass|battle pass
+royale pass|battle pass
+robux|game coins
+karambit|knife skin
+discord nitro|subscription
+spotify premium|subscription
+chatgpt plus|subscription
+gaming headset|gaming headset
+sim racing wheel|racing rig
+pokemon cards|trading cards
+retro console|retro handheld
+webcam for streaming|stream setup
+ring light|stream setup
+arcade with friends|arcade machine
+casio fx 991|calculator
+scientific calculator|calculator
+stanley cup|water bottle
+electric kettle for hostel|kettle
+oversized tshirt|t-shirt
+rcb jersey|jersey
+baggy jeans|jeans
+cargo pants|jeans
+new era cap|cap
+crocs|clogs
+pizza party|pizza
+food with friends|pizza
+starbucks|bubble tea
+labubu|teddy bear
+anime figure|anime figure
+luffy figure|anime figure
+lego set|toy bricks
+rubiks cube|puzzle cube
+vinyl player|record player
+flowers for her|bouquet
+bean bag|bean bag
+wacom tablet|drawing tablet
+hostel room decor|photo wall
+fairy lights|photo wall
+hostel stuff|photo wall
+polo car|hatchback car
+diamond ring|ring
+match tickets|concert ticket
+gaming pc|gaming PC
+gift card|gift box
+power bank|power bank
+earbuds|earbuds
+smartwatch|smartwatch
+perfume|perfume
+trimmer|trimmer
+hair dryer|hair dryer
+hair straightener|hair dryer
+sunglasses|sunglasses
+wallet|handbag
+skateboard|skateboard
+cycle|bicycle
+trip to manali|mountains
+tattoo|tattoo machine
+ps plus|PS5
+xbox game pass|Xbox
+graphics card|graphics card
+rtx 4060|graphics card
+gaming mouse|mouse
+mousepad|mouse
+mouse|mouse
+second monitor|monitor
+phone cooler|fan
+gaming phone|phone
+mic|microphone
+tripod|camera
+dslr|camera
+led lights|lamp
+mini fridge|fridge
+mattress|bed
+blanket|bed
+table fan|fan
+induction|microwave
+air fryer|air fryer
+books|books
+gate coaching|books
+ielts exam|exam paper
+farewell suit|suit
+saree|saree
+makeup|make-up
+nail art|make-up
+gym membership|dumbbells
+football shoes|football
+badminton racket|badminton racket
+cricket bat|cricket bat
+carrom|board game
+earphones|earbuds
+iphone case|phone
+phone cover|phone
+watch|wristwatch
+bracelet|necklace
+backpack|backpack
+night lamp|lamp
+extension board|power bank
+router|wifi router
+wifi|wifi router
+printer|printer
+arduino|
+raspberry pi|
+drone|drone
+rc car|toy car
+chess board|chess set
+uno cards|board game
+date night|bouquet
+gift for gf|gift box
+scooty|scooter
+helmet|helmet
+project kit|

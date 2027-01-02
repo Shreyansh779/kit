@@ -1,10 +1,11 @@
 import XCTest
 
-/// Uses the app the way a person would on the first day: setup, a part, a payment, a restart, a new balance and a finished kit.
+/// Uses the app the way a person would. Each test starts on a phone where Kit is new.
 /// Leaves pictures and a list of accessibility problems in build/walk.
 @MainActor
 final class FirstDayTest: XCTestCase {
     private let app = XCUIApplication()
+    private let phone = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     private let folder = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appending(path: "build/walk")
     private var problems: [String] = []
 
@@ -17,9 +18,11 @@ final class FirstDayTest: XCTestCase {
     override func tearDown() async throws {
         try picture("last")
         try app.debugDescription.write(to: folder.appending(path: "last.txt"), atomically: true, encoding: .utf8)
+        try phone.debugDescription.write(to: folder.appending(path: "last-phone.txt"), atomically: true, encoding: .utf8)
         try problems.joined(separator: "\n").write(to: folder.appending(path: "problems.txt"), atomically: true, encoding: .utf8)
     }
 
+    /// Setup, a part, a payment, a restart, a new balance and a finished kit.
     func testFirstDay() throws {
         app.launchArguments = ["-AppleLocale", "en_IN"]
         app.launch()
@@ -85,6 +88,83 @@ final class FirstDayTest: XCTestCase {
         XCTAssert(button("₹10,795.50").exists)
         XCTAssert(button("new headphones, From your kit").exists)
         try look("8-next")
+    }
+
+    /// A kit from the ideas, the questions about shortcuts, and the evening reminder with its answer.
+    func testReminders() throws {
+        app.launchArguments = ["-AppleLocale", "en_IN"]
+        app.launch()
+        type("20000", in: "Money in your account")
+        app.buttons["Next"].tap()
+        type("90000", in: "Money for a month")
+        app.buttons["Next"].tap()
+        let idea = app.buttons["Valorant skin"]
+        XCTAssert(idea.waitForExistence(timeout: 15))
+        try look("1-ideas")
+        idea.tap()
+        type("18000", in: "What does it cost?")
+        try look("2-idea")
+        app.buttons["Start this kit"].tap()
+
+        // One question at a time.
+        let yes = app.buttons["Yes, set it up"]
+        XCTAssert(text("Make the double-tap shortcut?").waitForExistence(timeout: 5))
+        try look("3-question")
+        yes.tap()
+        XCTAssert(app.buttons["Open Shortcuts"].waitForExistence(timeout: 5))
+        try look("4-guide")
+        reach(app.buttons["I made it"]).tap()
+        XCTAssert(text("Make that shortcut too?").waitForExistence(timeout: 5))
+        yes.tap()
+        reach(app.buttons["I made it"]).tap()
+        let allow = phone.buttons["Allow"]
+        XCTAssert(allow.waitForExistence(timeout: 10))
+        allow.tap()
+        XCTAssert(text("when you forget to double-tap?").waitForExistence(timeout: 5))
+        app.buttons["Later"].tap()
+        XCTAssert(text("Just paid?").waitForExistence(timeout: 5))
+
+        app.buttons["Settings"].tap()
+        app.buttons["Reminders"].tap()
+        XCTAssert(app.switches["Money left in the evening"].firstMatch.waitForExistence(timeout: 5) || app.switches.firstMatch.exists)
+        try look("5-reminders")
+        let time = DateFormatter()
+        time.locale = Locale(identifier: "en_US_POSIX")
+        time.dateFormat = "h mm a"
+        let soon = time.string(from: .now.addingTimeInterval(150)).split(separator: " ").map(String.init)
+        app.datePickers.firstMatch.buttons.firstMatch.tap()
+        XCTAssert(app.pickerWheels.firstMatch.waitForExistence(timeout: 5))
+        for (wheel, value) in zip(app.pickerWheels.allElementsBoundByIndex, [soon[0], soon[1], soon[2].lowercased()]) { wheel.adjust(toPickerWheelValue: value) }
+        try look("6-time")
+        app.buttons["PopoverDismissRegion"].firstMatch.tap()
+        reach(app.buttons["Done"]).tap()
+
+        XCUIDevice.shared.press(.home)
+        let reminder = phone.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'left today'")).firstMatch
+        XCTAssert(reminder.waitForExistence(timeout: 200))
+        try picture("7-evening")
+        reminder.press(forDuration: 1.5)
+        let put = phone.buttons["Put it in"]
+        XCTAssert(put.waitForExistence(timeout: 10))
+        try picture("8-answers")
+        put.tap()
+        let answer = phone.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'is in your Valorant skin kit'")).firstMatch
+        XCTAssert(answer.waitForExistence(timeout: 20))
+        try picture("9-answer")
+        app.activate()
+        app.buttons["Kits"].tap()
+        XCTAssert(button("of ₹18,000").waitForExistence(timeout: 5))
+        try look("10-kits")
+    }
+
+    private func text(_ words: String) -> XCUIElement {
+        app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
+    }
+
+    /// Scrolls down to something.
+    private func reach(_ element: XCUIElement) -> XCUIElement {
+        for _ in 0..<6 where !element.exists || !element.isHittable { app.swipeUp() }
+        return element
     }
 
     private func button(_ words: String) -> XCUIElement {

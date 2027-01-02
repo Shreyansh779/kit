@@ -19,7 +19,7 @@ picture() {
 # The first start is slow.
 open home
 sleep 8
-for screen in home spending kits pay add goal balance history guide settings setup; do picture "$screen"; done
+for screen in home question spending kits pay add goal balance history guide received forgot reminders tempted settings setup; do picture "$screen"; done
 
 xcrun simctl io "$phone" recordVideo --codec=h264 --force "$folder/snap.mp4" 2> /dev/null &
 film=$!
@@ -30,4 +30,4 @@ wait "$film" || true
 
 # The same with the large text some people use.
 xcrun simctl ui "$phone" content_size accessibility-large
-for screen in home spending kits pay setup; do picture "$screen" "$screen-large"; done
+for screen in home question spending kits pay received reminders setup; do picture "$screen" "$screen-large"; done

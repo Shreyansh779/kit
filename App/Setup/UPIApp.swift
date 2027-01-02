@@ -17,6 +17,9 @@ struct UPIApp: Identifiable {
     ]
 
     @MainActor static var installed: [UPIApp] {
-        all.filter { app in URL(string: "\(app.link)://").map(UIApplication.shared.canOpenURL) ?? false }
+        #if DEBUG
+        if let apps = Demo.apps { return apps }
+        #endif
+        return all.filter { app in URL(string: "\(app.link)://").map(UIApplication.shared.canOpenURL) ?? false }
     }
 }
