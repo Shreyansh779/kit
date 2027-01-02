@@ -121,6 +121,7 @@ final class FirstDayTest: XCTestCase {
         yes.tap()
         reach(app.buttons["Make it by hand"]).tap()
         XCTAssert(app.buttons["Open a blank one"].waitForExistence(timeout: 5))
+        try look("4-hand")
         reach(app.buttons["I added it"]).tap()
         XCTAssert(text("Should Kit ask").waitForExistence(timeout: 5))
         app.buttons["Later"].tap()

@@ -31,7 +31,7 @@ enum ShortcutSigner {
             try await Task.sleep(for: .seconds(pause))
             answer = try await load(order)
         }
-        guard answer.code == 200 else { throw URLError(.badServerResponse) }
+        guard answer.code == 200 else { throw URLError(.init(rawValue: answer.code)) }
         return answer.data
     }
 
