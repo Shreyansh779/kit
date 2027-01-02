@@ -90,7 +90,7 @@ final class FirstDayTest: XCTestCase {
         try look("8-next")
     }
 
-    /// A kit from the ideas, the questions about shortcuts, and the evening reminder with its answer.
+    /// A gaming kit, the questions about shortcuts, and the evening reminder with its answer.
     func testReminders() throws {
         app.launchArguments = ["-AppleLocale", "en_IN"]
         app.launch()
@@ -98,12 +98,9 @@ final class FirstDayTest: XCTestCase {
         app.buttons["Next"].tap()
         type("90000", in: "Money for a month")
         app.buttons["Next"].tap()
-        let idea = app.buttons["Valorant skin"]
-        XCTAssert(idea.waitForExistence(timeout: 15))
-        try look("1-ideas")
-        idea.tap()
+        type("Valorant skin", in: "What do you want?")
         type("18000", in: "What does it cost?")
-        try look("2-idea")
+        try look("1-goal")
         app.buttons["Start this kit"].tap()
 
         // One question at a time.
