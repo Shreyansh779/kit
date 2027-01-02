@@ -11,15 +11,21 @@ extension Ledger {
     mutating func take(_ screen: Screen?, now: Date = .now) -> Receipt {
         switch screen {
         case .paid(let payment):
+            let day = olderDay(payment.date, now: now)
             let entry = Entry(kind: .paid, amount: payment.amount, date: payment.date ?? now, name: payment.name,
-                              purpose: payment.name.flatMap { purpose(for: $0) }, reference: payment.reference)
+                              purpose: payment.name.flatMap { purpose(for: $0) }, reference: payment.reference, added: day == nil ? nil : now)
             let what = rupees(payment.amount) + (payment.name.map { " to \($0)" } ?? "")
-            guard let kept = add(entry) else { return Receipt(message: "You already saved \(what), so it won’t count twice.") }
-            return Receipt(message: "\(what). \(leftLine(now: now))", unsure: kept.purpose == nil ? kept : nil)
+            let under = day.map { " under \($0)" } ?? ""
+            let before = leftToday(now: now)
+            guard let kept = add(entry) else { return Receipt(message: "You already saved \(what)\(under), so it won’t count twice.") }
+            let left = day != nil && leftToday(now: now) == before ? "What’s left for today stays the same." : leftLine(now: now)
+            return Receipt(message: "\(what) is saved\(under). \(left)", unsure: kept.purpose == nil ? kept : nil)
         case .received(let payment):
-            let entry = Entry(kind: .received, amount: payment.amount, date: payment.date ?? now, name: payment.name, reference: payment.reference)
+            let day = olderDay(payment.date, now: now)
+            let entry = Entry(kind: .received, amount: payment.amount, date: payment.date ?? now, name: payment.name,
+                              reference: payment.reference, added: day == nil ? nil : now)
             let what = rupees(payment.amount) + (payment.name.map { " from \($0)" } ?? "")
-            return Receipt(message: add(entry) == nil ? "You already saved \(what)." : "\(what) came in.")
+            return Receipt(message: add(entry) == nil ? "You already saved \(what)." : "\(what) came in\(day.map { " on \($0)" } ?? "").")
         case .balance(let amount):
             let gap = check(amount, at: now)
             let message = gap == 0 ? "You have \(rupees(amount)). All of it adds up."
@@ -33,6 +39,11 @@ extension Ledger {
         case nil:
             return Receipt(message: "I couldn’t find a payment on that screen. You can add it by hand in Kit.")
         }
+    }
+
+    /// Nil for a payment from today.
+    private func olderDay(_ date: Date?, now: Date) -> String? {
+        date.flatMap { Calendar.current.isDate($0, inSameDayAs: now) ? nil : $0.formatted(.dateTime.day().month(.wide)) }
     }
 
     /// Takes the answer to "Did you just pay?", such as "80" or "80 chai".

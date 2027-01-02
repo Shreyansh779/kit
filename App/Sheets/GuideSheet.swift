@@ -41,7 +41,7 @@ struct GuideSheet: View {
             if isByHand {
                 HandSteps(guide: guide).id(guide).padding(.top, 20)
             } else {
-                StepList(steps: guide.steps).padding(.top, 20)
+                StepList(steps: ["Tap *Add to Shortcuts* below, then *Shortcuts*.", "Tap *Add Shortcut*."]).padding(.top, 20)
                 Button(isSigning ? "Getting it ready…" : "Add to Shortcuts") { isSigning = true }.buttonStyle(.big).disabled(isSigning).padding(.top, 22)
                 if let trouble {
                     Text("Kit couldn’t get it signed (error \(trouble)). Check your internet and tap again, or make it by hand.").font(.text(17, .bold)).padding(.top, 14)
@@ -52,7 +52,11 @@ struct GuideSheet: View {
             }
             Button(isByHand ? "Add it ready-made" : "Make it by hand") { isByHand.toggle() }
                 .buttonStyle(.quiet).disabled(isSigning).padding(.top, 6)
-            if guide == .paid { BackTapSteps(name: isByHand ? "Save payment screen" : guide.name) }
+            if guide == .paid {
+                NextSteps.backTap(isByHand ? "Save payment screen" : guide.name)
+            } else if !isByHand {
+                NextSteps.switchOn(guide.name)
+            }
             if !store.ledger.isReady(guide) { Button("I added it", action: finish).buttonStyle(.quiet).padding(.top, 6) }
             if guide == .paid { ScreenshotTest().padding(.top, 6) }
         }

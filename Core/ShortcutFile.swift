@@ -4,7 +4,6 @@ import Foundation
 extension Shortcut {
     /// The file to have signed. `kit` is the app's own ID, which sideloading can change.
     func file(for kit: String, watching apps: [[String: String]]) throws -> Data {
-        let id = UUID().uuidString
         // No conditions: any notification of these apps.
         let anything: [String: Any] = [
             "WFSerializationType": "WFContentPredicateTableTemplate",
@@ -16,14 +15,13 @@ extension Shortcut {
         case .forgot: ("WFAppInFocusTrigger", ["WFSelectedApps": apps, "WFAppState": "closed"])
         }
         let triggers: [[String: Any]] = start.map {
-            [["WFTriggerIdentifier": $0.trigger, "WFTriggerUUID": id, "WFTriggerSerializedParameters": $0.settings]]
+            [["WFTriggerIdentifier": $0.trigger, "WFTriggerUUID": UUID().uuidString, "WFTriggerSerializedParameters": $0.settings]]
         } ?? []
-        // Puts the Automation switch on the page that adds the shortcut. With an answer filled in, iOS 27 shows it on but leaves it off.
-        let question = ["Category": "Trigger", "ParameterKey": "__enabled__", "Text": "Turn this on so Kit can listen.", "TriggerUUID": id]
         let shortcut: [String: Any] = [
             "WFWorkflowActions": steps(for: kit),
             "WFWorkflowTriggers": triggers,
-            "WFWorkflowImportQuestions": triggers.isEmpty ? [] : [question],
+            // None, not even for the automation's switch: the Add button on iOS 27's page for questions can do nothing.
+            "WFWorkflowImportQuestions": [String](),
             "WFWorkflowIcon": ["WFWorkflowIconGlyphNumber": 59511, "WFWorkflowIconStartColor": 4_251_333_119],
             "WFWorkflowClientVersion": "5114.0.8.3",
             "WFWorkflowMinimumClientVersion": 900,

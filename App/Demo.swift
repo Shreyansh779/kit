@@ -32,6 +32,9 @@ enum Demo {
             Entry(kind: .received, amount: 500_00, date: date(14, 11, 30)),
         ]
         ledger.entries += (4...14).map { paid(110, "Campus Canteen", .food, date($0, 13, 24)) }
+        if screen == "question" {
+            ledger.entries.append(Entry(kind: .paid, amount: 240_00, date: date(18, 19, 30, month: 12, year: 2026), name: "Pizza Corner", purpose: .food, added: now))
+        }
         // Once a day, and some days twice.
         ledger.entries += (0..<21).map { paid(20, "Raju Tea Stall", .food, date($0 < 14 ? 14 - $0 : 27 - $0, $0 < 14 ? 8 : 16, 40)) }
         ledger.entries += (0..<18).map { paid(45, "Metro", .travel, date($0 < 14 ? 14 - $0 : 27 - $0, $0 < 14 ? 9 : 19, 5)) }

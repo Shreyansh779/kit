@@ -29,6 +29,28 @@ private func read(_ lines: String...) -> Screen? { Screen(lines.map { ScreenLine
     #expect(read("Transaction Successful", "₹80", "Available balance: ₹18,295.20") == .paid(.init(amount: 8000)))
 }
 
+/// Lines with a place on the screen: how far down, and how tall.
+private func page(_ rows: (text: String, y: Double, height: Double)..., green: Bool = false) -> Screen? {
+    Screen(rows.map { ScreenLine(text: $0.text, box: CGRect(x: 0, y: 1 - $0.y - $0.height, width: 0.4, height: $0.height), isGreen: green) })
+}
+
+/// Fave doesn't say what happened.
+@Test func faveScreens() {
+    func details(_ button: String, green: Bool) -> Screen? {
+        page(("TRANSACTION DETAILS", 0.1, 0.02), ("₹1,250", 0.19, 0.03), ("Corner Juice", 0.2, 0.02), ("FOOD", 0.26, 0.01), (button, 0.26, 0.01),
+             ("UPI REFERENCE NUMBER", 0.3, 0.01), ("700112345678", 0.33, 0.02), ("SPLIT WITH PEOPLE", 0.8, 0.02), green: green)
+    }
+    let payment = Screen.Payment(amount: 125_000, name: "Corner Juice", reference: "700112345678")
+    #expect(details("EDIT", green: false) == .paid(payment))
+    #expect(details("EDIT", green: true) == .received(payment))
+    #expect(details("FAILED", green: false) == .notDone)
+    // Right after paying, the amount is green as well.
+    #expect(page(("₹80", 0.2, 0.05), ("Corner Juice", 0.28, 0.02), ("cornerjuice@upi", 0.31, 0.01), ("SPLIT DETAILS", 0.5, 0.02), green: true)
+        == .paid(.init(amount: 8000, name: "Corner Juice")))
+    // Nothing is paid yet.
+    #expect(page(("PAYING", 0.1, 0.02), ("Corner Juice", 0.15, 0.02), ("cornerjuice@upi", 0.18, 0.01), ("₹80", 0.3, 0.05), ("SPLIT", 0.5, 0.02), ("PAY NOW", 0.9, 0.02)) == nil)
+}
+
 @Test(arguments: [
     ("21,250", "₹1,250", "₹1,250"),
     ("R 20.50", "₹20.50", "R ₹20.50"),
@@ -67,15 +89,18 @@ func anAmountInDoubtIsAskedFor(english: String, hindi: String) {
     #expect(Screen(lines, amount: 100) == .balance(100))
 }
 
-@Test func theDateOnTheScreenIsUsed() {
+/// Some apps leave the year out, and some payments are from before New Year.
+@Test(arguments: [1, 20, 200], [true, false])
+func theDateOnTheScreenIsUsed(daysAgo: Int, withYear: Bool) {
     let now = Date.now
-    let yesterday = now.addingTimeInterval(-86_400)
-    let text = yesterday.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, locale: Locale(identifier: "en_IN")))
+    let then = now.addingTimeInterval(-86_400 * Double(daysAgo))
+    let style = Date.FormatStyle(locale: Locale(identifier: "en_IN")).day().month(.abbreviated).hour().minute()
+    let text = then.formatted(withYear ? style.year() : style)
     guard case .paid(let payment) = Screen([ScreenLine(text: "Paid to Corner Juice"), ScreenLine(text: "₹80"), ScreenLine(text: text)], now: now) else {
         Issue.record("not read as paid")
         return
     }
-    #expect(abs((payment.date ?? now).timeIntervalSince(yesterday)) < 61)
+    #expect(abs((payment.date ?? now).timeIntervalSince(then)) < 61, "\(text)")
 }
 
 @Test func aDateWithoutATimeIsNotTakenForNoon() throws {
@@ -106,7 +131,7 @@ func otherNotificationsAreIgnored(text: String) {
 @Test func receiptsSayWhatHappened() {
     var ledger = Ledger(balance: 1_000_000, checked: .distantPast, budget: 3_100_000, started: .distantPast)
     let screen = read("Paid to Corner Juice", "₹80", "700112345678")
-    #expect(ledger.take(screen).message.hasPrefix("₹80 to Corner Juice. "))
+    #expect(ledger.take(screen).message.hasPrefix("₹80 to Corner Juice is saved. You have "))
     #expect(ledger.take(screen).message == "You already saved ₹80 to Corner Juice, so it won’t count twice.")
     #expect(ledger.take(read("Paid to Xyz Traders", "₹80")).unsure?.name == "Xyz Traders")
     #expect(ledger.take(.balance(1_034_000)).message.hasPrefix("₹500 came in"))
@@ -116,23 +141,65 @@ func otherNotificationsAreIgnored(text: String) {
 /// Draws a payment screen and reads it back with the phone's own text reader.
 @Test(.serialized, arguments: ["₹80", "₹1,250", "₹20.50", "₹7", "₹18,375.20", "₹2,000"])
 func aDrawnScreenIsReadRight(amount: String) async throws {
-    let image = draw([(amount, 130), ("Paid to Corner Juice", 52), ("UPI transaction ID", 34), ("700112345678", 34)])
+    let image = draw([Word(text: amount, size: 130, y: 1100), Word(text: "Paid to Corner Juice", size: 52, y: 840),
+                      Word(text: "UPI transaction ID", size: 34, y: 736), Word(text: "700112345678", size: 34, y: 668)])
     let lines = try await ScreenReader.lines(in: image)
     #expect(Screen(lines) == .paid(.init(amount: paise(amount)!, name: "Corner Juice", reference: "700112345678")), "\(lines)")
 }
 
-private func draw(_ rows: [(text: String, size: Double)]) -> Data {
+/// Fave's page with the details: a small rupee sign, and a green arrow behind money that came in.
+@Test(.serialized, arguments: ["7", "80", "1,250", "20.50"], [false, true])
+func aDrawnFavePageIsReadRight(digits: String, cameIn: Bool) async throws {
+    let color = cameIn ? CGColor(red: 0.06, green: 0.56, blue: 0.53, alpha: 1) : CGColor(red: 0.1, green: 0.1, blue: 0.1, alpha: 1)
+    let amount = Word(text: digits, size: 70, x: cameIn ? 974 : 1030, y: 840, share: 1, color: color, font: .emphasizedSystem)
+    let image = draw([
+        Word(text: "TRANSACTION DETAILS", size: 58, y: 1090), Word(text: "Corner Juice", size: 54, x: 134, y: 840, share: 0),
+        amount, Word(text: "₹", size: 46, x: amount.x - amount.width - 2, y: 840, share: 1, color: color, font: .emphasizedSystem),
+        Word(text: "UPI REFERENCE NUMBER", size: 34, x: 134, y: 594, share: 0), Word(text: "700112345678", size: 44, x: 134, y: 502, share: 0),
+        Word(text: "SPLIT WITH PEOPLE", size: 44, x: 218, y: 200, share: 0),
+    ], arrow: cameIn)
+    let payment = Screen.Payment(amount: paise(digits)!, name: "Corner Juice", reference: "700112345678")
+    let lines = try await ScreenReader.lines(in: image)
+    #expect(Screen(lines) == (cameIn ? .received(payment) : .paid(payment)), "\(lines)")
+}
+
+/// It starts at x with a share of 0, ends there with 1, and has x in its middle with a half.
+private struct Word {
+    var text: String
+    var size: Double
+    var x = 585.0
+    var y: Double
+    var share = 0.5
+    var color = CGColor(red: 0, green: 0, blue: 0, alpha: 1)
+    var font = CTFontUIFontType.system
+
+    var line: CTLine {
+        CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: [
+            NSAttributedString.Key(kCTFontAttributeName as String): CTFontCreateUIFontForLanguage(font, size, nil)!,
+            NSAttributedString.Key(kCTForegroundColorAttributeName as String): color,
+        ]))
+    }
+    var width: Double { CTLineGetTypographicBounds(line, nil, nil, nil) }
+}
+
+private func draw(_ words: [Word], arrow: Bool = false) -> Data {
     let context = CGContext(data: nil, width: 1170, height: 1400, bitsPerComponent: 8, bytesPerRow: 0,
                             space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
     context.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
     context.fill(CGRect(x: 0, y: 0, width: 1170, height: 1400))
-    var y = 1100.0
-    for row in rows {
-        let font = CTFontCreateUIFontForLanguage(.system, row.size, nil)!
-        let line = CTLineCreateWithAttributedString(NSAttributedString(string: row.text, attributes: [NSAttributedString.Key(kCTFontAttributeName as String): font]))
-        context.textPosition = CGPoint(x: (1170 - CTLineGetTypographicBounds(line, nil, nil, nil)) / 2, y: y)
-        CTLineDraw(line, context)
-        y -= row.size * 2
+    for word in words {
+        context.textPosition = CGPoint(x: word.x - word.width * word.share, y: word.y)
+        CTLineDraw(word.line, context)
+    }
+    if arrow {
+        context.setFillColor(CGColor(red: 0.41, green: 0.88, blue: 0.75, alpha: 1))
+        context.fillEllipse(in: CGRect(x: 986, y: 834, width: 56, height: 56))
+        context.setStrokeColor(CGColor(red: 0.06, green: 0.56, blue: 0.53, alpha: 1))
+        context.setLineWidth(6)
+        context.addLines(between: [CGPoint(x: 1002, y: 874), CGPoint(x: 1002, y: 850), CGPoint(x: 1026, y: 850)])
+        context.move(to: CGPoint(x: 1002, y: 850))
+        context.addLine(to: CGPoint(x: 1026, y: 874))
+        context.strokePath()
     }
     let data = NSMutableData()
     let file = CGImageDestinationCreateWithData(data, "public.png" as CFString, 1, nil)!

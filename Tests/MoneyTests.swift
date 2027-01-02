@@ -87,6 +87,33 @@ private func january(_ day: Int, _ hour: Int = 12, _ minute: Int = 0) -> Date {
     #expect(ledger.balance == 132_000)
 }
 
+@Test func anOlderPaymentGoesUnderItsOwnDay() {
+    var ledger = Ledger(balance: 1_000_000, checked: january(2), budget: 3_100_000, started: january(2))
+    ledger.check(1_050_000, at: january(3))
+    let left = ledger.leftToday(now: january(5))
+
+    // From before setup: it was in the first balance, and that month's money is gone.
+    for (day, amount) in [(-13, 24_000), (1, 9000)] {
+        let old = ledger.take(.paid(.init(amount: amount, name: "Corner Juice", date: january(day))), now: january(5))
+        #expect(old.message.contains(" to Corner Juice is saved under ") && old.message.hasSuffix(". What’s left for today stays the same."))
+    }
+    #expect(ledger.leftToday(now: january(5)) == left)
+    #expect(ledger.balance == 1_050_000 && ledger.entries.first { $0.gap }?.amount == 50_000)
+
+    // From earlier this month: today's share gets a little smaller.
+    #expect(ledger.take(.paid(.init(amount: 270_000, name: "Books", date: january(4))), now: january(5)).message.hasSuffix(ledger.leftLine(now: january(5))))
+    #expect(ledger.leftToday(now: january(5)) == left - 10_000)
+
+    #expect(ledger.take(.paid(.init(amount: 8000, name: "Corner Juice")), now: january(5)).message == "₹80 to Corner Juice is saved. \(ledger.leftLine(now: january(5)))")
+    #expect(ledger.leftToday(now: january(5)) == left - 18_000)
+    #expect(ledger.balance == 1_050_000 - 278_000)
+
+    // Home shows them all on the day they were saved, and nowhere but under their own day after that.
+    #expect(ledger.today(now: january(5)).count == 4)
+    #expect(ledger.today(now: january(6)).isEmpty)
+    #expect(ledger.take(.received(.init(amount: 50_000, name: "Ravi", date: january(4))), now: january(5)).message.hasPrefix("₹500 from Ravi came in on "))
+}
+
 @Test func everyDayGetsItsShare() {
     var ledger = Ledger(budget: 3_100_000, started: january(1).addingTimeInterval(-90 * 86_400))
     #expect(ledger.leftToday(now: january(1), calendar: calendar) == 100_000)

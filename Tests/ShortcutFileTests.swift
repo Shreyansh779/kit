@@ -26,8 +26,8 @@ func readyMadeShortcutsDoTheRightThing(shortcut: Shortcut, triggers: [String], s
     let made = try contents(shortcut)
     #expect(list("WFWorkflowTriggers", in: made).map { $0["WFTriggerIdentifier"] as? String } == triggers)
     #expect(list("WFWorkflowActions", in: made).map { $0["WFWorkflowActionIdentifier"] as? String } == steps)
-    // Only an automation has something to switch on.
-    #expect(list("WFWorkflowImportQuestions", in: made).count == triggers.count)
+    // The page that asks them can't be left on iOS 27.
+    #expect(list("WFWorkflowImportQuestions", in: made).isEmpty)
 }
 
 @Test func theScreenshotReachesKit() throws {
@@ -46,11 +46,6 @@ func automationsWatchTheApps(shortcut: Shortcut, name: String) throws {
     let trigger = try #require(list("WFWorkflowTriggers", in: made).first)
     let settings = trigger["WFTriggerSerializedParameters"] as? [String: Any]
     #expect(settings?[name] as? [[String: String]] == apps)
-    // The switch on the page has to belong to this automation, and has to start without an answer.
-    let question = try #require(list("WFWorkflowImportQuestions", in: made).first)
-    let id = try #require(trigger["WFTriggerUUID"] as? String)
-    #expect(question["TriggerUUID"] as? String == id)
-    #expect(question["DefaultValue"] == nil)
 }
 
 @Test func theNotificationReachesKit() throws {

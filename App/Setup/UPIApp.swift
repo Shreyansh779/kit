@@ -1,9 +1,10 @@
 import UIKit
 
-/// The UPI apps Kit knows. iOS only answers whether one is there for the links listed in project.yml.
+/// The UPI apps Kit knows.
 struct UPIApp: Identifiable {
     let name: String
-    let link: String
+    /// Lets iOS say whether it is there, when project.yml lists it too. Nil when nobody knows it.
+    var link: String?
     /// Its ID in the App Store.
     let bundle: String
     /// Its maker's number, from the file on the maker's website that iPhones read.
@@ -11,7 +12,7 @@ struct UPIApp: Identifiable {
     /// People open it for other things too, so leaving it says little about a payment.
     var isForMore = false
 
-    var id: String { link }
+    var id: String { bundle }
 
     /// How Shortcuts names it. With a name but no maker, iOS takes whichever app has the nearest name.
     var entry: [String: String] {
@@ -27,6 +28,7 @@ struct UPIApp: Identifiable {
         UPIApp(name: "CRED", link: "credpay", bundle: "com.dreamplug.cred", team: "NH8DK39JPV"),
         UPIApp(name: "Navi", link: "navipay", bundle: "com.gonavi.app", team: "ACFH3Y6H8Y"),
         UPIApp(name: "super.money", link: "super", bundle: "money.super.payments", team: "U5F3SYVWZ2"),
+        UPIApp(name: "Fave", bundle: "com.pinelabs.faveindia", team: "HCF6CL33AL"),
         UPIApp(name: "Amazon", link: "amazonpay", bundle: "com.amazon.AmazonIN", team: "94KV3E626L", isForMore: true),
         UPIApp(name: "YONO SBI", link: "sbiyono", bundle: "com.sbi.lotusintouch"),
         UPIApp(name: "FamApp", link: "in.fampay.app", bundle: "in.fampay.app", team: "LUQV9R2D43"),
@@ -44,6 +46,6 @@ struct UPIApp: Identifiable {
         #if DEBUG
         if let apps = Demo.apps { return apps }
         #endif
-        return all.filter { app in URL(string: "\(app.link)://").map(UIApplication.shared.canOpenURL) ?? false }
+        return all.filter { app in app.link.flatMap { URL(string: "\($0)://") }.map(UIApplication.shared.canOpenURL) ?? false }
     }
 }

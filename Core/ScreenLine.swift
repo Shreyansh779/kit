@@ -4,6 +4,8 @@ import CoreGraphics
 struct ScreenLine: Equatable, Sendable {
     var text: String
     var box = CGRect(x: 0, y: 0, width: 1, height: 1)
+    /// Only looked at for amounts.
+    var isGreen = false
 }
 
 extension ScreenLine {

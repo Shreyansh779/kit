@@ -13,6 +13,11 @@ extension Ledger {
         entries.filter { $0.isOpen && $0.date > now.addingTimeInterval(-7 * 86_400) }.sorted { $0.date > $1.date }
     }
 
+    /// What happened today, and older payments that were saved today. Newest first.
+    func today(now: Date = .now, calendar: Calendar = .current) -> [Entry] {
+        entries.filter { calendar.isDate($0.added ?? $0.date, inSameDayAs: now) }.sorted { ($0.added ?? $0.date) > ($1.added ?? $1.date) }
+    }
+
     /// One list a day, newest first.
     func days(calendar: Calendar = .current) -> [Day] {
         Dictionary(grouping: entries) { calendar.startOfDay(for: $0.date) }

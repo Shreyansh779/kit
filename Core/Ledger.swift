@@ -71,6 +71,8 @@ struct Ledger: Codable, Equatable, Sendable {
     /// so it explains part of the gap found then instead.
     private mutating func move(by change: Int, at date: Date) {
         guard let checked, date < checked else { balance += change; return }
+        // What happened before setup was in the very first balance.
+        if let started, date < started { return }
         guard change != 0, let index = entries.firstIndex(where: { $0.gap && $0.date >= date }) else { return }
         let left = entries[index].change - change
         if left == 0 {

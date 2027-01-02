@@ -28,11 +28,14 @@ extension Ledger {
     /// less what already went today. Below zero when today is overspent.
     func leftToday(now: Date = .now, calendar: Calendar = .current) -> Int {
         let month = Month(now, calendar)
-        var money = budget
+        var money = budget, first = month.start
         // In the first month only the days since setup count.
-        if let started, month.contains(started) { money = budget * month.days(from: started) / month.days(from: month.start) }
+        if let started, month.contains(started) {
+            first = calendar.startOfDay(for: started)
+            money = budget * month.days(from: started) / month.days(from: month.start)
+        }
         // Not what came after that day, because an evening reminder can be answered days later.
-        let used = entries.filter { $0.usesBudget && $0.date >= month.start && $0.date < month.tomorrow }
+        let used = entries.filter { $0.usesBudget && $0.date >= first && $0.date < month.tomorrow }
         let today = used.filter { $0.date >= month.today }.total
         let share = (money - (used.total - today)) / month.days(from: now)
         return share / 100 * 100 - today

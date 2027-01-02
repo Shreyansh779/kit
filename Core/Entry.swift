@@ -20,6 +20,8 @@ struct Entry: Codable, Identifiable, Equatable, Sendable {
     var extra = false
     /// Found by a balance check: money that moved without the app knowing.
     var gap = false
+    /// When an older payment was saved. Nil when it was saved on its own day.
+    var added: Date?
 
     /// How much the bank balance moved.
     var change: Int {

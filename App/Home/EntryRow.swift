@@ -5,6 +5,8 @@ struct EntryRow: View {
     @Environment(Store.self) private var store
     let entry: Entry
     @Binding var panel: Panel?
+    /// For Home, where a payment from an older day can stand between today's.
+    var showsDay = false
 
     var body: some View {
         Button { panel = .entry(entry, isNew: false) } label: {
@@ -38,6 +40,7 @@ struct EntryRow: View {
         case .received: "Money in"
         case .paid: entry.goal == nil ? entry.purpose?.name ?? "Payment" : "From your kit"
         }
-        return "\(what) at \(entry.date.formatted(date: .omitted, time: .shortened))"
+        let day = showsDay && entry.added != nil ? " on \(entry.date.formatted(.dateTime.day().month(.wide)))" : ""
+        return "\(what)\(day) at \(entry.date.formatted(date: .omitted, time: .shortened))"
     }
 }

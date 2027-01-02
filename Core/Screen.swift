@@ -27,7 +27,8 @@ enum Screen: Equatable, Sendable {
             return
         }
 
-        let amount = typed ?? Self.amount(in: lines)
+        let line = Self.amountLine(in: lines)
+        let amount = typed ?? line.flatMap { Self.amount(in: $0.text) }
         let firstSide = all.lazy.compactMap { $0.firstMatch(of: /^(to|from)(?![a-z])/)?.1 }.first
         // "Check bank balance" is a button, on pages that show other amounts.
         let isBalance = all.contains { $0.contains(/(?:available|account|bank|your|current) balance|balance:|balance is/) && !$0.contains(/check|view/) }
@@ -38,7 +39,16 @@ enum Screen: Equatable, Sendable {
             || wentWell && firstSide == "from"
         let wentOut = says("paid to", "paid success", "sent to", "money sent", "sent success", "you paid", "debited from") || wentWell
 
-        let isPayment = cameIn || wentOut
+        // Fave has no words for it. On its page with the details, money that came in is green.
+        let isDetails = says("transaction details")
+        let isFave = !cameIn && !wentOut && says("split") && (isDetails || says("@"))
+            && !says("paying", "pay now", "pay using", "add a note")
+        if isFave, all.contains(where: { $0.contains(/\b(?:failed|pending|declined|processing|cancelled|expired)\b/) }) {
+            self = .notDone
+            return
+        }
+
+        let isPayment = cameIn || wentOut || isFave
         guard isPayment || isBalance else { return nil }
         guard let amount else {
             self = .noAmount
@@ -50,15 +60,15 @@ enum Screen: Equatable, Sendable {
         }
         let payment = Payment(
             amount: amount,
-            name: Self.name(after: cameIn ? "from" : "to", in: lines.map(\.text)),
+            name: isFave ? line.flatMap { Self.name(beside: $0, in: lines) } : Self.name(after: cameIn ? "from" : "to", in: lines.map(\.text)),
             reference: Self.reference(in: lines),
             date: Self.date(in: lines, now: now)
         )
-        self = cameIn ? .received(payment) : .paid(payment)
+        self = cameIn || isFave && isDetails && line?.isGreen == true ? .received(payment) : .paid(payment)
     }
 
-    /// The tallest amount with a rupee sign. Nil when it isn't clear, so that a wrong one is never saved.
-    private static func amount(in lines: [ScreenLine]) -> Int? {
+    /// The line with the tallest amount with a rupee sign. Nil when it isn't clear, so that a wrong one is never saved.
+    private static func amountLine(in lines: [ScreenLine]) -> ScreenLine? {
         let amounts = lines.filter {
             ($0.text.contains("₹") || amount(in: $0.text) != nil)
                 && !$0.text.contains(/\b(?:cashback|rewards?|win|won|off|offers?|up ?to|vouchers?|coupons?)\b/.ignoresCase())
@@ -68,7 +78,7 @@ enum Screen: Equatable, Sendable {
               amount(in: tallest.text) == amount(in: amounts[0].text) else { return nil }
         // A much bigger number without a sign is the real amount, and its first digit may be the sign.
         let isHidden = lines.contains { $0.box.height > tallest.box.height * 1.5 && $0.text.contains(/^\W*\w?\s?[0-9][0-9,.]*$/) }
-        return isHidden ? nil : amount(in: tallest.text)
+        return isHidden ? nil : tallest
     }
 
     static func amount(in text: String) -> Int? {
@@ -88,6 +98,11 @@ enum Screen: Equatable, Sendable {
             }
         }
         return nil
+    }
+
+    /// On the same row as the amount, or the first one below it.
+    private static func name(beside amount: ScreenLine, in lines: [ScreenLine]) -> String? {
+        lines.lazy.filter { $0.box.midY < amount.box.maxY }.compactMap { tidy($0.text) }.first
     }
 
     /// Nil for phone numbers, UPI ids, amounts and one-letter pictures.
@@ -114,9 +129,16 @@ enum Screen: Equatable, Sendable {
         guard let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) else { return nil }
         for line in lines where line.text.contains(/[A-Za-z]{3}/) && line.text.contains(/[0-9]/) {
             let whole = NSRange(line.text.startIndex..., in: line.text)
-            guard let date = detector.firstMatch(in: line.text, range: whole)?.date, date <= now, date > now.addingTimeInterval(-90 * 86_400) else { continue }
+            guard var date = detector.firstMatch(in: line.text, range: whole)?.date else { continue }
+            let hasTime = line.text.contains(":")
+            // "18 Dec, 7:30 pm" read in January is last year's.
+            if hasTime, date > now.addingTimeInterval(86_400), !line.text.contains(/20[0-9]{2}/) {
+                date = Calendar.current.date(byAdding: .year, value: -1, to: date) ?? date
+            }
+            // Offers have dates too, but no times.
+            guard date <= now, date > now.addingTimeInterval((hasTime ? -366 : -90) * 86_400) else { continue }
             // A date without a time comes out as noon. Today, the payment was just now.
-            return Calendar.current.isDate(date, inSameDayAs: now) && !line.text.contains(":") ? nil : date
+            return Calendar.current.isDate(date, inSameDayAs: now) && !hasTime ? nil : date
         }
         return nil
     }

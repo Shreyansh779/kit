@@ -28,14 +28,6 @@ extension Shortcut: Identifiable {
         }
     }
 
-    /// Adding the ready-made one. Only an automation has something to switch on.
-    var steps: [String] {
-        switch self {
-        case .paid: ["Tap *Add to Shortcuts* below, then *Shortcuts*.", "Tap *Add Shortcut*."]
-        case .received, .forgot: ["Tap *Add to Shortcuts* below, then *Shortcuts*.", "Tap *Set Up Shortcut*. Turn on *Automation*.", "Tap *Add Shortcut*."]
-        }
-    }
-
     func watches(_ app: UPIApp) -> Bool { self != .forgot || !app.isForMore }
 
     /// The page in Shortcuts where making one by hand starts.
