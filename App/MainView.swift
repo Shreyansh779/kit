@@ -55,7 +55,7 @@ struct MainView: View {
         case "history": panel = .history
         case "guide": panel = .guide(.paid)
         case "received": panel = .guide(.received)
-        case "forgot": panel = .guide(.forgot)
+        case "forgot", "failed": panel = .guide(.forgot)
         case "reminders": panel = .reminders
         case "tempted": panel = .tempted
         case "settings": panel = .settings

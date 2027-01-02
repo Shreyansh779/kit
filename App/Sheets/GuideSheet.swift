@@ -1,16 +1,23 @@
 import SwiftUI
 
-/// How to make one of the shortcuts. iOS lets no app make them by itself, so Kit opens the right page and names what to tap.
+/// Gets one of the shortcuts onto the phone. iOS lets no app add them by itself, so Kit has it signed and opens the page that adds it.
 struct GuideSheet: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var guide: Shortcut
-    /// The second time, Shortcuts only comes back to the front.
-    @State private var opened: Shortcut?
-    private let apps = UPIApp.installed
+    /// The ones that are signed. Another tap opens the same page again.
+    @State private var pages: [Shortcut: URL] = [:]
+    @State private var isSigning = false
+    @State private var hasFailed = false
+    @State private var isByHand = false
 
-    init(shortcut: Shortcut) { _guide = State(initialValue: shortcut) }
+    init(shortcut: Shortcut) {
+        _guide = State(initialValue: shortcut)
+        #if DEBUG
+        _isSigning = State(initialValue: Demo.screen == "failed")
+        #endif
+    }
 
     var body: some View {
         PanelSheet {
@@ -19,6 +26,7 @@ struct GuideSheet: View {
                     Button(item.name) { guide = item }.buttonStyle(.chip(isOn: item == guide))
                 }
             }
+            .disabled(isSigning)
             Heading(text: guide.title, size: 30).padding(.top, 22)
             Text(guide.note).foregroundStyle(.quietInk).padding(.top, 8)
             if let run = store.ledger.lastRun(of: guide) {
@@ -30,20 +38,35 @@ struct GuideSheet: View {
                     .background(.peach, in: .rect(cornerRadius: 18))
                     .padding(.top, 16)
             }
-            StepList(steps: guide.steps(for: apps)).padding(.top, 20)
-            Button(opened == guide ? "Back to Shortcuts" : "Open Shortcuts", action: openShortcuts).buttonStyle(.big).padding(.top, 22)
-            if guide == .paid { BackTapSteps() }
-            if !store.ledger.isReady(guide) { Button("I made it", action: finish).buttonStyle(.quiet).padding(.top, 6) }
+            if isByHand {
+                if hasFailed {
+                    Text("I couldn’t get it signed. Check your internet and try again, or make it yourself:").font(.text(17, .bold)).padding(.top, 20)
+                }
+                HandSteps(guide: guide).id(guide).padding(.top, 20)
+            } else {
+                StepList(steps: guide.steps).padding(.top, 20)
+                Button(isSigning ? "Getting it ready…" : "Add to Shortcuts") { isSigning = true }.buttonStyle(.big).disabled(isSigning).padding(.top, 22)
+                Text("iPhones only take signed shortcuts. A free service, Shortcuty, gets this one signed, and Apple keeps a public copy. It holds Kit’s steps, never your money.")
+                    .foregroundStyle(.quietInk).padding(.top, 14)
+            }
+            Button(isByHand ? "Add it ready-made" : "Make it by hand") { (isByHand, hasFailed) = (!isByHand, false) }
+                .buttonStyle(.quiet).disabled(isSigning).padding(.top, 6)
+            if guide == .paid { BackTapSteps(name: isByHand ? "Save payment screen" : guide.name) }
+            if !store.ledger.isReady(guide) { Button("I added it", action: finish).buttonStyle(.quiet).padding(.top, 6) }
             if guide == .paid { ScreenshotTest().padding(.top, 6) }
-            Text("Search finds nothing? It can take a few minutes after you install Kit.")
-                .foregroundStyle(.quietInk).padding(.top, 14)
         }
+        .task(id: isSigning) { if isSigning { await add() } }
     }
 
-    private func openShortcuts() {
-        guard let url = URL(string: opened == guide ? "shortcuts://" : guide.page) else { return }
-        opened = guide
-        openURL(url)
+    private func add() async {
+        do {
+            let page = if let known = pages[guide] { known } else { try await ShortcutSigner.page(for: guide) }
+            pages[guide] = page
+            openURL(page)
+        } catch {
+            (isByHand, hasFailed) = (true, true)
+        }
+        isSigning = false
     }
 
     private func finish() {

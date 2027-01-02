@@ -2,6 +2,8 @@ import SwiftUI
 
 /// The last part of the double-tap: iOS has to be told which shortcut it runs.
 struct BackTapSteps: View {
+    /// The shortcut's name in the list.
+    let name: String
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -9,7 +11,7 @@ struct BackTapSteps: View {
             Text("Then link it to the double-tap").font(.text(20, .heavy)).accessibilityAddTraits(.isHeader)
             StepList(steps: [
                 "Open the Settings app. Go to *Accessibility*, *Touch*, *Back Tap*, *Double Tap*.",
-                "Near the bottom, pick *Save payment screen*.",
+                "Near the bottom, pick *\(name)*.",
             ])
             Button("Open Settings", action: openSettings).buttonStyle(.big).padding(.top, 8)
         }

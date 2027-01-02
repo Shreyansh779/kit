@@ -1,6 +1,6 @@
 import Foundation
 
-/// What each shortcut is for, and how to make it. Words between stars are the ones to tap.
+/// What each shortcut is for, and how to get it. Words between stars are the ones to tap.
 extension Shortcut: Identifiable {
     var id: Self { self }
 
@@ -28,10 +28,21 @@ extension Shortcut: Identifiable {
         }
     }
 
-    /// The page in Shortcuts where the steps start.
-    var page: String { self == .paid ? "shortcuts://create-shortcut" : "shortcuts://create-automation" }
+    /// Adding the ready-made one. Only an automation has something to switch on.
+    var steps: [String] {
+        switch self {
+        case .paid: ["Tap *Add to Shortcuts* below.", "Tap *Add Shortcut*."]
+        case .received, .forgot: ["Tap *Add to Shortcuts* below.", "Tap *Set Up Shortcut*. Turn on *Automation*.", "Tap *Add Shortcut*."]
+        }
+    }
 
-    func steps(for apps: [UPIApp]) -> [String] {
+    func watches(_ app: UPIApp) -> Bool { self != .forgot || !app.isForMore }
+
+    /// The page in Shortcuts where making one by hand starts.
+    var blankPage: String { self == .paid ? "shortcuts://create-shortcut" : "shortcuts://create-automation" }
+
+    func handSteps(for installed: [UPIApp]) -> [String] {
+        let apps = installed.filter(watches)
         let pick = switch apps.count {
         case 0: "Pick a UPI app. Tap *+* to add another."
         case 1: "Pick *\(apps[0].name)*."

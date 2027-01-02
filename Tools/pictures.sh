@@ -36,7 +36,7 @@ if [ "$text" = large ]; then
 fi
 
 # Reminders last: iOS asks for permission there, and that question stays on top.
-for screen in home question spending kits pay add goal balance history guide received forgot tempted settings setup reminders; do picture "$screen"; done
+for screen in home question spending kits pay add goal balance history guide received forgot failed tempted settings setup reminders; do picture "$screen"; done
 
 xcrun simctl io "$phone" recordVideo --codec=h264 --force "$folder/snap.mp4" 2> /dev/null &
 film=$!
