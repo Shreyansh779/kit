@@ -25,9 +25,7 @@ struct FavePage {
     }
 
     private func makePlain(_ box: CGRect) -> Bool {
-        // Text boxes count from the bottom, pixels from the top. The amount is taller than the name beside it.
-        let top = Int((1 - box.maxY - box.height / 2) * CGFloat(height)), bottom = Int((1 - box.minY + box.height / 2) * CGFloat(height))
-        var shapes = findShapes(in: (top..<max(top, bottom)).clamped(to: 0..<height))
+        var shapes = findShapes(in: rows(of: box))
         let hasArrow = shapes.last.map(isArrow) ?? false
         if hasArrow { cover(shapes.removeLast()) }
 
@@ -49,11 +47,22 @@ struct FavePage {
         return true
     }
 
+    /// The rows of pixels with this line of text and what stands beside it, up to the empty ones above and below.
+    private func rows(of box: CGRect) -> Range<Int> {
+        // Text boxes count from the bottom, pixels from the top. The amount is taller than the name beside it.
+        let middle = Int((1 - box.midY) * CGFloat(height)), most = Int(box.height * CGFloat(height))
+        let above = (middle - most..<middle).clamped(to: 0..<height), below = (middle..<middle + most).clamped(to: 0..<height)
+        func isEmpty(_ y: Int) -> Bool { !columns.contains { darkest($0, y) < 150 } }
+        return (above.last(where: isEmpty) ?? above.lowerBound)..<(below.first(where: isEmpty) ?? below.upperBound)
+    }
+
+    /// Not up to the right edge, where a scroll bar can be.
+    private var columns: Range<Int> { 0..<width * 97 / 100 }
+
     /// Letters, digits and pictures on some rows of pixels, from left to right. A gap ends one.
     private func findShapes(in rows: Range<Int>) -> [CGRect] {
         var shapes: [CGRect] = []
-        // Not up to the right edge, where a scroll bar can be.
-        for x in 0..<width * 97 / 100 {
+        for x in columns {
             guard let first = rows.first(where: { darkest(x, $0) < 150 }), let last = rows.last(where: { darkest(x, $0) < 150 }) else { continue }
             let column = CGRect(x: x, y: first, width: 1, height: last - first + 1)
             if let shape = shapes.last, shape.maxX == column.minX { shapes[shapes.count - 1] = shape.union(column) } else { shapes.append(column) }

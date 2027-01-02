@@ -160,10 +160,21 @@ func aDrawnFavePageIsReadRight(digits: String, cameIn: Bool) async throws {
         amount,
         Word(text: "UPI REFERENCE NUMBER", size: 34, x: 134, y: 594, share: 0), Word(text: "700112345678", size: 44, x: 134, y: 502, share: 0),
         Word(text: "SPLIT WITH PEOPLE", size: 44, x: 218, y: 200, share: 0),
-    ], arrow: cameIn, sign: CGPoint(x: amount.x - amount.width - 20, y: 840), color: color)
+    ], arrow: cameIn, signBefore: amount)
     let payment = Screen.Payment(amount: paise(digits)!, name: "Corner Juice", reference: "700112345678")
     let lines = try await ScreenReader.lines(in: image)
     #expect(Screen(lines) == (cameIn ? .received(payment) : .paid(payment)), "\(lines)")
+}
+
+/// Right after paying, the amount is big, and the name stands close below it.
+@Test func theNameBelowABigFaveAmountStays() async throws {
+    let amount = Word(text: "1,250", size: 140, x: 620, y: 1000, color: CGColor(red: 0.06, green: 0.56, blue: 0.53, alpha: 1), font: .emphasizedSystem)
+    let image = draw([
+        amount, Word(text: "Corner Juice", size: 54, y: 902), Word(text: "cornerjuice@upi", size: 40, y: 800),
+        Word(text: "SPLIT DETAILS", size: 44, x: 134, y: 400, share: 0),
+    ], signBefore: amount)
+    let lines = try await ScreenReader.lines(in: image)
+    #expect(Screen(lines) == .paid(.init(amount: 125_000, name: "Corner Juice")), "\(lines)")
 }
 
 /// It starts at x with a share of 0, ends there with 1, and has x in its middle with a half.
@@ -221,7 +232,7 @@ private let faveSign = """
 ........699999994..
 """.split(separator: "\n")
 
-private func draw(_ words: [Word], arrow: Bool = false, sign: CGPoint? = nil, color: CGColor? = nil) -> Data {
+private func draw(_ words: [Word], arrow: Bool = false, signBefore amount: Word? = nil) -> Data {
     let context = CGContext(data: nil, width: 1170, height: 1400, bitsPerComponent: 8, bytesPerRow: 0,
                             space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
     context.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
@@ -230,11 +241,12 @@ private func draw(_ words: [Word], arrow: Bool = false, sign: CGPoint? = nil, co
         context.textPosition = CGPoint(x: word.x - word.width * word.share, y: word.y)
         CTLineDraw(word.line, context)
     }
-    if let sign, let color {
+    if let amount {
+        let scale = amount.size / 70, left = (amount.x - amount.width * amount.share - 20 * scale).rounded()
         for (row, pixels) in faveSign.enumerated() {
             for (column, pixel) in pixels.enumerated() {
-                context.setFillColor(color.copy(alpha: Double(String(pixel)).map { $0 / 9 } ?? 0)!)
-                context.fill(CGRect(x: sign.x.rounded() + Double(column), y: sign.y + Double(faveSign.count - 1 - row), width: 1, height: 1))
+                context.setFillColor(amount.color.copy(alpha: Double(String(pixel)).map { $0 / 9 } ?? 0)!)
+                context.fill(CGRect(x: left + Double(column) * scale, y: amount.y + Double(faveSign.count - 1 - row) * scale, width: scale, height: scale))
             }
         }
     }
