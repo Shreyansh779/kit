@@ -98,7 +98,7 @@ final class FirstDayTest: XCTestCase {
         app.buttons["Next"].tap()
         type("90000", in: "Money for a month")
         app.buttons["Next"].tap()
-        type("Valorant skin", in: "What do you want?")
+        type("Valorant skin\n", in: "What do you want?")
         type("18000", in: "What does it cost?")
         try look("1-goal")
         app.buttons["Start this kit"].tap()
