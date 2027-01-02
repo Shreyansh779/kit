@@ -163,8 +163,8 @@ extension Screen.Payment {
         ]
         guard named != nil || nameless.contains(where: { said.contains($0) }) else { return nil }
         let noise = [
-            // Money that went out, or isn't there yet.
-            /(?i)\b(?:request\w*|debited|failed|declined|reversed|received by|your payment|from (?:your?|us)|(?:will|can|could|may|to) be|you(?:['’]ve| have)? (?:paid|sent|transferred)|(?:paid|sent) to (?!you)|(?:payment|order) of ₹[^.!?\n]{0,15}received(?!\sfrom))\b/,
+            // Money that went out, isn't there yet, or was in an earlier notification (PhonePe sums them up later).
+            /(?i)\b(?:transaction updates?|request\w*|debited|failed|declined|reversed|received by|your payment|from (?:your?|us)|(?:will|can|could|may|to) be|you(?:['’]ve| have)? (?:paid|sent|transferred)|(?:paid|sent) to (?!you)|(?:payment|order) of ₹[^.!?\n]{0,15}received(?!\sfrom))\b/,
             // Ads and bills.
             /(?i)\?|\bget ₹|\b(?:cash ?back|rewards?|offers?|vouchers?|coupons?|scratch|gift cards?|coins|points|claim|up ?to|loans?|approved|eligible|apply|instant(?:ly)?|minutes?|mins|win|won|earn|refer|off|bonus|gold|invest\w*|lakhs?|crores?|limit|worth|wallet|bills?|recharge|premium|emi|due)\b/,
         ]

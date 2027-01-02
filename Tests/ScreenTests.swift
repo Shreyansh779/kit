@@ -119,7 +119,8 @@ func theDateOnTheScreenIsUsed(daysAgo: Int, withYear: Bool) {
     ("Payment received\nRs. 20 from RAVI KUMAR in your bank account", 2000, "Ravi Kumar"),
     ("You received ₹500 from Ravi. Tap to view.", 50_000, "Ravi"),
     ("Received ₹250 from Ravi Kumar\nDeposited in your State Bank Of India - 1234", 25_000, "Ravi Kumar"),
-    ("RAVI KUMAR has sent ₹3,000 to your bank account", 300_000, "Ravi Kumar"),
+    ("Received ₹3,000\nRAVI KUMAR has sent ₹3,000 to your bank account SBI-1234", 300_000, "Ravi Kumar"),
+    ("Bharat Interface for Money\nReceived INR 1.00 in your State Bank Of India account(XX1234) from RAVI KUMAR (ravi@ybl). For further details, check your BHIM app.", 100, "Ravi Kumar"),
     ("Ravi Kumar transferred Rs.90 to you", 9000, "Ravi Kumar"),
     ("You have received ₹1,000 from Ravi Kumar (UPI Ref: 700112345678)", 100_000, "Ravi Kumar"),
     ("Ravi Kumar paid you ₹250 for the electricity bill", 25_000, "Ravi Kumar"),
@@ -144,6 +145,7 @@ func moneyInNotifications(text: String, amount: Int, name: String?) {
     "Ravi has sent you ₹500 collect request", "Ravi received ₹101 from PhonePe. Your turn", "Cashback\nYou received ₹21 from PhonePe",
     "We have received your payment of ₹299", "Payment of ₹299 received. Thank you", "Received ₹299 for your mobile number",
     "New bill received\n₹1,240 from City Power", "₹500 received by Ravi Kumar", "Your order of ₹499 is received",
+    "2 new completed transaction updates\n· RAVI KUMAR has sent ₹3,000 to your bank account SBI-1234\n· ₹80 has been sent to Corner Juice",
 ])
 func otherNotificationsAreIgnored(text: String) {
     #expect(Screen.Payment(notification: text) == nil)
