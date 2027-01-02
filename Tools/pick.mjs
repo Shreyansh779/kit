@@ -1,7 +1,7 @@
 // node Tools/pick.mjs <goals.txt> [expected.txt]   which built-in kit the app picks for each typed goal: word list plus typo handling, no AI.
 // Kit "*" = place, event or money kit, which an object beats. Word "~" = weak, "!" = as strong as an object.
 import {readFileSync} from 'node:fs';
-const LIST=`phone: phone, iphone, nokia, mobile, smartphone, oneplus, samsung galaxy, ~galaxy, ~samsung, pixel, redmi, realme, vivo, oppo, nothing phone, motorola, moto, poco, iqoo, z fold, z flip, fold 7, flip 7, s24, s25, s26, s25 ultra, s26 ultra, infinix, xiaomi, phone screen, screen replacement
+const LIST=`phone: phone, iphone, nokia, mobile, smartphone, oneplus, samsung galaxy, ~galaxy, ~samsung, pixel, redmi, realme, vivo, oppo, nothing phone, motorola, moto, poco, iqoo, z fold, z flip, fold 7, flip 7, s24, s25, s26, s25 ultra, s26 ultra, infinix, xiaomi, phone screen, screen replacement, ~recharge, screen guard, tempered glass
 tablet: tablet, ipad, ~tab, apple pencil, galaxy tab, xiaomi pad
 laptop: laptop, macbook, mac mini, imac, ~mac, thinkpad, chromebook, ~dell, ~hp, ~lenovo, ~asus, ~acer, zenbook, vivobook, ideapad, xps
 gaming laptop: gaming laptop, ~rog, legion, omen, ~tuf, alienware, victus, loq, nitro, zephyrus, helios
@@ -45,10 +45,10 @@ water bottle: bottle, water bottle, stanley, stanley cup, tumbler, sipper, owala
 kettle: kettle, electric kettle, maggi maker, egg boiler
 t-shirt: t shirt, tshirt, tee, tees, oversized tshirt, graphic tee, polo tshirt, polo shirt
 jersey: jersey, football jersey, cricket jersey, rcb jersey, csk jersey, india jersey, basketball jersey
-jeans: jeans, baggy jeans, cargo, cargo pants, trousers, pants, levis
-cap: cap, hat, new era, snapback
+jeans: jeans, baggy jeans, cargo, cargo pants, trousers, pants, levis, palazzo
+cap: cap, hat, new era, snapback, topi, bucket hat
 clogs: crocs, clogs
-pizza: pizza, dominos, ~food, eating out, burger, biryani, momos, shawarma, buffet, foodie, pizza party, ~treat, mcdonalds, kfc
+pizza: pizza, dominos, ~food, eating out, burger, biryani, momos, shawarma, buffet, foodie, pizza party, ~treat, mcdonalds, kfc, ~canteen
 bubble tea: bubble tea, boba, iced coffee, cold coffee, starbucks, matcha, milkshake, cafe hopping
 teddy bear: teddy, teddy bear, soft toy, plushie, plush, stuffed toy, labubu, squishmallow, jellycat
 anime figure: anime, anime figure, action figure, figurine, figure, funko, funko pop, gundam, nendoroid, gojo, luffy, naruto
@@ -59,7 +59,7 @@ bouquet: bouquet, flowers, flower, roses, ~rose, tulips, rose day, date night, ~
 bean bag: bean bag, beanbag
 drawing tablet: drawing tablet, wacom, wacom tablet, huion, huion tablet, xp pen, pen tablet, graphics tablet, pen display
 subscription: subscription, spotify, youtube premium, apple music, discord nitro, chatgpt, chatgpt plus, claude pro, hotstar, jiohotstar, prime video, crunchyroll, canva, icloud
-photo wall: room decor, photo wall, hostel decor, hostel room, hostel stuff, dorm, dorm decor, fairy lights, polaroids, poster, wall art, tapestry, led strip, ~aesthetic room
+photo wall: room decor, photo wall, hostel decor, hostel room, hostel stuff, dorm, dorm decor, fairy lights, polaroids, poster, wall art, tapestry, led strip, ~aesthetic room, curtains
 TV: tv, television, oled, smart tv, bravia, netflix
 projector: projector
 power bank: power bank, powerbank, charger, extension board, inverter, generator, solar, ups
@@ -67,7 +67,7 @@ wifi router: wifi, router, broadband, ~internet
 street motorbike: ktm, duke, ~bike, motorbike, motorcycle, ~honda, honda shine, mt15, mt 15, ~yamaha, apache, pulsar, dominar, splendor, gixxer, hornet, raider, ns200, ns 200, xpulse, fz, ronin, g310
 sports bike: sports bike, superbike, r15, ninja, kawasaki, rs457, rs 457, aprilia, rc 390, rc390, r3, r1, zx4r, zx10r, hayabusa, busa, ducati, karizma, panigale, cbr
 classic motorbike: royal enfield, enfield, bullet, classic 350, hunter 350, himalayan, meteor 350, interceptor, continental gt, gt 650, jawa, yezdi, triumph, speed 400, scrambler, harley, cb350, rx100, rx 100, rajdoot
-scooter: scooter, scooty, activa, vespa, ~ola, ola s1, ather, jupiter, access 125, ntorq, chetak, dio, iqube, rizta, burgman, aerox, electric scooter, moped
+scooter: scooter, scooty, activa, vespa, ~ola, ola s1, ather, jupiter, access 125, ntorq, chetak, dio, iqube, rizta, burgman, aerox, electric scooter, moped, ~petrol, ~fuel
 bicycle: cycle, bicycle, mtb, cycling, road bike, gravel bike, fixie, btwin
 hatchback car: ~car, first car, new car, swift, baleno, i20, i10, alto, wagonr, wagon r, tiago, altroz, ~gaadi, polo, sedan, honda city, verna, virtus, slavia, civic, dzire, bmw, audi, mercedes, tesla, second hand car, family car, kwid, glanza, ignis, celerio
 sports car: sports car, supercar, porsche, mustang, ferrari, lamborghini, lambo, mclaren, bugatti, supra, corvette, aston martin
@@ -77,7 +77,7 @@ riding jacket: riding jacket, riding gear, riding gloves, riding boots, rynox, p
 toolbox: ~repair, ~service, servicing, tools, ~modification, ~mods, exhaust, tyre, alloys, bike repair, car repair, bike modification
 steering wheel: driving, licence, license, driving school, driving classes
 sofa: sofa, couch, recliner, furniture, ikea
-bed: bed, mattress, gadda, bedsheet, blanket
+bed: bed, mattress, gadda, bedsheet, blanket, pillow
 study desk: desk, ~table, study table, standing desk, desk setup, wfh setup
 office chair: chair, office chair, ergonomic chair, herman miller
 wardrobe: almirah, cupboard, almari, ~wardrobe
@@ -98,37 +98,37 @@ pot plant: plant, garden, gardening, bonsai, monstera
 house: ~house, ~home, flat, ~ghar, makaan, plot, zameen, home loan, apartment, land, 2bhk, 1bhk, 3bhk, villa, farmhouse, chhat, new house, apna ghar, construction, borewell
 keys: rent, deposit, ~pg, hostel, move out, moving out, shifting, brokerage, packers and movers, relocation
 paint roller: renovation, ~paint, ghar ka paint, interior, room makeover, ~decor, makeover, home decor, wallpaper, bathroom, modular kitchen
-sneakers: sneaker, shoe, jordan, nike, adidas, puma, new balance, yeezy, converse, air force, air max, dunk, samba, asics, ~vans, kicks, onitsuka, hoka, salomon, skechers, running shoes, gym shoes
+sneakers: sneaker, shoe, jordan, nike, adidas, puma, new balance, yeezy, converse, air force, air max, dunk, samba, asics, ~vans, kicks, onitsuka, hoka, salomon, skechers, running shoes, gym shoes, joote, joota, sports shoes, basketball shoes, badminton shoes
 boots: boots, timberland, doc martens, dr martens, chelsea boots, trekking shoes, hiking shoes
 formal shoes: formal shoes, loafer, dress shoes
-heels: heel, stiletto, sandal, wedges, louboutin, jimmy choo
+heels: heel, stiletto, sandal, wedges, louboutin, jimmy choo, ballet flats
 wristwatch: watch, rolex, titan, casio, g shock, gshock, seiko, tissot, fossil, omega, ghadi, hmt, tag heuer, daniel wellington, moonswatch, tudor, cartier, longines
 sunglasses: sunglasses, ray ban, rayban, goggles, oakley, wayfarer, aviators
 handbag: handbag, ~bag, purse, michael kors, gucci, louis vuitton, lv, tote, birkin, hidesign, kate spade, sling bag, prada, coach bag, ysl, dior bag, chanel bag, ~coach
 backpack: backpack, rucksack, school bag, laptop bag, office bag, wildcraft
-jacket: jacket, denim jacket, ~clothes, ~shopping, ~kapde, zara, uniqlo, wardrobe upgrade, new wardrobe, myntra
-hoodie: hoodie, sweatshirt, tracksuit
-suit: suit, blazer, tuxedo, formals
-kurta: kurta, kurti, pathani, salwar, chikankari
+jacket: jacket, denim jacket, ~clothes, ~shopping, ~kapde, zara, uniqlo, wardrobe upgrade, new wardrobe, myntra, h m, ajio, meesho, snitch
+hoodie: hoodie, sweatshirt, tracksuit, fleece, tech fleece
+suit: suit, blazer, tuxedo, formals, tie, necktie, bow tie, waistcoat
+kurta: kurta, kurti, pathani, salwar, chikankari, ethnic wear
 lehenga: lehenga, lehnga, gown, anarkali, ~outfit, sabyasachi, sharara, chaniya choli, wedding dress, wedding outfit, farewell dress
 saree: saree, sari, kanjivaram, banarasi, paithani, ~silk
-shirt: shirt, formal shirt, check shirt, flannel, linen shirt, cuban shirt, hawaiian shirt, denim shirt
-dress: dress, frock, sundress, maxi dress, bodycon, party dress, black dress, prom dress, one piece dress
-shorts: shorts, gym shorts, swim shorts, boxer shorts
-track pants: track pants, trackpants, joggers, sweatpants, lowers, pyjama, pajama, leggings, yoga pants, gym clothes, gym wear
-sweater: sweater, cardigan, pullover, jumper, woollen, woolen, knitwear
+shirt: shirt, formal shirt, check shirt, flannel, linen shirt, cuban shirt, hawaiian shirt, denim shirt, uniform, co ord, coord
+dress: dress, frock, sundress, maxi dress, bodycon, party dress, black dress, prom dress, one piece dress, party wear
+shorts: shorts, gym shorts, swim shorts, boxer shorts, jorts, boxers
+track pants: track pants, trackpants, joggers, sweatpants, lowers, pyjama, pajama, leggings, yoga pants, gym clothes, gym wear, night suit, nightwear
+sweater: sweater, cardigan, pullover, jumper, woollen, woolen, knitwear, thermals, thermal wear
 puffer jacket: puffer, puffer jacket, down jacket, winter jacket, winter clothes, winter wear, north face, parka
 leather jacket: leather jacket, biker jacket
-varsity jacket: varsity, varsity jacket, bomber jacket, letterman, college jacket
+varsity jacket: varsity, varsity jacket, bomber jacket, letterman, college jacket, bomber
 coat: coat, trench coat, overcoat, raincoat
 beanie: beanie, woollen cap, winter cap, ~gloves, mittens
-scarf: scarf, muffler, ~stole, shawl, dupatta, pashmina
-socks: socks
+scarf: scarf, muffler, ~stole, shawl, dupatta, pashmina, scarves, bandana
+socks: socks, tights, stockings
 belt: belt
-slides: slides, sliders, sandals, birkenstock
+slides: slides, sliders, sandals, birkenstock, floaters
 flip-flops: flip flops, flip flop, chappal, slippers
 skirt: skirt
-top: crop top, tank top, tube top, corset, tops, ~top
+top: crop top, tank top, tube top, corset, tops, ~top, crochet top, sports bra
 sherwani: sherwani, bandhgala, manyavar, achkan, nehru jacket
 juttis: jutti, mojari, kolhapuri
 football boots: football boots, football studs, football shoes, cleats, turf shoes
@@ -136,15 +136,15 @@ dungarees: dungaree, overalls, jumpsuit, romper
 wallet: wallet, card holder, cardholder
 ring: ring, engagement ring, ~diamond, solitaire, proposal, propose, moissanite, angoothi, ~platinum
 necklace: necklace, ~chain, gold chain, silver chain, mangalsutra, jewellery, jewelry, pendant, locket, bracelet, bangle, kangan, payal, anklet, kada, tanishq, pandora
-earrings: earring, jhumka, jhumke, piercing, nose pin, nose ring, diamond studs
-perfume: perfume, attar, sauvage, ~chanel, ~dior, fragrance, cologne, creed, oud
+earrings: earring, jhumka, jhumke, piercing, nose pin, nose ring, diamond studs, studs
+perfume: perfume, attar, sauvage, ~chanel, ~dior, fragrance, cologne, creed, oud, deo, deodorant
 hair dryer: hair dryer, airwrap, dyson, straightener, ~hair, haircut, hair transplant, keratin, ~salon, smoothening, hair colour, hair color
 trimmer: trimmer, shaver, grooming, beard
-make-up: makeup, make up, skincare, skin care, lipstick, cosmetics, facial, laser, nykaa, sephora, dermatologist, nails, nail art, botox, parlour
+make-up: makeup, make up, skincare, skin care, lipstick, cosmetics, facial, laser, nykaa, sephora, dermatologist, nails, nail art, botox, parlour, sunscreen, ~mirror
 tattoo machine: tattoo
 glasses: glasses, specs, spectacles, chashma, lenskart, lasik, contact lens, contact lenses, eye surgery
 piggy bank*: ~savings, ~saving, emergency, emergency fund, emergency money, bachat, rainy day, backup fund, ~backup, 1 lakh, first lakh, one lakh, 2 lakh, 5 lakh, 10 lakh, ~lakh, gullak, safety net, retirement, just saving, ~kuch, ~idk, ~future, ~random, ~money, ~fund, layoff, notice period, career break, quit job, ~job
-savings jar*: jar, no zomato, no swiggy, no spend, sutta, smoking, cigarette, daaru, 52 week challenge, 52 weeks, ~challenge, chillar, loose change
+savings jar*: jar, no zomato, no swiggy, no spend, sutta, smoking, cigarette, daaru, 52 week challenge, 52 weeks, ~challenge, chillar, loose change, vape
 graduation cap*: ~college, ~fees, college fees, school fees, ~sem, masters, ms in, mba, degree, university, tuition, semester, btech, study abroad, education, admission, phd, blocked account, iit, iim, isb, mbbs, exchange program, edu loan, education loan, ~studies, padhai, convocation, graduation
 books: book, ~course, udemy, coaching, ~classes, ~class, bootcamp, certification, upsc coaching, manga, novel, comics, online course, coursera, ~language, cfa, ca final, ca inter
 exam paper: exam, ielts, toefl, gre, gmat, cat exam, upsc, ~gate, neet, jee, test series, ssc, clat, cuet
@@ -188,13 +188,13 @@ electric guitar: electric guitar, stratocaster, telecaster, les paul, gibson, ib
 piano: piano, synth, synthesizer, harmonium, casio keyboard, yamaha keyboard, midi, music keyboard
 drum kit: drum, tabla, cajon, dhol, dholak, mridangam, handpan, percussion
 cricket bat: cricket, ~bat, cricket bat, cricket kit, english willow, kashmir willow
-football: football, soccer, ~turf, basketball, volleyball, hockey
+football: football, soccer, ~turf, basketball, volleyball, hockey, ~sports
 badminton racket: badminton, racket, racquet, tennis, yonex, pickleball, squash, padel, table tennis
 dumbbells: gym, protein, whey, dumbbell, ~weights, ~trainer, personal trainer, creatine, fitness, cult, cultfit, home gym, supplements, boxing, mma, crossfit, kettlebell, weight loss, nutritionist
 treadmill: treadmill, ~running, marathon, walking pad, ironman, hyrox, exercise bike
 yoga mat: yoga, pilates, zumba, meditation, vipassana, ~retreat
 skateboard: skateboard, skates, longboard, hoverboard, rollerblades, surfboard
-board game: board game, carrom, catan, poker, dnd, uno cards
+board game: board game, carrom, catan, poker, dnd, uno cards, snooker, pool table, pool cue
 chess set: chess, chess set, chessboard, fide
 toy car: hot wheels, diecast, rc car, toy, scale model
 telescope: telescope, astronomy, binoculars, dobsonian, celestron, stargazing, microscope

@@ -329,3 +329,17 @@ boxing gloves|dumbbells
 diamond studs|earrings
 fancy dress competition|costume mask
 dress shoes|formal shoes
+night suit|track pants
+basketball shoes|sneakers
+topi|cap
+joote|sneakers
+h&m haul|jacket
+party wear|dress
+tie for interview|suit
+college uniform|shirt
+co-ord set|shirt
+bucket hat|cap
+ballet flats|heels
+sports bra|top
+sports shoes|sneakers
+jorts|shorts
