@@ -5,6 +5,8 @@ struct MainView: View {
     @State private var page = Page.home
     @State private var panel: Panel?
     private let answers = ReminderAnswers.shared
+    @Environment(\.scenePhase) private var phase
+    private let isFixed = UserDefaults.standard.bool(forKey: "fixed")
 
     var body: some View {
         ZStack {
@@ -35,8 +37,17 @@ struct MainView: View {
             }
         }
         .onChange(of: answers.panel?.id, initial: true) {
-            guard let wanted = answers.panel else { return }
+            guard !isFixed, let wanted = answers.panel else { return }
             (panel, answers.panel) = (wanted, nil)
+        }
+        .onChange(of: phase == .active ? answers.panel?.id : nil, initial: true) {
+            guard isFixed, phase == .active, let wanted = answers.panel else { return }
+            (panel, answers.panel) = (wanted, nil)
+        }
+        .task {
+            // Like the gear being tapped later on, to see if a lost page blocks the next one.
+            try? await Task.sleep(for: .seconds(16))
+            panel = .settings
         }
         #if DEBUG
         .task { await openForPicture() }
