@@ -107,20 +107,20 @@ final class FirstDayTest: XCTestCase {
         app.buttons["Start this kit"].tap()
 
         // One question at a time.
-        let yes = app.buttons["Yes, set it up"]
-        XCTAssert(text("Make the double-tap shortcut?").waitForExistence(timeout: 5))
+        let yes = app.buttons["Yes"]
+        XCTAssert(text("what you pay yet").waitForExistence(timeout: 5))
         try look("3-question")
         yes.tap()
         XCTAssert(app.buttons["Open Shortcuts"].waitForExistence(timeout: 5))
         try look("4-guide")
         reach(app.buttons["I made it"]).tap()
-        XCTAssert(text("Make that shortcut too?").waitForExistence(timeout: 5))
+        XCTAssert(text("money come in yet").waitForExistence(timeout: 5))
         yes.tap()
         reach(app.buttons["I made it"]).tap()
         let allow = phone.buttons["Allow"]
         XCTAssert(allow.waitForExistence(timeout: 10))
         allow.tap()
-        XCTAssert(text("when you forget to double-tap?").waitForExistence(timeout: 5))
+        XCTAssert(text("Should Kit ask").waitForExistence(timeout: 5))
         app.buttons["Later"].tap()
         XCTAssert(text("Just paid?").waitForExistence(timeout: 5))
 

@@ -9,15 +9,20 @@ struct SetupCard: View {
 
     var body: some View {
         if let question, store.now.timeIntervalSince1970 >= quietUntil {
-            VStack(alignment: .leading, spacing: 12) {
-                Text(question.text).font(.text(17, .bold)).accessibilityAddTraits(.isHeader)
-                HStack(spacing: 8) {
-                    Button("Yes, set it up") { panel = question.panel }.buttonStyle(.small)
-                    Button("Later", action: wait).buttonStyle(.quiet)
-                }
+            HStack(spacing: 0) {
+                Text(question.text).font(.text(16, .semibold)).frame(maxWidth: .infinity, alignment: .leading).padding(.trailing, 12)
+                Button("Yes") { panel = question.panel }.buttonStyle(.orange)
+                Button("Later", systemImage: "xmark", action: wait)
+                    .labelStyle(.iconOnly)
+                    .font(.system(size: 14, weight: .heavy))
+                    .foregroundStyle(.quietInk)
+                    .frame(width: 44, height: 44)
+                    .contentShape(.rect)
+                    .buttonStyle(.plain)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(16)
+            .padding(.vertical, 10)
+            .padding(.leading, 16)
+            .padding(.trailing, 2)
             .background(.white, in: .rect(cornerRadius: 20))
         } else {
             HStack(spacing: 12) {
@@ -33,10 +38,10 @@ struct SetupCard: View {
 
     private var question: (text: String, panel: Panel)? {
         switch store.ledger.missingShortcut {
-        case .paid?: ("Kit can’t see what you pay yet. Make the double-tap shortcut?", .guide(.paid))
-        case .received?: ("Kit can’t see money coming in yet. Make that shortcut too?", .guide(.received))
-        case .forgot?: ("Want Kit to ask when you forget to double-tap?", .guide(.forgot))
-        case nil: store.ledger.nudges == nil ? ("Want a nudge in the evening when money is left?", .reminders) : nil
+        case .paid?: ("Kit can’t see what you pay yet. Fix that?", .guide(.paid))
+        case .received?: ("Kit can’t see money come in yet. Fix that?", .guide(.received))
+        case .forgot?: ("Should Kit ask when you forget to double-tap?", .guide(.forgot))
+        case nil: store.ledger.nudges == nil ? ("Want a nudge at night when money is left?", .reminders) : nil
         }
     }
 

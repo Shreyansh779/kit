@@ -12,7 +12,14 @@ open() {
 
 picture() {
   open "$1"
-  sleep 4
+  # A slow Mac can still show the empty launch screen after a few seconds. That makes a small file.
+  for _ in 1 2 3 4 5 6; do
+    sleep 4
+    xcrun simctl io "$phone" screenshot "$folder/${2:-$1}.png" 2> /dev/null
+    [ "$(stat -f %z "$folder/${2:-$1}.png")" -lt 100000 ] || break
+  done
+  # Once more, when what was moving has come to rest.
+  sleep 1
   xcrun simctl io "$phone" screenshot "$folder/${2:-$1}.png" 2> /dev/null
 }
 
