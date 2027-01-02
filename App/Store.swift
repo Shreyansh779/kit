@@ -55,6 +55,7 @@ final class Store {
             }
             ledger = next
             trouble = nil
+            if file != nil { Reminders.planEvenings(for: next) }
         } catch {
             trouble = "Kit couldn’t save that. Check that your iPhone has space left, then try again."
         }
@@ -65,6 +66,11 @@ final class Store {
     func save(_ amount: Int, for goal: Goal, extra: Bool = false) {
         refresh()
         change { $0.add(Entry(kind: .saved, amount: amount, date: now, goal: goal.id, extra: extra)) }
+    }
+
+    /// Remembers that a shortcut works.
+    func ran(_ shortcut: Shortcut) {
+        change { $0.runs = ($0.runs ?? [:]).merging([shortcut.rawValue: .now]) { $1 } }
     }
 
     /// Saves what was on a payment screen, and says what came of it.

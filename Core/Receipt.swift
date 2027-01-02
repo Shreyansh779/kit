@@ -34,4 +34,19 @@ extension Ledger {
             return Receipt(message: "I couldn’t find a payment on that screen. You can add it by hand in Kit.")
         }
     }
+
+    /// Takes the answer to "Did you just pay?", such as "80" or "80 chai".
+    mutating func take(answer: String, at date: Date) -> Receipt {
+        guard let digits = answer.firstMatch(of: /\d[\d,]*(?:\.\d+)?/), let amount = paise(String(digits.output)) else {
+            return Receipt(message: "I couldn’t find an amount in that. Tap to add the payment by hand.")
+        }
+        let words = (answer[..<digits.range.lowerBound] + " " + answer[digits.range.upperBound...])
+            .split { !$0.isLetter && !$0.isNumber && !"&'’-".contains($0) }
+            .drop { ["rs", "inr", "rupees", "for", "to", "on"].contains($0.lowercased()) }
+            .joined(separator: " ")
+        let name = words.isEmpty ? nil : words.prefix(1).uppercased() + words.dropFirst()
+        let entry = Entry(kind: .paid, amount: amount, date: date, name: name, purpose: name.flatMap { purpose(for: $0) })
+        guard add(entry) != nil else { return Receipt(message: "You already saved that one, so it won’t count twice.") }
+        return Receipt(message: "\(rupees(amount)) saved. \(leftLine(now: date))")
+    }
 }

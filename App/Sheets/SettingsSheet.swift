@@ -12,9 +12,9 @@ struct SettingsSheet: View {
             Text("Money for a month").font(.text(17, .bold)).padding(.top, 18)
             Text("Spending and saving both come out of this.").foregroundStyle(.quietInk)
             AmountField(label: "Money for a month", text: $month).padding(.top, 10)
-            EveningCheck().padding(.top, 22)
             Button("Save", action: save).buttonStyle(.big).disabled(paise(month) == nil).padding(.top, 22)
-            Button("Set up double-tap and money in") { panel = .guide }.buttonStyle(.quiet)
+            Button("Reminders") { panel = .reminders }.buttonStyle(.quiet).padding(.top, 6)
+            Button("Shortcuts that catch your money") { panel = .guide(.paid) }.buttonStyle(.quiet)
         }
     }
 

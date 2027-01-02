@@ -4,12 +4,13 @@ import SwiftUI
 struct MainView: View {
     @State private var page = Page.home
     @State private var panel: Panel?
+    private let answers = ReminderAnswers.shared
 
     var body: some View {
         ZStack {
             switch page {
             case .home: HomeView(panel: $panel)
-            case .spending: SpendingView()
+            case .spending: SpendingView(panel: $panel)
             case .kits: KitsView(panel: $panel)
             }
         }
@@ -27,9 +28,15 @@ struct MainView: View {
             case .goal(let goal?): KitSheet(goal: goal)
             case .balance: BalanceSheet()
             case .history: HistorySheet(panel: $panel)
-            case .guide: GuideSheet()
+            case .guide(let shortcut): GuideSheet(shortcut: shortcut)
+            case .reminders: RemindersSheet()
             case .settings: SettingsSheet(panel: $panel)
+            case .tempted: TemptedSheet()
             }
+        }
+        .onChange(of: answers.panel?.id, initial: true) {
+            guard let wanted = answers.panel else { return }
+            (panel, answers.panel) = (wanted, nil)
         }
         #if DEBUG
         .task { await openForPicture() }
@@ -46,7 +53,11 @@ struct MainView: View {
         case "goal": panel = .goal(Store.shared.ledger.currentGoal)
         case "balance": panel = .balance
         case "history": panel = .history
-        case "guide": panel = .guide
+        case "guide": panel = .guide(.paid)
+        case "received": panel = .guide(.received)
+        case "forgot": panel = .guide(.forgot)
+        case "reminders": panel = .reminders
+        case "tempted": panel = .tempted
         case "settings": panel = .settings
         case "snap":
             try? await Task.sleep(for: .seconds(2))

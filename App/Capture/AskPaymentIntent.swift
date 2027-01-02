@@ -18,7 +18,10 @@ struct AskPaymentIntent: AppIntent {
     @MainActor
     func perform() async throws -> some IntentResult {
         let store = Store.shared
-        guard !store.ledger.paidJustNow() else { return .result() }
+        store.ran(.forgot)
+        guard store.ledger.nudges?.afterClosing ?? true, !store.ledger.paidJustNow() else { return .result() }
+        if await Reminders.askAboutPayment() { return .result() }
+        // Notifications are off for Kit, so a box asks.
         let amount = try await $amount.requestValue("How much did you pay?")
         // Zero means nothing was paid.
         guard amount > 0, amount < 1_000_000_000 else { return .result() }

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SpendingView: View {
     @Environment(Store.self) private var store
+    @Binding var panel: Panel?
 
     var body: some View {
         let spending = store.ledger.spending(now: store.now)
@@ -19,6 +20,7 @@ struct SpendingView: View {
                     Text("Your payments will stack up here, biggest first.").foregroundStyle(.softInk).padding(.top, 10)
                 }
                 if let tip { TipCard(tip: tip).padding(.top, 12) }
+                TemptedCard(panel: $panel).padding(.top, 14)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 24)

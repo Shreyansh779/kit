@@ -22,6 +22,8 @@ targets:
       path: build/Kit/Info.plist
       properties:
         CFBundleDisplayName: Kit
+        # The links App/Setup/UPIApp.swift asks about.
+        LSApplicationQueriesSchemes: [tez, phonepe, paytmmp, bhim, credpay, navipay, super, amazonpay, sbiyono, in.fampay.app, slice-upi, kiwi, popclubapp, mobikwik, jupiter, payzapp, freecharge, myairtel]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false

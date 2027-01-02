@@ -3,7 +3,8 @@ enum Panel: Identifiable {
     case entry(Entry, isNew: Bool)
     /// Nil to start a new one.
     case goal(Goal?)
-    case balance, history, guide, settings
+    case guide(Shortcut)
+    case balance, history, reminders, settings, tempted
 
     var id: String {
         switch self {
@@ -12,7 +13,9 @@ enum Panel: Identifiable {
         case .balance: "balance"
         case .history: "history"
         case .guide: "guide"
+        case .reminders: "reminders"
         case .settings: "settings"
+        case .tempted: "tempted"
         }
     }
 }

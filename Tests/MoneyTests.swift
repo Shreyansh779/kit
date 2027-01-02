@@ -163,3 +163,77 @@ private func january(_ day: Int, _ hour: Int = 12, _ minute: Int = 0) -> Date {
     #expect(ledger.questions(now: january(14)).map(\.amount) == [8000, 50_000])
     #expect(ledger.days(calendar: calendar).map(\.entries.count) == [2, 1, 1])
 }
+
+@Test func theEveningReminderSaysWhatIsLeft() {
+    var ledger = Ledger(budget: 3_100_000, started: january(1).addingTimeInterval(-90 * 86_400))
+    #expect(ledger.leftovers(from: january(5), calendar: calendar).isEmpty)
+    ledger.nudges = Nudges()
+    ledger.goals = [Goal(name: "Headphones", kit: "headphones", price: 800_000)]
+    ledger.add(Entry(kind: .paid, amount: 40_000, date: january(5)))
+
+    let evenings = ledger.leftovers(from: january(5), calendar: calendar)
+    #expect(evenings.map(\.evening) == (5...11).map { january($0, 21, 30) })
+    // Every evening gives what the screens would show then.
+    #expect(evenings.map(\.amount) == (5...11).map { ledger.leftToday(now: january($0, 21, 30), calendar: calendar) })
+    // Too late for today, and nothing to say on a day that is already spent.
+    #expect(ledger.leftovers(from: january(5, 21, 31), calendar: calendar).first?.evening == january(6, 21, 30))
+    ledger.add(Entry(kind: .paid, amount: 300_000, date: january(5, 13)))
+    #expect(ledger.leftovers(from: january(5), calendar: calendar).first?.evening == january(6, 21, 30))
+    ledger.nudges?.leftover = nil
+    #expect(ledger.leftovers(from: january(5), calendar: calendar).isEmpty)
+}
+
+@Test func leftoversGoIntoTheKit() {
+    var ledger = Ledger(budget: 3_100_000, started: january(1).addingTimeInterval(-90 * 86_400))
+    let goal = Goal(name: "Headphones", kit: "headphones", price: 50_000)
+    ledger.goals = [goal]
+    let evening = january(1, 21, 30)
+    #expect(ledger.leftover(on: evening, calendar: calendar) == 50_000)
+
+    // Answered after midnight, and after another payment: it still comes out of that evening's money.
+    ledger.add(Entry(kind: .paid, amount: 90_000, date: january(1, 22)))
+    #expect(ledger.saveLeftover(50_000, from: evening, calendar: calendar) == 10_000)
+    #expect(ledger.leftToday(now: january(1, 23), calendar: calendar) == 0)
+    #expect(ledger.leftToday(now: january(2), calendar: calendar) == 100_000)
+    #expect(ledger.saveLeftover(50_000, from: evening, calendar: calendar) == nil)
+
+    #expect(ledger.saveLeftover(50_000, from: january(2), calendar: calendar) == 40_000)
+    #expect(ledger.progress(goal).isDone)
+    #expect(ledger.goalToFill == nil)
+    #expect(ledger.saveLeftover(50_000, from: january(3), calendar: calendar) == nil)
+}
+
+@Test(arguments: [
+    ("80", 8000, nil, nil), ("80 chai", 8000, "Chai", Purpose.food), ("₹1,200.50 for shoes", 120_050, "Shoes", nil),
+    ("auto 45", 4500, "Auto", .travel), ("rs 60 to Raju Tea", 6000, "Raju Tea", .food),
+] as [(String, Int, String?, Purpose?)])
+func anAnswerBecomesAPayment(answer: String, amount: Int, name: String?, purpose: Purpose?) {
+    var ledger = Ledger(balance: 1_000_000)
+    _ = ledger.take(answer: "nothing", at: january(2))
+    #expect(ledger.entries.isEmpty)
+    _ = ledger.take(answer: answer, at: january(2))
+    let entry = ledger.entries.first
+    #expect(entry?.amount == amount && entry?.name == name && entry?.purpose == purpose)
+    #expect(ledger.balance == 1_000_000 - amount)
+}
+
+@Test func daysInARowAreCounted() {
+    var ledger = Ledger()
+    ledger.entries = [1, 3, 4, 4, 5].map { Entry(kind: .saved, amount: 1000, date: january($0)) } + [Entry(kind: .paid, amount: 1000, date: january(6))]
+    #expect([2, 5, 6, 7].map { ledger.streak(before: january($0), calendar: calendar) } == [1, 2, 3, 0])
+}
+
+@Test func aPriceIsWeighed() {
+    var ledger = Ledger(budget: 1_500_000)
+    #expect(ledger.weigh(150_000) == "That’s three days of your money.")
+    ledger.goals = [Goal(name: "Headphones", kit: "headphones", price: 800_000)]
+    #expect(ledger.weigh(20_000) == "That’s less than a day of your money.")
+    #expect(ledger.weigh(90_000) == "That’s one day of your money, or one part of your Headphones kit.")
+    #expect(ledger.weigh(1_000_000) == "That’s 20 days of your money, or 12 parts of your Headphones kit.")
+}
+
+@Test func aFileFromTheFirstVersionStillOpens() throws {
+    let file = #"{"balance":100,"budget":200,"entries":[],"goals":[],"started":0,"usedDoubleTap":true}"#
+    let ledger = try JSONDecoder().decode(Ledger.self, from: Data(file.utf8))
+    #expect(ledger.balance == 100 && ledger.usedDoubleTap && ledger.nudges == nil)
+}

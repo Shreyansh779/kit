@@ -12,11 +12,17 @@ struct Ledger: Codable, Equatable, Sendable {
     var entries: [Entry] = []
     /// The first one that isn't bought yet is the one on Home.
     var goals: [Goal] = []
+    /// From the first version, which only remembered this one.
     var usedDoubleTap = false
+    /// When each shortcut last ran, and which ones someone says are made.
+    var runs: [String: Date]?
+    var made: Set<String>?
     /// Minutes after midnight for the evening balance reminder. Nil when it is off.
     var eveningCheck: Int?
     /// Until when the reminder for the current tip runs.
     var tipUntil: Date?
+    /// Nil until someone has answered whether they want reminders.
+    var nudges: Nudges?
 
     /// The entry as it was kept, or nil when this payment is already here.
     @discardableResult

@@ -8,9 +8,8 @@ struct EveningCheck: View {
     @State private var isBlocked = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Toggle("Ask me every evening", isOn: $isOn).font(.text(17, .bold)).tint(.plastic)
-            Text("Open your balance in a UPI app and double-tap. Kit finds money that came in without a message.").foregroundStyle(.quietInk)
+        VStack(alignment: .leading, spacing: 8) {
+            ReminderSwitch(title: "Check my balance", note: "Open it in a UPI app and double-tap. Finds money that came in without a message.", isOn: $isOn)
             if isOn { DatePicker("At", selection: $time, displayedComponents: .hourAndMinute) }
             if isBlocked { NotificationsOff() }
         }

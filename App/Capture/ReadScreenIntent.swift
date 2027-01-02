@@ -31,7 +31,7 @@ struct ReadScreenIntent: AppIntent {
         }
         let receipt = store.take(screen)
         try store.confirm()
-        store.change { $0.usedDoubleTap = true }
+        store.ran(.paid)
         // Saved by now, so nothing is lost when nobody answers.
         if var payment = receipt.unsure {
             payment.purpose = try await $purpose.requestDisambiguation(among: Purpose.allCases, dialog: "\(receipt.message) What was it for?")

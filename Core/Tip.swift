@@ -14,6 +14,14 @@ struct Tip: Equatable, Sendable {
 }
 
 extension Ledger {
+    /// What a price means in days of money and parts of the kit, to think twice about it.
+    func weigh(_ price: Int) -> String {
+        let days = budget > 0 ? price * 30 / budget : 0
+        let cost = days < 1 ? "less than a day of your money" : "\(inWords(days)) \(days == 1 ? "day" : "days") of your money"
+        guard let goalToFill, case let parts = price * 10 / goalToFill.price, parts > 0 else { return "That’s \(cost)." }
+        return "That’s \(cost), or \(inWords(parts)) \(parts == 1 ? "part" : "parts") of your \(goalToFill.name) kit."
+    }
+
     /// Needs a place that was paid at least three times in the last 30 days. Travel and bills are left alone.
     func tip(now: Date = .now, calendar: Calendar = .current) -> Tip? {
         let recent = entries.filter {

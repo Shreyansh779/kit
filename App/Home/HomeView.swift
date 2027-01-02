@@ -22,7 +22,7 @@ struct HomeView: View {
                     Button("Start a kit") { panel = .goal(nil) }.buttonStyle(.big).padding(.top, 16)
                 }
                 AccountRow(panel: $panel).padding(.top, 18)
-                DoubleTapCard(panel: $panel).padding(.top, 14)
+                SetupCard(panel: $panel).padding(.top, 14)
                 TodayList(panel: $panel).padding(.top, 26)
             }
             .padding(.horizontal, 24)

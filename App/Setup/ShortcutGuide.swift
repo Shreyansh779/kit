@@ -1,8 +1,14 @@
-/// The three ways money gets into Kit, and how to set each one up in Shortcuts.
-enum Guide: String, CaseIterable, Identifiable {
-    case paid = "I paid", received = "Money in", forgot = "I forgot"
-
+/// What each shortcut is for, and how to make it.
+extension Shortcut: Identifiable {
     var id: Self { self }
+
+    var name: String {
+        switch self {
+        case .paid: "I paid"
+        case .received: "Money in"
+        case .forgot: "I forgot"
+        }
+    }
 
     var title: String {
         switch self {

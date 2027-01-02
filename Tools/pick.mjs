@@ -10,9 +10,9 @@ graphics card: graphics card, gpu, rtx, radeon, geforce, 4060, 4070, 5060, 5070,
 monitor: monitor, ultrawide, 144hz, 240hz, benq
 computer keyboard: mechanical keyboard, keyboard, keychron, keycaps, keeb, wooting
 mouse: mouse, mousepad, razer, ~logitech, superlight
-headphones: headphone, headset, ~bose, airpods max, sennheiser, xm4, xm5, xm6, audio technica, beyerdynamic, dac, ~sony
+headphones: headphone, ~bose, airpods max, sennheiser, xm4, xm5, xm6, audio technica, beyerdynamic, dac, ~sony
 earbuds: earbuds, airdopes, earphones, airpod, buds, tws, iem, neckband
-speaker: speaker, jbl, boombox, soundbar, home theatre, ~marshall, alexa, homepod, subwoofer, woofer, turntable, record player, vinyl, sonos
+speaker: speaker, jbl, boombox, soundbar, home theatre, ~marshall, alexa, homepod, subwoofer, woofer, sonos
 smartwatch: smartwatch, smart watch, apple watch, watch ultra, garmin, fitbit, fitness band, whoop, galaxy watch, amazfit
 camera: camera, dslr, mirrorless, canon, nikon, fujifilm, fuji, instax, polaroid, leica, ricoh, sony a7, a7iv, a6700, zv e10, tripod, gimbal, photography
 camera lens: camera lens, ~lens, 50mm, 85mm, 35mm, prime lens, zoom lens, macro lens, telephoto, tamron
@@ -20,10 +20,46 @@ action camera: gopro, go pro, action camera, insta360, osmo, ~vlog, vlogging
 drone: drone, dji, mavic
 printer: printer, 3d printer, 3d printing, bambu, bambu lab
 e-reader: kindle, e reader, ereader, kobo
-PS5: ps5, ps5 pro, playstation, ps4, ps6, ~console, gaming console, gta, gta 6, dualsense, video game, ~game, steam, valorant, bgmi
+PS5: ps5, ps5 pro, playstation, ps4, ps6, ~console, gaming console, ps plus
 Xbox: xbox, game pass
-handheld console: nintendo, ~switch, switch 2, steam deck, rog ally, handheld, psp, gameboy, legion go
+handheld console: nintendo, ~switch, switch 2, steam deck, rog ally, handheld, legion go
 VR headset: vr, vr headset, quest 3, meta quest, vision pro
+rifle skin: valorant skin, valo skin, valorant, valo, vandal, phantom vandal, phantom skin, operator skin, skins, ~skin, gun skin, weapon skin, reaver, elderflame, kuronami, cs2, csgo, cs go, counter strike, cs2 skin, ak 47, ak47, awp, m416, cod, call of duty, codm, warzone, overwatch, apex legends, rainbow six, ~gun, airsoft, nerf
+knife skin: knife skin, karambit, butterfly knife, melee skin, valorant knife, cs2 knife, bayonet, ~knife
+game coins: uc, bgmi uc, pubg uc, valorant points, vp, radianite, cp, cod points, free fire diamonds, ff diamonds, mlbb diamonds, ~diamonds, robux, roblox, v bucks, vbucks, ~gems, primogems, genesis crystals, riot points, fc points, fifa points, fut coins, steam wallet, steam gift card, google play card, google play gift card, redeem code, top up, topup, in game currency, game currency, game money, ~coins
+loot drop: bgmi, pubg, pubg skin, bgmi skin, free fire, freefire, free fire skin, fortnite, battle royale, loot, loot box, airdrop, crate
+hero sword: sword, katana, genshin, genshin impact, honkai, star rail, wuthering waves, zenless zone zero, gacha, league of legends, lol skin, dota, dota 2, mobile legends, mlbb, clash of clans, clash royale, brawl stars, hero skin, rpg, zelda, skyrim
+pixel pickaxe: minecraft, minecraft account, minecraft java, minecraft server, pickaxe, terraria, stardew valley
+controller: controller, ps5 controller, ps4 controller, xbox controller, game controller, gamepad, dualsense, dualshock, 8bitdo, joystick
+video game: video game, ~game, ~games, pc game, ps5 game, steam, steam game, steam sale, epic games, ~gta, ~gta 6, ~gta 5, ~gta vi, ea fc, fc 26, fc 27, fifa, cyberpunk, red dead, rdr2, god of war, elden ring, spiderman game, forza, assassins creed, hogwarts legacy, black myth wukong, wwe 2k, nba 2k, ubisoft, game key
+gaming chair: gaming chair, racing chair, secretlab, green soul
+racing rig: racing wheel, sim racing, sim rig, logitech g29, g29, g923, g920, moza, racing setup, gaming wheel, f1 wheel
+arcade machine: arcade, arcade machine, pinball, gaming zone, gaming cafe, timezone, smaaash
+retro handheld: gameboy, game boy, anbernic, miyoo, miyoo mini, retro console, retro handheld, emulator, psp, tamagotchi
+trading cards: pokemon, pokemon cards, trading cards, tcg, yugioh, booster pack, booster box, football cards, cricket cards
+stream setup: webcam, stream, streaming, streaming setup, stream setup, twitch, stream deck, elgato, youtube setup, capture card, content creation, ring light
+gaming headset: gaming headset, headset, hyperx, steelseries, razer headset, astro a50, headphones with mic, headphone with mic
+battle pass: battle pass, royale pass, royal pass, elite pass, season pass, starlight, rank push, rank boost, immortal, ~rank
+calculator: calculator, scientific calculator, casio calculator, fx 991, fx991
+water bottle: bottle, water bottle, stanley, stanley cup, tumbler, sipper, owala, hydro flask, flask, thermos, milton
+kettle: kettle, electric kettle, maggi maker, egg boiler
+t-shirt: t shirt, tshirt, tee, tees, oversized tshirt, graphic tee, polo tshirt, polo shirt
+jersey: jersey, football jersey, cricket jersey, rcb jersey, csk jersey, india jersey, basketball jersey
+jeans: jeans, baggy jeans, cargo, cargo pants, joggers, trousers, pants, track pants, levis
+cap: cap, hat, beanie, new era, snapback
+clogs: crocs, clogs, slides, slippers, flip flops, chappal, birkenstock, sandals
+pizza: pizza, dominos, ~food, eating out, burger, biryani, momos, shawarma, buffet, foodie, pizza party, ~treat, mcdonalds, kfc
+bubble tea: bubble tea, boba, iced coffee, cold coffee, starbucks, matcha, milkshake, cafe hopping
+teddy bear: teddy, teddy bear, soft toy, plushie, plush, stuffed toy, labubu, squishmallow, jellycat
+anime figure: anime, anime figure, action figure, figurine, figure, funko, funko pop, gundam, nendoroid, gojo, luffy, naruto
+toy bricks: lego, lego set, technic, building blocks, mechanix
+puzzle cube: rubiks, rubiks cube, ~cube, speed cube, gan cube, puzzle
+record player: turntable, record player, vinyl, vinyls
+bouquet: bouquet, flowers, flower, roses, ~rose, tulips, rose day, date night, ~date
+bean bag: bean bag, beanbag
+drawing tablet: drawing tablet, wacom, wacom tablet, huion, huion tablet, xp pen, pen tablet, graphics tablet, pen display
+subscription: subscription, spotify, youtube premium, apple music, discord nitro, chatgpt, chatgpt plus, claude pro, hotstar, jiohotstar, prime video, crunchyroll, canva, icloud
+photo wall: room decor, photo wall, hostel decor, hostel room, hostel stuff, dorm, dorm decor, fairy lights, polaroids, poster, wall art, tapestry, led strip, ~aesthetic room
 TV: tv, television, oled, smart tv, bravia, netflix
 projector: projector
 power bank: power bank, powerbank, charger, inverter, generator, solar, ups
@@ -40,13 +76,13 @@ helmet: helmet, axor, ls2, agv
 riding jacket: riding jacket, riding gear, riding gloves, riding boots, rynox, panniers, saddle bags
 toolbox: ~repair, ~service, servicing, tools, ~modification, ~mods, exhaust, tyre, alloys, bike repair, car repair, bike modification
 steering wheel: driving, licence, license, driving school, driving classes
-sofa: sofa, couch, recliner, furniture, bean bag, beanbag, ikea
-bed: bed, mattress, gadda, bedsheet
+sofa: sofa, couch, recliner, furniture, ikea
+bed: bed, mattress, gadda, bedsheet, blanket
 study desk: desk, ~table, study table, standing desk, desk setup, wfh setup
-office chair: chair, gaming chair, office chair, ergonomic chair, herman miller
+office chair: chair, office chair, ergonomic chair, herman miller
 wardrobe: almirah, cupboard, almari, ~wardrobe
 dining table: dining, dining table
-lamp: lamp, ~lights, lighting, ~led, chandelier, ring light, fairy lights, neon sign, neon light
+lamp: lamp, ~lights, lighting, ~led, chandelier, neon sign, neon light
 fridge: fridge, refrigerator, freezer
 washing machine: washing machine, washer, dishwasher
 AC: ac, inverter ac, air conditioner, split ac
@@ -61,8 +97,8 @@ geyser: geyser, heater
 pot plant: plant, garden, gardening, bonsai, monstera
 house: ~house, ~home, flat, ~ghar, makaan, plot, zameen, home loan, apartment, land, 2bhk, 1bhk, 3bhk, villa, farmhouse, chhat, new house, apna ghar, construction, borewell
 keys: rent, deposit, ~pg, hostel, move out, moving out, shifting, brokerage, packers and movers, relocation
-paint roller: renovation, ~paint, ghar ka paint, interior, room makeover, ~decor, makeover, home decor, room decor, wallpaper, bathroom, modular kitchen
-sneakers: sneaker, shoe, jordan, nike, adidas, puma, new balance, yeezy, converse, air force, air max, dunk, samba, asics, crocs, ~vans, kicks, onitsuka, hoka, salomon, skechers, birkenstock, running shoes, gym shoes
+paint roller: renovation, ~paint, ghar ka paint, interior, room makeover, ~decor, makeover, home decor, wallpaper, bathroom, modular kitchen
+sneakers: sneaker, shoe, jordan, nike, adidas, puma, new balance, yeezy, converse, air force, air max, dunk, samba, asics, ~vans, kicks, onitsuka, hoka, salomon, skechers, running shoes, gym shoes
 boots: boots, timberland, doc martens, dr martens, chelsea boots, trekking shoes, hiking shoes, football studs
 formal shoes: formal shoes, loafer, jutti
 heels: heel, stiletto, sandal, wedges, louboutin, jimmy choo
@@ -70,7 +106,7 @@ wristwatch: watch, rolex, titan, casio, g shock, gshock, seiko, tissot, fossil, 
 sunglasses: sunglasses, ray ban, rayban, goggles, oakley, wayfarer, aviators
 handbag: handbag, ~bag, purse, michael kors, gucci, louis vuitton, lv, tote, ~wallet, birkin, hidesign, kate spade, sling bag, prada, coach bag, ysl, dior bag, chanel bag, ~coach
 backpack: backpack, rucksack, school bag, laptop bag, office bag, wildcraft
-jacket: jacket, coat, leather jacket, ~tshirt, shirt, ~clothes, jeans, ~shopping, ~kapde, zara, jersey, uniqlo, north face, levis, winter clothes, wardrobe upgrade, new wardrobe, myntra
+jacket: jacket, coat, leather jacket, shirt, ~clothes, ~shopping, ~kapde, zara, uniqlo, north face, winter clothes, wardrobe upgrade, new wardrobe, myntra
 hoodie: hoodie, sweatshirt, sweater, pullover, tracksuit
 suit: suit, sherwani, blazer, tuxedo, bandhgala, manyavar, formals
 kurta: kurta, kurti, pathani, salwar, chikankari
@@ -92,7 +128,7 @@ books: book, ~course, udemy, coaching, ~classes, ~class, bootcamp, certification
 exam paper: exam, ielts, toefl, gre, gmat, cat exam, upsc, ~gate, neet, jee, test series, ssc, clat, cuet
 trophy*: trophy, competition, tournament, hackathon, championship, medal, prize
 wedding stage*: wedding, shaadi, shadi, marriage, sangeet, mehndi, haldi, bachelor party, bachelorette, engagement, roka, reception, ~didi, pre wedding
-gift box*: ~gift, ~surprise, anniversary, valentine, rakhi, ~treat, ~reward, something nice, ~something, mothers day, fathers day, secret santa, raksha bandhan, ~gf, ~bf, ~girlfriend, ~boyfriend, ~wife, ~husband, ~bestie, ~bhai, ~behen, ~brother, ~sister, ~myself, ~secret
+gift box*: ~gift, ~surprise, anniversary, valentine, rakhi, ~reward, something nice, ~something, mothers day, fathers day, secret santa, raksha bandhan, ~gf, ~bf, ~girlfriend, ~boyfriend, ~wife, ~husband, ~bestie, ~bhai, ~behen, ~brother, ~sister, ~myself, ~secret, gift card
 birthday cake*: birthday, bday, ~party, cake, 18th, 21st
 diya*: diwali, eid, holi, puja, pooja, navratri, christmas, onam, ganpati, pujo, ramzan, pongal, lohri, chhath, karwa chauth, crackers, garba, dandiya, ~festival, new year
 first-aid box: medical, hospital, surgery, ~health, doctor, therapy, therapist, operation, ~treatment, mri, checkup, check up, physio, physiotherapy, counselling, medicine, dawai, ilaj, ilaaj, ivf, implant, hearing aid, wheelchair, egg freezing
@@ -124,7 +160,7 @@ gurdwara*: gurdwara, gurudwara, golden temple, amritsar, hemkund
 church*: church, velankanni
 passport*: passport, visa, immigration, green card
 tent*: camping, tent, sleeping bag, decathlon
-concert ticket*: concert, coldplay, ~ticket, sunburn, ~movie, ipl, lollapalooza, comic con, f1, grand prix, taylor swift, arijit, ed sheeran, bts, diljit, music festival, fan pit, match ticket, world cup, ~passes, ~pass, ap dhillon, karan aujla, travis scott, imax, tomorrowland
+concert ticket*: concert, coldplay, ~ticket, sunburn, ~movie, ipl, lollapalooza, comic con, f1, grand prix, taylor swift, arijit, ed sheeran, bts, diljit, music festival, fan pit, match ticket, ~match, world cup, ~passes, ~pass, ap dhillon, karan aujla, travis scott, imax, tomorrowland
 guitar: guitar, ukulele, violin, sitar, flute, saxophone, veena
 electric guitar: electric guitar, stratocaster, telecaster, les paul, gibson, ibanez, epiphone, squier, fender, bass guitar, ~bass, guitar amp
 piano: piano, synth, synthesizer, harmonium, casio keyboard, yamaha keyboard, midi, music keyboard
@@ -136,18 +172,18 @@ dumbbells: gym, protein, whey, dumbbell, ~weights, ~trainer, personal trainer, c
 treadmill: treadmill, ~running, marathon, walking pad, ironman, hyrox, exercise bike
 yoga mat: yoga, pilates, zumba, meditation, vipassana, ~retreat
 skateboard: skateboard, skates, longboard, hoverboard, rollerblades, surfboard
-board game: board game, carrom, lego, puzzle, pokemon, catan, rubiks, poker, dnd, ~anime, action figure, figurine, funko, gundam
+board game: board game, carrom, catan, poker, dnd, uno cards
 chess set: chess, chess set, chessboard, fide
 toy car: hot wheels, diecast, rc car, toy, scale model
 telescope: telescope, astronomy, binoculars, dobsonian, celestron, stargazing, microscope
-easel: painting, canvas, sketch, drawing tablet, wacom, huion, ~craft, ~art, calligraphy, copic, drawing
+easel: painting, canvas, sketch, ~craft, ~art, calligraphy, copic, drawing
 pottery wheel: pottery, clay, ceramics
 fountain pen: pen, fountain pen, lamy, parker, montblanc, stationery, ~journal, ~ink
 sewing machine: sewing, silai, stitching, tailoring, crochet, knitting, embroidery, yarn
 microphone: mic, microphone, podcast, recording, singing, shure, audio interface, home studio, studio time, music video
 DJ deck: dj, ddj, dj controller, dj deck, pioneer dj, serato
 dance bells: dance, arangetram, bharatanatyam, kathak, ghungroo, salsa, odissi
-costume mask: cosplay, costume, halloween, fancy dress, katana, lightsaber
+costume mask: cosplay, costume, halloween, fancy dress, lightsaber
 puppy: puppy, pup, dog, labrador, golden retriever, husky, beagle, ~pet, kutta, vet, pug, shih tzu, pomeranian, german shepherd, corgi, neuter, rabbit, hamster, parrot
 kitten: kitten, persian cat, billi, cat, maine coon
 fish tank: ~fish, fish tank, aquarium, planted tank, ~tank, betta, aquascape, turtle`;

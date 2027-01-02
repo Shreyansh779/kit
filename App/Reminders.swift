@@ -1,6 +1,6 @@
 import UserNotifications
 
-/// The two nudges people can switch on.
+/// Everything Kit says while it isn't open.
 @MainActor
 enum Reminders {
     /// Asks the first time. False when notifications are off for Kit, which only the Settings app can change.
@@ -25,16 +25,46 @@ enum Reminders {
             guard let date = Calendar.current.date(byAdding: .day, value: day, to: now) else { continue }
             var time = Calendar.current.dateComponents([.year, .month, .day], from: date)
             (time.hour, time.minute) = (tip.remindAt / 60, tip.remindAt % 60)
-            add(id, title: tip.title, text: "That keeps \(rupees(tip.keeps)) for your kit.", at: time, repeats: false)
+            add(id, title: tip.title, text: "That keeps \(rupees(tip.keeps)) for your kit.", at: time)
         }
     }
 
-    private static func add(_ id: String, title: String, text: String, at time: DateComponents, repeats: Bool) {
+    /// Writes the coming evenings again, because their amounts change with every payment.
+    static func planEvenings(for ledger: Ledger) {
+        let ids = (0..<7).map { "evening\($0)" }
+        cancel(ids)
+        for (id, left) in zip(ids, ledger.leftovers()) {
+            let streak = ledger.streak(before: left.evening)
+            let text = ledger.goalToFill.map { "Put it in your \($0.name) kit?\(streak > 0 ? " That makes \(streak + 1) days in a row." : "")" }
+            add(id, title: "\(rupees(left.amount)) left today", text: text ?? "Start a kit with it?",
+                at: Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: left.evening),
+                buttons: text == nil ? nil : .leftover, amount: left.amount)
+        }
+    }
+
+    /// Asks after a UPI app closes. False when notifications are off, so something else has to ask.
+    static func askAboutPayment() async -> Bool {
+        guard await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .authorized else { return false }
+        add("payment", title: "Did you just pay?", text: "Tap to add it. Or hold this and type the amount.", buttons: .payment)
+        return true
+    }
+
+    static func askTomorrow(_ title: String, _ text: String) {
+        add("tempted", title: title, text: text, at: Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: .now.addingTimeInterval(86_400)))
+    }
+
+    static func tell(_ text: String, title: String = "", about id: String) {
+        add(id, title: title, text: text)
+    }
+
+    private static func add(_ id: String, title: String, text: String, at time: DateComponents? = nil, repeats: Bool = false, buttons: ReminderButtons? = nil, amount: Int? = nil) {
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = text
         content.sound = .default
-        let trigger = UNCalendarNotificationTrigger(dateMatching: time, repeats: repeats)
+        if let buttons { content.categoryIdentifier = buttons.rawValue }
+        if let amount { content.userInfo = ["amount": amount] }
+        let trigger = time.map { UNCalendarNotificationTrigger(dateMatching: $0, repeats: repeats) }
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
     }
 

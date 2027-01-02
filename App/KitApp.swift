@@ -4,12 +4,16 @@ import SwiftUI
 struct KitApp: App {
     @Environment(\.scenePhase) private var phase
 
+    init() { ReminderAnswers.shared.start() }
+
     var body: some Scene {
         WindowGroup {
             RootView().environment(Store.shared)
         }
         .onChange(of: phase) {
-            if phase == .active { Store.shared.refresh() }
+            guard phase == .active else { return }
+            Store.shared.refresh()
+            Reminders.planEvenings(for: Store.shared.ledger)
         }
     }
 }
