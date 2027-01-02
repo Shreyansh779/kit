@@ -1,13 +1,12 @@
 import SwiftUI
 
-/// Gets one of the shortcuts onto the phone. iOS lets no app add them by itself, so Kit has it signed and opens the page that adds it.
+/// Gets one of the shortcuts onto the phone. iOS lets no app add them by itself, so Kit has it signed and hands it to Shortcuts.
 struct GuideSheet: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.openURL) private var openURL
     @State private var guide: Shortcut
-    /// The ones that are signed. Another tap opens the same page again.
-    @State private var pages: [Shortcut: URL] = [:]
+    /// The ones that are signed. Another tap opens the same file again.
+    @State private var files: [Shortcut: URL] = [:]
     @State private var isSigning = false
     /// What went wrong, as a number.
     @State private var trouble: String?
@@ -47,7 +46,7 @@ struct GuideSheet: View {
                 if let trouble {
                     Text("Kit couldn’t get it signed (error \(trouble)). Check your internet and tap again, or make it by hand.").font(.text(17, .bold)).padding(.top, 14)
                 } else {
-                    Text("iPhones only take signed shortcuts. A free service, Shortcuty, gets this one signed, and Apple keeps a public copy. It holds Kit’s steps, nothing about your money.")
+                    Text(isSigning ? "Getting it signed takes about half a minute. Stay on this page." : "iPhones only take signed shortcuts. A free service, Shortcuty, gets this one signed, and Apple keeps a public copy. It holds Kit’s steps, nothing about your money.")
                         .foregroundStyle(.quietInk).padding(.top, 14)
                 }
             }
@@ -63,9 +62,9 @@ struct GuideSheet: View {
     private func add() async {
         trouble = nil
         do {
-            let page = if let known = pages[guide] { known } else { try await ShortcutSigner.page(for: guide) }
-            pages[guide] = page
-            openURL(page)
+            let file = if let known = files[guide] { known } else { try await ShortcutSigner.file(for: guide) }
+            files[guide] = file
+            if !OpenMenu.show(for: file) { throw URLError(.cannotOpenFile) }
         } catch {
             trouble = String((error as NSError).code)
         }

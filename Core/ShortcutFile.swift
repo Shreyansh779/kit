@@ -69,17 +69,10 @@ extension Shortcut {
         }
     }
 
-    /// What a file does: what starts it, its steps and what it asks. A signed copy has to do exactly the same.
-    static func parts(in file: Data) throws -> [String] {
+    /// What a file does: what starts it, its steps with all they are given, and what it asks. A signed copy has to do exactly the same.
+    static func parts(in file: Data) throws -> NSArray {
         let shortcut = try PropertyListSerialization.propertyList(from: file, format: nil) as? [String: Any] ?? [:]
-        return [("WFWorkflowTriggers", "WFTriggerIdentifier"), ("WFWorkflowActions", "WFWorkflowActionIdentifier"), ("WFWorkflowImportQuestions", "ParameterKey")]
-            .flatMap { list, name in (shortcut[list] as? [[String: Any]] ?? []).map { $0[name] as? String ?? "" } }
-    }
-
-    /// The number at the end of a signed file's iCloud link. Apple writes it into the signature as a name.
-    static func number(in signed: Data) -> String? {
-        String(decoding: signed.prefix(50_000), as: UTF8.self)
-            .firstMatch(of: /\u{6}\u{3}U\u{4}\u{3}\u{C}\u{20}([0-9a-f]{32})/.matchingSemantics(.unicodeScalar))
-            .map { String($0.1) }
+        func names(_ list: String, _ key: String) -> [String] { (shortcut[list] as? [[String: Any]] ?? []).map { $0[key] as? String ?? "" } }
+        return [names("WFWorkflowTriggers", "WFTriggerIdentifier"), shortcut["WFWorkflowActions"] ?? [String](), names("WFWorkflowImportQuestions", "ParameterKey")]
     }
 }

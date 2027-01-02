@@ -31,8 +31,8 @@ extension Shortcut: Identifiable {
     /// Adding the ready-made one. Only an automation has something to switch on.
     var steps: [String] {
         switch self {
-        case .paid: ["Tap *Add to Shortcuts* below.", "Tap *Add Shortcut*."]
-        case .received, .forgot: ["Tap *Add to Shortcuts* below.", "Tap *Set Up Shortcut*. Turn on *Automation*.", "Tap *Add Shortcut*."]
+        case .paid: ["Tap *Add to Shortcuts* below, then *Shortcuts*.", "Tap *Add Shortcut*."]
+        case .received, .forgot: ["Tap *Add to Shortcuts* below, then *Shortcuts*.", "Tap *Set Up Shortcut*. Turn on *Automation*.", "Tap *Add Shortcut*."]
         }
     }
 
