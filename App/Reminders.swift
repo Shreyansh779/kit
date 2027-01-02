@@ -33,15 +33,16 @@ enum Reminders {
     static func planEvenings(for ledger: Ledger) {
         let ids = (0..<7).map { "evening\($0)" }
         cancel(ids)
+        let goal = ledger.goalToFill
         for (id, left) in zip(ids, ledger.leftovers()) {
             let streak = ledger.streak(before: left.evening)
-            let text = ledger.goalToFill.map { goal in
+            let text = goal.map { goal in
                 let question = left.fits < left.amount ? "Put \(rupees(left.fits)) in your \(goal.name) kit and it’s done?" : "Put it in your \(goal.name) kit?"
                 return streak > 0 ? "\(question) That makes \(streak + 1) days in a row." : question
             }
             add(id, title: "\(rupees(left.amount)) left today", text: text ?? "Start a kit with it?",
                 at: Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: left.evening),
-                buttons: text == nil ? nil : .leftover, amount: left.amount)
+                buttons: goal == nil ? nil : .leftover, info: ["amount": left.amount, "goal": goal?.id.uuidString ?? ""])
         }
     }
 
@@ -53,20 +54,20 @@ enum Reminders {
     }
 
     static func askTomorrow(_ title: String, _ text: String) {
-        add("tempted", title: title, text: text, at: Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: .now.addingTimeInterval(86_400)))
+        add("tempted \(title)", title: title, text: text, at: Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: .now.addingTimeInterval(86_400)))
     }
 
     static func tell(_ text: String, title: String = "", about id: String) {
         add(id, title: title, text: text)
     }
 
-    private static func add(_ id: String, title: String, text: String, at time: DateComponents? = nil, repeats: Bool = false, buttons: ReminderButtons? = nil, amount: Int? = nil) {
+    private static func add(_ id: String, title: String, text: String, at time: DateComponents? = nil, repeats: Bool = false, buttons: ReminderButtons? = nil, info: [String: Any] = [:]) {
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = text
         content.sound = .default
         if let buttons { content.categoryIdentifier = buttons.rawValue }
-        if let amount { content.userInfo = ["amount": amount] }
+        content.userInfo = info
         let trigger = time.map { UNCalendarNotificationTrigger(dateMatching: $0, repeats: repeats) }
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
     }

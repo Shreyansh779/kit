@@ -191,17 +191,20 @@ private func january(_ day: Int, _ hour: Int = 12, _ minute: Int = 0) -> Date {
     let evening = january(1, 21, 30)
     #expect(ledger.leftovers(from: january(1), calendar: calendar).first == Leftover(evening: evening, amount: 100_000, fits: 50_000))
 
-    // Answered after midnight, and after another payment: it still comes out of that evening's money.
+    // Answered the next day: what else was paid that evening counts, and what was paid since doesn't.
     ledger.add(Entry(kind: .paid, amount: 90_000, date: january(1, 22)))
-    #expect(ledger.saveLeftover(50_000, from: evening, calendar: calendar) == 10_000)
+    ledger.add(Entry(kind: .paid, amount: 20_000, date: january(2, 9)))
+    #expect(ledger.saveLeftover(50_000, from: evening, into: goal, calendar: calendar) == 10_000)
     #expect(ledger.leftToday(now: january(1, 23), calendar: calendar) == 0)
-    #expect(ledger.leftToday(now: january(2), calendar: calendar) == 100_000)
-    #expect(ledger.saveLeftover(50_000, from: evening, calendar: calendar) == nil)
+    #expect(ledger.leftToday(now: january(2), calendar: calendar) == 80_000)
+    #expect(ledger.saveLeftover(50_000, from: evening, into: goal, calendar: calendar) == nil)
 
-    #expect(ledger.saveLeftover(50_000, from: january(2), calendar: calendar) == 40_000)
-    #expect(ledger.progress(goal).isDone)
-    #expect(ledger.goalToFill == nil)
-    #expect(ledger.saveLeftover(50_000, from: january(3), calendar: calendar) == nil)
+    // Another kit went to Home since. The money still goes into the one the reminder named.
+    ledger.showFirst(Goal(name: "Mouse", kit: "mouse", price: 50_000))
+    #expect(ledger.saveLeftover(50_000, from: january(2), into: goal, calendar: calendar) == 40_000)
+    #expect(ledger.progress(goal).isDone && !ledger.needsMoney(goal))
+    #expect(ledger.goalToFill?.name == "Mouse")
+    #expect(ledger.saveLeftover(50_000, from: january(3), into: goal, calendar: calendar) == nil)
 }
 
 @Test(arguments: [
@@ -210,12 +213,21 @@ private func january(_ day: Int, _ hour: Int = 12, _ minute: Int = 0) -> Date {
 ] as [(String, Int, String?, Purpose?)])
 func anAnswerBecomesAPayment(answer: String, amount: Int, name: String?, purpose: Purpose?) {
     var ledger = Ledger(balance: 1_000_000)
-    _ = ledger.take(answer: "nothing", at: january(2))
+    for unclear in ["nothing", "2 samosas 40"] { _ = ledger.take(answer: unclear, at: january(2)) }
     #expect(ledger.entries.isEmpty)
     _ = ledger.take(answer: answer, at: january(2))
     let entry = ledger.entries.first
     #expect(entry?.amount == amount && entry?.name == name && entry?.purpose == purpose)
     #expect(ledger.balance == 1_000_000 - amount)
+}
+
+@Test func aLateAnswerIsNotCountedTwice() {
+    var ledger = Ledger(balance: 100_000)
+    ledger.add(Entry(kind: .paid, amount: 8000, date: january(2), name: "Raju"))
+    #expect(ledger.take(answer: "80 chai", at: january(2, 12, 20)).message == "You already saved ₹80 to Raju. If this was another one, tap to add it.")
+    #expect(ledger.balance == 92_000)
+    _ = ledger.take(answer: "80 chai", at: january(2, 14))
+    #expect(ledger.balance == 84_000)
 }
 
 @Test func daysInARowAreCounted() {

@@ -16,11 +16,11 @@ struct MoneyInIntent: AppIntent {
     @MainActor
     func perform() async throws -> some IntentResult {
         let store = Store.shared
-        store.ran(.received)
         // iOS can hand over nothing in the first minutes after a restart.
         if message.allSatisfy(\.isWhitespace) {
             throw SaveError(message: "Kit got an empty message. If money came in, tap your balance in Kit and type the new one.")
         }
+        store.ran(.received)
         if let payment = Screen.Payment(notification: message) {
             let known = store.ledger.entries
             let receipt = store.take(.received(payment))

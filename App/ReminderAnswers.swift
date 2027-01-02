@@ -19,8 +19,10 @@ final class ReminderAnswers: NSObject {
         let store = Store.shared
         switch (answer.id, answer.action) {
         case ("payment", ReminderButtons.yes):
+            let known = store.ledger.entries
             let receipt = store.change { $0.take(answer: answer.text, at: answer.date) }
-            Reminders.tell(store.trouble ?? receipt.message, about: "payment")
+            // Tapping "payment" adds one by hand, so that is only for an answer that wasn't saved.
+            Reminders.tell(store.trouble ?? receipt.message, about: store.ledger.entries == known ? "payment" : "paid")
         case ("payment", UNNotificationDefaultActionIdentifier):
             panel = .entry(Entry(kind: .paid, amount: 0, date: answer.date), isNew: true)
         case ("money", UNNotificationDefaultActionIdentifier):
@@ -28,18 +30,20 @@ final class ReminderAnswers: NSObject {
         case ("balance", UNNotificationDefaultActionIdentifier):
             panel = .balance
         case (_, ReminderButtons.yes):
-            putIn(answer.amount, from: answer.date)
-        case (_, UNNotificationDefaultActionIdentifier) where answer.id.hasPrefix("evening") && store.ledger.goals.isEmpty:
+            putIn(answer)
+        case (_, UNNotificationDefaultActionIdentifier) where answer.id.hasPrefix("evening") && store.ledger.goalToFill == nil:
             panel = .goal(nil)
         default: break
         }
     }
 
-    private func putIn(_ amount: Int, from day: Date) {
+    private func putIn(_ answer: Answer) {
         let store = Store.shared
-        guard let goal = store.ledger.goalToFill else { return }
+        guard let goal = store.ledger.goals.first(where: { $0.id == answer.goal }), store.ledger.needsMoney(goal) else {
+            return Reminders.tell(store.trouble ?? "That kit doesn’t need money any more, so nothing was moved.", about: "evening")
+        }
         let before = store.ledger.progress(goal).parts
-        let saved = store.change { $0.saveLeftover(amount, from: day) }
+        let saved = store.change { $0.saveLeftover(answer.amount, from: answer.date, into: goal) }
         let progress = store.ledger.progress(goal), parts = KitShelf.shared.art(goal.kit).kit.parts
         if let trouble = store.trouble {
             Reminders.tell(trouble, about: "evening")
@@ -59,9 +63,9 @@ extension ReminderAnswers: UNUserNotificationCenterDelegate {
     }
 
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
-        let request = response.notification.request
+        let request = response.notification.request, info = request.content.userInfo
         let answer = Answer(id: request.identifier, action: response.actionIdentifier, date: response.notification.date,
-                            text: (response as? UNTextInputNotificationResponse)?.userText ?? "", amount: request.content.userInfo["amount"] as? Int ?? 0)
+                            text: (response as? UNTextInputNotificationResponse)?.userText ?? "", amount: info["amount"] as? Int ?? 0, goal: (info["goal"] as? String).flatMap(UUID.init(uuidString:)))
         nonisolated(unsafe) let done = completionHandler
         Task { @MainActor in
             ReminderAnswers.shared.take(answer)
@@ -76,4 +80,5 @@ private struct Answer: Sendable {
     let date: Date
     let text: String
     let amount: Int
+    let goal: UUID?
 }

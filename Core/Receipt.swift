@@ -37,7 +37,9 @@ extension Ledger {
 
     /// Takes the answer to "Did you just pay?", such as "80" or "80 chai".
     mutating func take(answer: String, at date: Date) -> Receipt {
-        guard let digits = answer.firstMatch(of: /\d[\d,]*(?:\.\d+)?/), let amount = paise(String(digits.output)) else {
+        let numbers = answer.matches(of: /\d[\d,]*(?:\.\d+)?/)
+        guard numbers.count < 2 else { return Receipt(message: "Which of those numbers is the amount? Tap to add the payment by hand.") }
+        guard let digits = numbers.first, let amount = paise(String(digits.output)) else {
             return Receipt(message: "I couldn’t find an amount in that. Tap to add the payment by hand.")
         }
         let words = (answer[..<digits.range.lowerBound] + " " + answer[digits.range.upperBound...])
@@ -45,8 +47,11 @@ extension Ledger {
             .drop { ["rs", "inr", "rupees", "for", "to", "on"].contains($0.lowercased()) }
             .joined(separator: " ")
         let name = words.isEmpty ? nil : words.prefix(1).uppercased() + words.dropFirst()
-        let entry = Entry(kind: .paid, amount: amount, date: date, name: name, purpose: name.flatMap { purpose(for: $0) })
-        guard add(entry) != nil else { return Receipt(message: "You already saved that one, so it won’t count twice.") }
+        // An answer can come hours later, when the payment was saved some other way.
+        if let twin = entries.first(where: { $0.kind == .paid && !$0.gap && $0.amount == amount && abs($0.date.timeIntervalSince(date)) < 3600 }) {
+            return Receipt(message: "You already saved \(rupees(amount))\(twin.name.map { " to \($0)" } ?? ""). If this was another one, tap to add it.")
+        }
+        add(Entry(kind: .paid, amount: amount, date: date, name: name, purpose: name.flatMap { purpose(for: $0) }))
         return Receipt(message: "\(rupees(amount)) saved. \(leftLine(now: date))")
     }
 }

@@ -5,10 +5,12 @@ private struct Month {
     let start: Date
     let end: Date
     let today: Date
+    let tomorrow: Date
     let calendar: Calendar
 
     init(_ now: Date, _ calendar: Calendar) {
         today = calendar.startOfDay(for: now)
+        tomorrow = calendar.date(byAdding: .day, value: 1, to: today) ?? now
         start = calendar.dateInterval(of: .month, for: now)?.start ?? today
         end = calendar.date(byAdding: .month, value: 1, to: start) ?? now
         self.calendar = calendar
@@ -29,7 +31,8 @@ extension Ledger {
         var money = budget
         // In the first month only the days since setup count.
         if let started, month.contains(started) { money = budget * month.days(from: started) / month.days(from: month.start) }
-        let used = entries.filter { $0.usesBudget && month.contains($0.date) }
+        // Not what came after that day, because an evening reminder can be answered days later.
+        let used = entries.filter { $0.usesBudget && $0.date >= month.start && $0.date < month.tomorrow }
         let today = used.filter { $0.date >= month.today }.total
         let share = (money - (used.total - today)) / month.days(from: now)
         return share / 100 * 100 - today

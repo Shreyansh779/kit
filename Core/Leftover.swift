@@ -10,7 +10,9 @@ struct Leftover: Equatable, Sendable {
 
 extension Ledger {
     /// The first kit that still needs money.
-    var goalToFill: Goal? { goals.first { purchase(of: $0) == nil && !progress($0).isDone } }
+    var goalToFill: Goal? { goals.first(where: needsMoney) }
+
+    func needsMoney(_ goal: Goal) -> Bool { purchase(of: goal) == nil && !progress(goal).isDone }
 
     /// The coming seven evenings on which there is something worth a reminder.
     func leftovers(from now: Date = .now, calendar: Calendar = .current) -> [Leftover] {
@@ -20,7 +22,7 @@ extension Ledger {
                   let evening = calendar.date(bySettingHour: time / 60, minute: time % 60, second: 0, of: date), evening > now
             else { return nil }
             let amount = leftToday(now: evening, calendar: calendar)
-            return amount < 10_00 ? nil : Leftover(evening: evening, amount: amount, fits: fitting(amount))
+            return amount < 10_00 ? nil : Leftover(evening: evening, amount: amount, fits: goalToFill.map { fitting(amount, into: $0) } ?? 0)
         }
     }
 
@@ -32,15 +34,13 @@ extension Ledger {
         return count
     }
 
-    /// Puts what was left on that day into the kit. Gives the amount, or nil when nothing was left after all.
-    mutating func saveLeftover(_ amount: Int, from day: Date, calendar: Calendar = .current) -> Int? {
-        let amount = fitting(min(amount, leftToday(now: day, calendar: calendar))) / 100 * 100
-        guard amount > 0, let goalToFill else { return nil }
-        add(Entry(kind: .saved, amount: amount, date: day, goal: goalToFill.id))
+    /// Puts what was left on that day into a kit. Gives the amount, or nil when nothing was left after all.
+    mutating func saveLeftover(_ amount: Int, from day: Date, into goal: Goal, calendar: Calendar = .current) -> Int? {
+        let amount = fitting(min(amount, leftToday(now: day, calendar: calendar)), into: goal) / 100 * 100
+        guard amount > 0 else { return nil }
+        add(Entry(kind: .saved, amount: amount, date: day, goal: goal.id))
         return amount
     }
 
-    private func fitting(_ amount: Int) -> Int {
-        goalToFill.map { min(amount, $0.price - progress($0).saved) } ?? 0
-    }
+    private func fitting(_ amount: Int, into goal: Goal) -> Int { min(amount, goal.price - progress(goal).saved) }
 }

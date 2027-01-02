@@ -8,7 +8,7 @@ struct StepList: View {
         VStack(alignment: .leading, spacing: 14) {
             ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
                 HStack(alignment: .firstTextBaseline, spacing: 12) {
-                    Text("\(index + 1)").font(.text(17, .heavy)).frame(width: 20, alignment: .leading)
+                    Text("\(index + 1)").font(.text(17, .heavy)).frame(minWidth: 20, alignment: .leading)
                     Text(marked(step))
                 }
                 .accessibilityElement(children: .combine)
