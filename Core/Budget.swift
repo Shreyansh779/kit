@@ -47,6 +47,12 @@ extension Ledger {
         return left < 100 ? "Nothing left for today. More tomorrow." : "You have \(rupees(left)) left for today."
     }
 
+    /// What a month's money comes to on one day, the same as on Home. Says how long the month is, because people count with 30 days.
+    static func dayLine(for budget: Int, now: Date = .now, calendar: Calendar = .current) -> String {
+        let month = Month(now, calendar), days = month.days(from: month.start)
+        return "That’s \(rupees(budget / days / 100 * 100)) a day. \(now.formatted(.dateTime.month(.wide))) has \(days) days."
+    }
+
     /// This month's spending, biggest first.
     func spending(now: Date = .now, calendar: Calendar = .current) -> [Spending] {
         let month = Month(now, calendar)

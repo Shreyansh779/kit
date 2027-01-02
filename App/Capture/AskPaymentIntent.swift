@@ -12,7 +12,11 @@ struct AskPaymentIntent: AppIntent {
     var purpose: Purpose?
 
     static var parameterSummary: some ParameterSummary {
-        Summary("Ask what I paid")
+        Summary("Ask what I paid") {
+            // iOS only asks for what is listed here.
+            \.$amount
+            \.$purpose
+        }
     }
 
     @MainActor

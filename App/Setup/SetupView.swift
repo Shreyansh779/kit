@@ -25,7 +25,7 @@ struct SetupView: View {
                 case 2:
                     SetupQuestion(title: "How much can you\nuse in a month?", note: "For spending and saving together. Kit splits it over the days.") {
                         AmountField(label: "Money for a month", text: $month, fill: .white, isFirst: true)
-                        if let amount = paise(month) { Text("That’s about \(rupees(amount / 3000 * 100)) a day.").font(.text(17, .bold)) }
+                        if let amount = paise(month) { Text(Ledger.dayLine(for: amount, now: store.now)).font(.text(17, .bold)) }
                     }
                 default:
                     SetupQuestion(title: "What do you\nwant next?", note: "Save for it, and it gets built part by part.") {

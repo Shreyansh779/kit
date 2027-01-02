@@ -147,17 +147,17 @@ func aDrawnScreenIsReadRight(amount: String) async throws {
     #expect(Screen(lines) == .paid(.init(amount: paise(amount)!, name: "Corner Juice", reference: "700112345678")), "\(lines)")
 }
 
-/// Fave's page with the details: a small rupee sign, and a green arrow behind money that came in.
-@Test(.serialized, arguments: ["7", "80", "1,250", "20.50"], [false, true])
+/// Fave's page with the details: a small rupee sign that the reader doesn't know, and a green arrow behind money that came in.
+@Test(.serialized, arguments: ["7", "80", "1,250", "2,222", "20.50"], [false, true])
 func aDrawnFavePageIsReadRight(digits: String, cameIn: Bool) async throws {
     let color = cameIn ? CGColor(red: 0.06, green: 0.56, blue: 0.53, alpha: 1) : CGColor(red: 0.1, green: 0.1, blue: 0.1, alpha: 1)
     let amount = Word(text: digits, size: 70, x: cameIn ? 974 : 1030, y: 840, share: 1, color: color, font: .emphasizedSystem)
     let image = draw([
         Word(text: "TRANSACTION DETAILS", size: 58, y: 1090), Word(text: "Corner Juice", size: 54, x: 134, y: 840, share: 0),
-        amount, Word(text: "₹", size: 46, x: amount.x - amount.width - 2, y: 840, share: 1, color: color, font: .emphasizedSystem),
+        amount,
         Word(text: "UPI REFERENCE NUMBER", size: 34, x: 134, y: 594, share: 0), Word(text: "700112345678", size: 44, x: 134, y: 502, share: 0),
         Word(text: "SPLIT WITH PEOPLE", size: 44, x: 218, y: 200, share: 0),
-    ], arrow: cameIn)
+    ], arrow: cameIn, sign: CGPoint(x: amount.x - amount.width - 20, y: 840), color: color)
     let payment = Screen.Payment(amount: paise(digits)!, name: "Corner Juice", reference: "700112345678")
     let lines = try await ScreenReader.lines(in: image)
     #expect(Screen(lines) == (cameIn ? .received(payment) : .paid(payment)), "\(lines)")
@@ -182,7 +182,43 @@ private struct Word {
     var width: Double { CTLineGetTypographicBounds(line, nil, nil, nil) }
 }
 
-private func draw(_ words: [Word], arrow: Bool = false) -> Data {
+/// The rupee sign of Fave's font, and how dark each of its pixels is.
+private let faveSign = """
+1899999999999999997
+1788889999999999886
+.......399999996...
+........499999981..
+........189999993..
+1899999999999999997
+1788888889999999986
+........299999994..
+........699999993..
+......15999999992..
+18999999999999971..
+1899999999999994...
+1899999999999971...
+189999999999992....
+18999999999993.....
+1899999999982......
+18999999973........
+.79999995..........
+.399999992.........
+..79999996.........
+..399999992........
+...699999971.......
+...299999994.......
+....699999981......
+....299999995......
+.....699999982.....
+.....299999996.....
+......699999992....
+......299999997....
+.......699999993...
+.......2999999971..
+........699999994..
+""".split(separator: "\n")
+
+private func draw(_ words: [Word], arrow: Bool = false, sign: CGPoint? = nil, color: CGColor? = nil) -> Data {
     let context = CGContext(data: nil, width: 1170, height: 1400, bitsPerComponent: 8, bytesPerRow: 0,
                             space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
     context.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
@@ -190,6 +226,14 @@ private func draw(_ words: [Word], arrow: Bool = false) -> Data {
     for word in words {
         context.textPosition = CGPoint(x: word.x - word.width * word.share, y: word.y)
         CTLineDraw(word.line, context)
+    }
+    if let sign, let color {
+        for (row, pixels) in faveSign.enumerated() {
+            for (column, pixel) in pixels.enumerated() {
+                context.setFillColor(color.copy(alpha: Double(String(pixel)).map { $0 / 9 } ?? 0)!)
+                context.fill(CGRect(x: sign.x.rounded() + Double(column), y: sign.y + Double(faveSign.count - 1 - row), width: 1, height: 1))
+            }
+        }
     }
     if arrow {
         context.setFillColor(CGColor(red: 0.41, green: 0.88, blue: 0.75, alpha: 1))

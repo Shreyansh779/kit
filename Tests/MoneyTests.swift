@@ -114,6 +114,12 @@ private func january(_ day: Int, _ hour: Int = 12, _ minute: Int = 0) -> Date {
     #expect(ledger.take(.received(.init(amount: 50_000, name: "Ravi", date: january(4))), now: january(5)).message.hasPrefix("₹500 from Ravi came in on "))
 }
 
+/// The setup once divided every month by 30, and said more than Home.
+@Test func setupAndHomeAgreeOnADay() {
+    #expect(Ledger.dayLine(for: 600_000, now: january(2), calendar: calendar) == "That’s ₹193 a day. January has 31 days.")
+    #expect(Ledger(budget: 600_000, started: january(2)).leftToday(now: january(2), calendar: calendar) == 19_300)
+}
+
 @Test func everyDayGetsItsShare() {
     var ledger = Ledger(budget: 3_100_000, started: january(1).addingTimeInterval(-90 * 86_400))
     #expect(ledger.leftToday(now: january(1), calendar: calendar) == 100_000)
