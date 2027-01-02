@@ -1,3 +1,5 @@
+import Foundation
+
 /// The shortcuts that tell Kit about money.
 enum Shortcut: String, CaseIterable, Sendable { case paid, received, forgot }
 
