@@ -230,6 +230,19 @@ func anAnswerBecomesAPayment(answer: String, amount: Int, name: String?, purpose
     #expect(ledger.balance == 84_000)
 }
 
+@Test func setupAsksOneThingAtATime() {
+    var ledger = Ledger()
+    #expect(ledger.nextStep(after: nil) == .reminders)
+    // Put off, so the others get their turn first.
+    #expect(ledger.nextStep(after: .reminders) == .paid)
+    #expect(ledger.nextStep(after: .forgot) == .reminders)
+    ledger.nudges = Nudges()
+    ledger.made = ["paid", "received"]
+    #expect([nil, .paid, .forgot].map { ledger.nextStep(after: $0) } == [.forgot, .forgot, .forgot])
+    ledger.made?.insert("forgot")
+    #expect(ledger.nextStep(after: nil) == nil)
+}
+
 @Test func daysInARowAreCounted() {
     var ledger = Ledger()
     ledger.entries = [1, 3, 4, 4, 5].map { Entry(kind: .saved, amount: 1000, date: january($0)) } + [Entry(kind: .paid, amount: 1000, date: january(6))]

@@ -39,20 +39,20 @@ extension Shortcut: Identifiable {
         }
         return switch self {
         case .paid: [
-            "Tap *Edit* at the top.",
+            "Tap *Edit* at the top, if it’s there.",
             "Search for *Take Screenshot* and tap it.",
             "Search for *Save payment screen* and tap it.",
             "Tap the *back arrow*. It saves itself.",
         ]
         case .received: [
-            "Tap *Edit* at the top, then *Automation*, then *Notification*.",
+            "Tap *Edit* if it’s there, then *Automation*, then *Notification*.",
             "Tap *App*. " + pick,
             "Search for *Save money received* and tap it.",
             "Tap *Message*, then *Select Variable*, then the blue *Notification*.",
             "Tap the *back arrow*. It saves itself.",
         ]
         case .forgot: [
-            "Tap *Edit* at the top, then *Automation*, then *App*.",
+            "Tap *Edit* if it’s there, then *Automation*, then *App*.",
             "Tap *App* again. " + pick,
             "Tap *Opened* and change it to *Closed*.",
             "Search for *Ask what I paid* and tap it.",
