@@ -19,15 +19,19 @@ jobs:
   pictures:
     runs-on: xcode-27
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        text: [normal, large]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: bash Tools/project.sh
       - run: xcodebuild build -quiet -project Kit.xcodeproj -scheme Kit -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
-      - run: bash Tools/pictures.sh build/Build/Products/Debug-iphonesimulator/Kit.app build/pictures
+      - run: bash Tools/pictures.sh build/Build/Products/Debug-iphonesimulator/Kit.app build/pictures ${{ matrix.text }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
-          name: pictures
+          name: pictures-${{ matrix.text }}
           path: build/pictures
 
   # The same code as in Kit.ipa, used by hand in a simulator.
