@@ -30,6 +30,9 @@ struct HomeView: View {
         }
         .scrollIndicators(.hidden)
         .contentMargins(.bottom, 84, for: .scrollContent)
+        #if DEBUG
+        .defaultScrollAnchor(Demo.screen == "question" ? .bottom : nil)
+        #endif
     }
 
     private func addPayment() {

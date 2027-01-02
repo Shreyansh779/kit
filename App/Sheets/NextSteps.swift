@@ -37,7 +37,7 @@ extension NextSteps {
     static func switchOn(_ name: String) -> NextSteps {
         NextSteps(
             title: "Then switch it on",
-            steps: ["Open the list of automations. Turn on the one for *\(name)*.", "The first time it runs, your iPhone asks if that’s OK. Tap *Always Allow*."],
+            steps: ["Open the list of automations. Turn on the one that says *\(name)*.", "The first time it runs, your iPhone asks if that’s OK. Tap *Always Allow*."],
             button: "Open automations",
             link: "shortcuts://automations"
         )
